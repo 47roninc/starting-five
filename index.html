@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Starting Five - Basketball Card Game</title>
     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
@@ -147,16 +151,8 @@
 
         .card {
             width: 100%;
-            border-radius: 8px;
-            padding: 8px;
-            text-align: center;
             cursor: pointer;
-            transition: transform 0.2s;
             position: relative;
-        }
-
-        .card:hover {
-            transform: scale(1.05);
         }
 
         .card-position {
@@ -205,23 +201,7 @@
         }
 
         .hand-card {
-            background: rgba(255,255,255,0.1);
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 8px;
-            padding: 10px;
-            text-align: center;
             cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .hand-card:hover {
-            transform: translateY(-5px);
-            border-color: #ffd700;
-        }
-
-        .hand-card.selected {
-            border-color: #00ff00;
-            background: rgba(0,255,0,0.2);
         }
 
         .controls {
@@ -563,18 +543,1078 @@
                 font-size: 1.3em;
             }
         }
+
+        /* =====================================================================
+           VISUAL OVERHAUL
+           Cards are the showpiece: collectible foil cards with rarity-driven
+           motion. Everything else stays quiet so the cards carry the page.
+           ===================================================================== */
+        :root {
+            --gold: #ffd24a;
+            --night: #12142a;
+            --line: rgba(255, 210, 74, 0.28);
+        }
+
+        body {
+            font-family: 'Barlow', 'Segoe UI', Arial, sans-serif;
+            font-weight: 600;
+            background-color: var(--night);
+            background-image:
+                radial-gradient(circle, rgba(255,140,0,0.09) 3px, transparent 3px),
+                radial-gradient(circle, rgba(255,140,0,0.09) 3px, transparent 3px);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -5%, rgba(255,196,70,0.16), transparent 70%),
+                radial-gradient(ellipse 100% 60% at 50% 115%, rgba(0,0,0,0.6), transparent 70%);
+        }
+
+        .game-container { position: relative; z-index: 1; }
+
+        button, input, select, textarea { font-family: inherit; }
+
+        button {
+            letter-spacing: 0.02em;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.45);
+        }
+        button:active:not(:disabled) { transform: translateY(1px) scale(0.98); }
+        button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+        /* ---------- Title ---------- */
+        .title-banner {
+            position: relative;
+            text-align: center;
+            padding: 6px 0 20px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--line);
+        }
+        .title-banner::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -2px;
+            width: 220px;
+            height: 3px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .title-row { display: flex; align-items: center; justify-content: center; gap: 22px; }
+        .title-ball { font-size: 2.4em; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+        .title-banner h1 {
+            margin: 0;
+            font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+            font-weight: 400;
+            font-size: 4.4em;
+            line-height: 1;
+            letter-spacing: 0.14em;
+            text-shadow: none;
+            background: linear-gradient(100deg, #ffb300 0%, #fff1a8 35%, #ffd24a 50%, #ff9d00 75%, #ffd24a 100%);
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 8s linear infinite;
+            filter: drop-shadow(0 4px 14px rgba(255,170,0,0.35));
+        }
+        @keyframes titleShine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 250% 50%; }
+        }
+
+        /* ---------- Panels ---------- */
+        .player-area {
+            background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+            border: 2px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .player-area.active {
+            border-color: var(--gold);
+            animation: turnGlow 2.4s ease-in-out infinite;
+        }
+        @keyframes turnGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 0 12px rgba(255,210,74,0.30); }
+            50%      { box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 0 30px rgba(255,210,74,0.70); }
+        }
+        .player-area.shake { animation: areaShake 0.4s; }
+        @keyframes areaShake {
+            10%, 90% { transform: translateX(-1px); }
+            20%, 80% { transform: translateX(2px); }
+            30%, 50%, 70% { transform: translateX(-4px); }
+            40%, 60% { transform: translateX(4px); }
+        }
+        .player-header { border-bottom: 1px solid rgba(255,255,255,0.14); }
+        .player-name {
+            font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+            font-weight: 800;
+            font-size: 1.8em;
+        }
+        .team-ovr {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-weight: 400;
+            font-size: 2.5em;
+            line-height: 1;
+            letter-spacing: 0.03em;
+            color: var(--gold);
+            text-shadow: 0 0 18px rgba(255,200,60,0.35), 0 2px 0 rgba(0,0,0,0.4);
+        }
+        .ovr-num { display: inline-block; }
+        .ovr-pop { animation: ovrPop 0.6s ease-out; }
+        @keyframes ovrPop {
+            0%   { transform: scale(1); }
+            35%  { transform: scale(1.3); filter: brightness(1.7); }
+            100% { transform: scale(1); }
+        }
+
+        .controls, .game-info {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        }
+        .burn-pile {
+            background: linear-gradient(180deg, rgba(255,90,50,0.14), rgba(255,40,20,0.04));
+            border: 1px solid rgba(255,110,70,0.4);
+            border-radius: 18px;
+        }
+        .burn-pile h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.4em; }
+        #burnPile { grid-template-columns: repeat(auto-fill, minmax(92px, 110px)) !important; }
+        .burn-pile .fcard.burned { filter: saturate(0.55) brightness(0.82); font-size: 12px; }
+        .burn-pile .fcard.burn-in { animation: burnIn 0.7s ease-out backwards; }
+        @keyframes burnIn {
+            0%   { opacity: 0; transform: translateY(-30px) scale(1.25) rotate(6deg); filter: brightness(2.2) sepia(1) hue-rotate(-20deg); }
+            100% { opacity: 1; transform: none; }
+        }
+
+        /* Menu panels (inline styled, so matched by their border colour) */
+        .setup-area [style*="rgba(255,215,0,0.3)"] {
+            border-radius: 20px !important;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .setup-area h2, .setup-area h3 {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+        }
+        .setup-area h2 { font-size: 2.6em !important; }
+
+        /* ---------- Modal ---------- */
+        .modal { background: rgba(6,7,18,0.78); backdrop-filter: blur(5px); }
+        .modal-content {
+            background: linear-gradient(180deg, #1d2040, #151833);
+            border: 1.5px solid rgba(255,210,74,0.55);
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(255,200,60,0.12);
+        }
+        .modal.show .modal-content { animation: modalIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.96); }
+            to   { opacity: 1; transform: none; }
+        }
+        .modal-content h2 {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-weight: 400;
+            font-size: 2.3em;
+            letter-spacing: 0.06em;
+        }
+
+        /* ---------- Position slots ---------- */
+        .position-slot {
+            position: relative;
+            background: linear-gradient(180deg, rgba(0,0,0,0.34), rgba(0,0,0,0.2));
+            border: 2px dashed rgba(255,255,255,0.16);
+            border-radius: 12px;
+            padding: 8px 5px;
+            min-height: 176px;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        .position-slot.slot-empty .position-label {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-weight: 400;
+            font-size: 2.6em;
+            letter-spacing: 0.06em;
+            color: rgba(255,255,255,0.14);
+            margin: 0;
+        }
+        .position-slot:not(.slot-empty) .position-label {
+            font-size: 0.72em;
+            letter-spacing: 0.14em;
+            color: #c9cbe0;
+            margin-bottom: 6px;
+        }
+        .position-slot.slot-ready {
+            animation: slotReady 1.4s ease-in-out infinite;
+            background: linear-gradient(180deg, rgba(255,210,74,0.14), rgba(255,210,74,0.04));
+        }
+        .position-slot.slot-ready .position-label { color: rgba(255,210,74,0.6) !important; }
+        @keyframes slotReady {
+            0%, 100% { box-shadow: 0 0 0 rgba(255,210,74,0), inset 0 0 12px rgba(255,210,74,0.12); }
+            50%      { box-shadow: 0 0 18px rgba(255,210,74,0.55), inset 0 0 18px rgba(255,210,74,0.25); }
+        }
+
+        .hand-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35em; letter-spacing: 0.03em; }
+        .hand-cards { gap: 14px 12px; padding: 12px 2px 6px; }
+
+        /* =====================================================================
+           CARDS
+           ===================================================================== */
+        .fcard {
+            --c1: #dd9455; --c2: #6c3a10;
+            --edge: rgba(255,215,170,0.55);
+            --glow: rgba(215,130,60,0.5);
+            --base: translateY(0);
+            font-size: 14px;
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            grid-template-rows: auto 1fr auto auto;
+            column-gap: 4px;
+            row-gap: 2px;
+            width: 100%;
+            aspect-ratio: 5 / 7;
+            padding: 7px 7px 6px;
+            border-radius: 10px;
+            color: #fff;
+            text-align: left;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+            cursor: pointer;
+            background:
+                repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 7px),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.28), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+            box-shadow:
+                0 6px 14px rgba(0,0,0,0.45),
+                var(--ring, 0 0 0 1px rgba(0,0,0,0.35)),
+                inset 0 0 0 1.5px var(--edge);
+            transform: var(--base) translateY(var(--lift, 0px)) perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            transition: transform 0.16s ease-out, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+        .fcard::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 7px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .fcard::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,0.6), transparent 45%);
+            mix-blend-mode: overlay;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .fcard:hover {
+            --lift: -8px;
+            z-index: 5;
+            box-shadow:
+                0 14px 26px rgba(0,0,0,0.5),
+                0 0 24px var(--glow),
+                var(--ring, 0 0 0 1px rgba(0,0,0,0.35)),
+                inset 0 0 0 1.5px var(--edge);
+        }
+        .fcard:hover::after { opacity: 0.85; }
+
+        /* Card content */
+        .cf-top, .cf-team, .cf-name, .cf-foot, .cf-bonus { position: relative; z-index: 1; }
+        .cf-top { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+        .cf-ovr {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-weight: 400;
+            font-size: 2.45em;
+            letter-spacing: 0.01em;
+            text-shadow: 0 2px 0 rgba(0,0,0,0.4);
+        }
+        .cf-pos { font-size: 0.68em; font-weight: 800; letter-spacing: 0.08em; margin-top: 1px; }
+        .cf-team {
+            grid-column: 2; grid-row: 1;
+            justify-self: end; align-self: start;
+            font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+            font-weight: 800;
+            font-size: 0.82em;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.3);
+        }
+        .cf-name {
+            grid-column: 1 / -1; grid-row: 2;
+            align-self: center;
+            text-align: center;
+            font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+            font-weight: 800;
+            font-size: 1.1em;
+            line-height: 1.03;
+            text-wrap: balance;
+        }
+        .cf-name.lg { font-size: 0.98em; }
+        .cf-name.xl { font-size: 0.88em; }
+        .cf-foot {
+            grid-column: 1 / -1; grid-row: 3;
+            display: flex; justify-content: space-between; gap: 4px;
+            font-size: 0.7em; font-weight: 700;
+            border-top: 1px solid rgba(255,255,255,0.28);
+            padding-top: 3px; margin-top: 2px;
+        }
+        .cf-bonus {
+            grid-column: 1 / -1; grid-row: 4;
+            margin-top: 3px;
+            font-size: 0.72em; font-weight: 800;
+            text-align: center;
+            color: #b9ffcf;
+        }
+        .cf-new {
+            position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+            background: #00e5ff; color: #003b44;
+            font-size: 0.64em; font-weight: 800; letter-spacing: 0.1em;
+            padding: 1px 8px; border-radius: 999px;
+            text-shadow: none; z-index: 3;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+        .cf-captain {
+            position: absolute; top: -8px; right: -8px;
+            width: 22px; height: 22px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; line-height: 1;
+            background: radial-gradient(circle at 30% 30%, #fff3b0, #ffb800);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+            z-index: 4; text-shadow: none;
+        }
+        .cf-penalty {
+            position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%);
+            background: #c62828; color: #fff;
+            font-size: 0.66em; font-weight: 800; white-space: nowrap;
+            padding: 1px 8px; border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+            text-shadow: none; z-index: 4;
+        }
+        .fcard.is-captain { --ring: 0 0 0 2px #ffd24a, 0 0 14px rgba(255,210,74,0.6); }
+
+        /* Rarity tiers */
+        .tier-amethyst { --c1: #c279e8; --c2: #4b1f7e; --edge: rgba(240,200,255,0.75); --glow: rgba(190,100,255,0.75); }
+        .tier-ruby     { --c1: #f26b58; --c2: #7a1510; --edge: rgba(255,200,190,0.65); --glow: rgba(255,90,70,0.65); }
+        .tier-emerald  { --c1: #47e08d; --c2: #0f6a38; --edge: rgba(200,255,225,0.6);  --glow: rgba(60,230,130,0.6); }
+        .tier-diamond  { --c1: #5cb8f5; --c2: #154a7a; --edge: rgba(210,240,255,0.7);  --glow: rgba(80,180,255,0.65); }
+        .tier-gold     { --c1: #e8b83a; --c2: #7a5504; --edge: rgba(255,240,170,0.8);  --glow: rgba(255,205,60,0.6); }
+        .tier-silver   { --c1: #a9aeb5; --c2: #4d5359; --edge: rgba(255,255,255,0.75); --glow: rgba(210,220,235,0.5); }
+        .tier-bronze   { --c1: #dd9455; --c2: #6c3a10; --edge: rgba(255,215,170,0.55); --glow: rgba(215,130,60,0.5); }
+
+        /* Foil: rarer cards move on their own, common cards stay matte */
+        .cf-foil { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0; }
+        .tier-amethyst .cf-foil {
+            opacity: 0.55;
+            background: linear-gradient(115deg, transparent 15%, rgba(255,80,220,0.5) 30%, rgba(80,255,255,0.45) 45%, rgba(255,255,110,0.4) 58%, rgba(130,120,255,0.45) 72%, transparent 88%);
+            background-size: 260% 260%;
+            mix-blend-mode: screen;
+            animation: holoShift 7s ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+        @keyframes holoShift {
+            0%, 100% { background-position: 0% 30%; }
+            50%      { background-position: 100% 70%; }
+        }
+        .tier-ruby .cf-foil {
+            opacity: 1;
+            background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.5) 50%, transparent 60%);
+            background-size: 250% 100%;
+            background-position: 150% 0;
+            animation: glint 5.5s ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+        @keyframes glint {
+            0%, 62% { background-position: 150% 0; }
+            100%    { background-position: -50% 0; }
+        }
+        .tier-emerald .cf-foil, .tier-diamond .cf-foil, .tier-gold .cf-foil, .tier-silver .cf-foil {
+            background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.45) 50%, transparent 60%);
+            background-size: 250% 100%;
+            background-position: 150% 0;
+        }
+        .tier-emerald:hover .cf-foil, .tier-diamond:hover .cf-foil, .tier-gold:hover .cf-foil, .tier-silver:hover .cf-foil {
+            opacity: 1;
+            animation: glintOnce 0.85s ease-out;
+        }
+        @keyframes glintOnce {
+            from { background-position: 150% 0; }
+            to   { background-position: -50% 0; }
+        }
+
+        /* Card sizes per context */
+        .hand-card.fcard { max-width: 132px; justify-self: center; font-size: 14px; }
+        .lineup .fcard { max-width: 132px; margin: 0 auto; font-size: 13px; }
+        .hand-card.fcard.selected { --lift: -12px; --ring: 0 0 0 3px #3dff9a, 0 0 26px rgba(61,255,154,0.7); }
+        .hand-card.fcard.is-new { --ring: 0 0 0 2px #00e5ff, 0 0 18px rgba(0,229,255,0.8); animation: newPulse 1.5s ease-in-out infinite; }
+        .hand-card.fcard.selected { animation: none; }
+        @keyframes newPulse {
+            0%, 100% { filter: brightness(1); }
+            50%      { filter: brightness(1.2) drop-shadow(0 0 8px #00e5ff); }
+        }
+        .fcard.mini { font-size: 14px; max-width: 170px; margin: 0 auto; }
+
+        /* Entrances */
+        .fcard.deal { animation: dealIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; animation-delay: var(--delay, 0s); }
+        @keyframes dealIn {
+            0%   { opacity: 0; transform: var(--base) translateY(-60px) rotate(-8deg) scale(0.7); }
+            60%  { opacity: 1; transform: var(--base) translateY(6px) rotate(2deg) scale(1.04); }
+            100% { opacity: 1; transform: var(--base); }
+        }
+        .fcard.slam { z-index: 8; animation: slamIn 0.6s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+        @keyframes slamIn {
+            0%   { opacity: 0; transform: translateY(-70px) scale(1.7) rotate(-6deg); filter: brightness(2.2); }
+            55%  { opacity: 1; transform: translateY(0) scale(0.92) rotate(1deg); filter: brightness(1.4); }
+            75%  { transform: scale(1.06); }
+            100% { transform: none; filter: none; }
+        }
+        .burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 6; }
+        .burst .ring {
+            position: absolute; left: -30px; top: -30px; width: 60px; height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--glow);
+            box-shadow: 0 0 18px var(--glow);
+            opacity: 0;
+            animation: burstRing 0.7s 0.28s ease-out forwards;
+        }
+        @keyframes burstRing {
+            0%   { transform: scale(0.3); opacity: 0.95; }
+            100% { transform: scale(3.2); opacity: 0; }
+        }
+        .burst i {
+            position: absolute; left: -3px; top: -3px; width: 6px; height: 6px;
+            border-radius: 50%; background: #fff;
+            box-shadow: 0 0 8px var(--glow), 0 0 2px #fff;
+            opacity: 0;
+            animation: burstSpark 0.65s 0.3s ease-out forwards;
+        }
+        @keyframes burstSpark {
+            0%   { opacity: 1; transform: rotate(var(--a)) translateX(8px) scale(1.2); }
+            100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--r, 58px)) scale(0.2); }
+        }
+
+        /* Burn effect */
+        .burn-ghost {
+            position: fixed; z-index: 3000; pointer-events: none; margin: 0;
+            animation: burnFly 0.95s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+        }
+        @keyframes burnFly {
+            0%   { transform: none; filter: none; opacity: 1; }
+            25%  { transform: translateY(-14px) scale(1.06); filter: brightness(1.5) saturate(1.4) drop-shadow(0 0 18px #ff7a18); }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0.25) rotate(18deg); filter: brightness(0.35) sepia(1) hue-rotate(-30deg) saturate(3); opacity: 0; }
+        }
+        .ember {
+            position: fixed; width: 5px; height: 5px; border-radius: 50%;
+            background: #ffb347; box-shadow: 0 0 8px #ff6a00;
+            pointer-events: none; z-index: 3001; opacity: 0;
+            animation: emberRise var(--t, 0.9s) ease-out forwards;
+        }
+        @keyframes emberRise {
+            0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--ex), var(--ey)) scale(0.2); }
+        }
+
+        /* Hidden captain: card back */
+        .card-back {
+            width: 100%; max-width: 132px; margin: 0 auto;
+            aspect-ratio: 5 / 7;
+            border-radius: 10px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+            border: 1.5px solid rgba(255,210,74,0.6);
+            background:
+                repeating-linear-gradient(45deg, rgba(255,210,74,0.18) 0 2px, transparent 2px 9px),
+                repeating-linear-gradient(-45deg, rgba(255,210,74,0.18) 0 2px, transparent 2px 9px),
+                linear-gradient(160deg, #262a56, #12142e);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.45), inset 0 0 0 3px rgba(18,20,46,0.9), inset 0 0 0 4px rgba(255,210,74,0.35);
+        }
+        .card-back .cb-ball { font-size: 1.9em; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6)); }
+        .card-back .cb-text { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 0.9em; color: var(--gold); letter-spacing: 0.08em; }
+
+        /* ---------- Menu hero: the five-card fan ---------- */
+        .hero-fan { display: flex; justify-content: center; align-items: flex-end; height: 262px; margin: 0 auto 44px; padding-top: 14px; }
+        .hero-fan .fcard { width: 132px; flex: none; margin: 0 2px; font-size: 15px; cursor: default; }
+        .hero-fan .fcard:nth-child(3) { width: 146px; animation: dealIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards, heroFloat 6s ease-in-out 1.2s infinite; animation-delay: 0.24s, 1.2s; }
+        @keyframes heroFloat {
+            0%, 100% { translate: 0 0; }
+            50%      { translate: 0 -8px; }
+        }
+
+        /* ---------- Timer + log polish ---------- */
+        #turnTimerDisplay.timer-urgent { animation: urgentGlow 0.6s ease-in-out infinite alternate; }
+        @keyframes urgentGlow {
+            from { box-shadow: 0 0 0 rgba(255,68,68,0); border-color: rgba(255,68,68,0.4); }
+            to   { box-shadow: 0 0 22px rgba(255,68,68,0.65); border-color: rgba(255,68,68,0.9); }
+        }
+        #activityLogContent .log-new { animation: logIn 0.35s ease-out; }
+        @keyframes logIn {
+            from { opacity: 0; transform: translateX(14px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 900px) {
+            .fcard { font-size: 12px; }
+            .hand-card.fcard { font-size: 12px; }
+            .lineup .fcard { font-size: 10.5px; }
+            .title-banner h1 { font-size: 3.2em; }
+            .hero-fan { height: 210px; }
+            .hero-fan .fcard { width: 100px; font-size: 12px; margin: 0 -12px; }
+            .hero-fan .fcard:nth-child(3) { width: 112px; }
+        }
+        @media (max-width: 600px) {
+            .lineup .fcard { font-size: 8.5px; }
+            .title-banner h1 { font-size: 2.3em; letter-spacing: 0.08em; }
+            .title-ball { font-size: 1.6em; }
+            .hero-fan { height: 170px; }
+            .hero-fan .fcard { width: 70px; font-size: 9px; margin: 0 -10px; }
+            .hero-fan .fcard:nth-child(3) { width: 80px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fcard, .fcard *, .player-area, .position-slot, .title-banner h1, .hero-fan .fcard,
+            #turnTimerDisplay, #activityLogContent .log-new, .modal.show .modal-content {
+                animation: none !important;
+                transition: none !important;
+            }
+            .fcard { --rx: 0deg !important; --ry: 0deg !important; }
+        }
+
+        /* =====================================================================
+           V2: jersey cards, enlarge view, new background
+           ===================================================================== */
+        .fcard {
+            grid-template-columns: 1fr auto;
+            grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+            padding: 8px 8px 7px;
+            row-gap: 3px;
+        }
+        .cf-top { grid-column: 1; grid-row: 1; }
+        .cf-ovr { font-size: 2.6em; line-height: 0.95; }
+        .cf-ovr.up, .cf-ovr.down {
+            padding: 0 0.16em; border-radius: 0.18em;
+            background: rgba(0,0,0,0.5);
+            text-shadow: none;
+        }
+        .cf-ovr.up   { color: #62ff9f; }
+        .cf-ovr.down { color: #ff7a7a; }
+        .cf-pos { font-size: 0.8em; margin-top: 3px; padding-left: 1px; }
+        .cf-logo {
+            grid-column: 2; grid-row: 1; justify-self: end; align-self: start;
+            width: 2.5em; height: 2.5em; object-fit: contain;
+            filter: drop-shadow(0 1px 3px rgba(0,0,0,0.65));
+            position: relative; z-index: 1;
+        }
+        .cf-team { font-size: 0.95em; padding: 2px 7px; position: relative; z-index: 1; }
+        .cf-jersey {
+            grid-column: 1 / -1; grid-row: 2;
+            justify-self: center; align-self: center;
+            height: 100%; width: auto; max-width: 100%;
+            min-height: 0;
+            position: relative; z-index: 1;
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.5));
+        }
+        .cf-name { grid-row: 3; font-size: 1.28em; line-height: 1.02; }
+        .cf-name.lg { font-size: 1.12em; }
+        .cf-name.xl { font-size: 1em; }
+        .cf-foot { grid-row: 4; font-size: 0.84em; font-weight: 800; letter-spacing: 0.02em; }
+        .cf-bonus { grid-row: 5; font-size: 0.82em; margin-top: 1px; }
+        .cf-bonus, .cf-foot { grid-column: 1 / -1; }
+
+        .hand-card.fcard { max-width: 150px; font-size: 15px; }
+        .lineup .fcard { max-width: 144px; font-size: 14px; cursor: zoom-in; }
+        .fcard.mini { font-size: 15px; max-width: 190px; cursor: zoom-in; }
+        .fcard.mini.burned, .burn-pile .fcard { cursor: zoom-in; }
+
+        .cf-zoom {
+            position: absolute; right: -7px; bottom: -7px; z-index: 5;
+            width: 24px; height: 24px; padding: 0; border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.8);
+            background: rgba(10,12,30,0.85); color: #fff;
+            font-size: 12px; line-height: 1; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0.8);
+            transition: opacity 0.15s, transform 0.15s;
+            text-shadow: none; box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+        .fcard:hover .cf-zoom, .cf-zoom:focus-visible { opacity: 1; transform: scale(1); }
+        @media (hover: none) { .cf-zoom { opacity: 0.9; transform: none; } }
+        .hero-fan .cf-zoom { display: none; }
+
+        /* Enlarged card */
+        .card-zoom {
+            position: fixed; inset: 0; z-index: 5000;
+            display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at 50% 40%, rgba(30,34,80,0.7), rgba(4,5,16,0.92));
+            backdrop-filter: blur(6px);
+            opacity: 0; transition: opacity 0.18s;
+            cursor: zoom-out;
+        }
+        .card-zoom.open { opacity: 1; }
+        .zoom-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+        .zoom-card {
+            cursor: default; max-width: none;
+            animation: zoomFlip 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) both, zoomFloat 4.5s ease-in-out 0.5s infinite;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.65), 0 0 60px var(--glow), inset 0 0 0 2px var(--edge);
+            border-radius: 1.1em;
+        }
+        .zoom-card::before { border-radius: 0.8em; inset: 5px; }
+        .zoom-card .cf-foil { opacity: 1; }
+        @keyframes zoomFlip {
+            0%   { transform: perspective(900px) rotateY(-90deg) scale(0.6); opacity: 0; }
+            100% { transform: perspective(900px) rotateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes zoomFloat {
+            0%, 100% { translate: 0 0; }
+            50%      { translate: 0 -8px; }
+        }
+        .zoom-info { text-align: center; color: #fff; font-family: 'Barlow Condensed', sans-serif; }
+        .zoom-line { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+        .zoom-line b.up { color: #62ff9f; } .zoom-line b.down { color: #ff7a7a; }
+        .zoom-hint { font-size: 0.95rem; opacity: 0.55; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; }
+
+        /* Background: arena lights over a faint court */
+        body {
+            background-color: #0d0f24;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1400 750%22 fill=%22none%22 stroke=%22%23ffd24a%22 stroke-opacity=%220.075%22 stroke-width=%224%22%3E%3Crect x=%224%22 y=%224%22 width=%221392%22 height=%22742%22 rx=%226%22/%3E%3Cpath d=%22M700 4V746%22/%3E%3Ccircle cx=%22700%22 cy=%22375%22 r=%2295%22/%3E%3Ccircle cx=%22700%22 cy=%22375%22 r=%2228%22/%3E%3Cpath d=%22M4 270H196V480H4%22/%3E%3Cpath d=%22M196 285A90 90 0 0 1 196 465%22/%3E%3Cpath d=%22M4 62H146A330 330 0 0 1 146 688H4%22/%3E%3Cpath d=%22M4 345A8 8 0 0 1 4 405%22 /%3E%3Cpath d=%22M1396 270H1204V480H1396%22/%3E%3Cpath d=%22M1204 285A90 90 0 0 0 1204 465%22/%3E%3Cpath d=%22M1396 62H1254A330 330 0 0 0 1254 688H1396%22/%3E%3C/svg%3E"),
+                radial-gradient(ellipse 70% 55% at 15% 0%, rgba(120,70,220,0.22), transparent 65%),
+                radial-gradient(ellipse 70% 55% at 85% 0%, rgba(255,170,50,0.16), transparent 65%),
+                linear-gradient(180deg, #151836 0%, #0d0f24 55%, #080918 100%);
+            background-repeat: no-repeat;
+            background-size: min(1700px, 150vw) auto, auto, auto, auto;
+            background-position: center 80px, 0 0, 0 0, 0 0;
+            background-attachment: fixed;
+        }
+        body::before {
+            background:
+                radial-gradient(ellipse 45% 60% at 50% -10%, rgba(255,214,120,0.18), transparent 70%),
+                radial-gradient(ellipse 120% 60% at 50% 120%, rgba(0,0,0,0.65), transparent 70%);
+            animation: arenaPulse 9s ease-in-out infinite alternate;
+        }
+        @keyframes arenaPulse { from { opacity: 0.75; } to { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) {
+            body::before, .zoom-card { animation: none !important; }
+        }
+
+
+        /* Jersey fills the card; rating and logo sit in the top corners */
+        .cf-jersey { grid-row: 2; }
+        .cf-top { flex-direction: row !important; align-items: baseline !important; gap: 4px; }
+        .cf-pos { margin-top: 0; font-size: 0.78em; }
+        .cf-top, .cf-logo { z-index: 3; }
+        .cf-ovr { font-size: 2.35em; }
+        .cf-logo { width: 2.3em; height: 2.3em; }
+
+        .lineup { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .lineup .position-slot { min-width: 0; }
+        .lineup .fcard { max-width: 100%; font-size: 12.5px; }
+
+        .fcard { grid-template-columns: minmax(0, 1fr) auto; }
+        .lineup .cf-name { display: none; }
+        .lineup .fcard { grid-template-rows: auto minmax(0, 1fr) auto auto auto; padding: 6px 6px 5px; }
+        .lineup .cf-ovr { font-size: 2.2em; }
+        .lineup .cf-foot { font-size: 0.8em; grid-row: 4; }
+        .lineup .cf-logo { width: 2em; height: 2em; }
+        .lineup .cf-team { font-size: 0.8em; padding: 1px 5px; }
+
+        .hand-cards { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
+
+        /* =====================================================================
+           V3: rarity backgrounds, rare effects, stable card shape
+           ===================================================================== */
+        .cf-jwrap { grid-column: 1 / -1; grid-row: 2; position: relative; min-height: 0; z-index: 1; }
+        .cf-jwrap .cf-jersey { position: absolute; inset: 0; width: 100%; height: 100%; grid-row: auto; }
+        .fcard { min-height: 0; }
+        .lineup .cf-name { display: block; font-size: 1.1em; }
+        .lineup .fcard { font-size: 13px; }
+        .lineup { gap: 6px; }
+
+        /* Rarity backgrounds (sizes in em so patterns scale with the card) */
+        .tier-bronze {
+            background:
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.22), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-silver {
+            background:
+                linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.2) 46%, transparent 62%),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 0.3em),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.24), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-gold {
+            background:
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.11) 0 0.1em, transparent 0.1em 0.85em),
+                repeating-linear-gradient(-45deg, rgba(255,255,255,0.11) 0 0.1em, transparent 0.1em 0.85em),
+                linear-gradient(115deg, transparent 30%, rgba(255,245,190,0.22) 46%, transparent 62%),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.3), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-emerald {
+            background:
+                radial-gradient(circle at 50% 100%, transparent 0 0.42em, rgba(255,255,255,0.2) 0.45em 0.52em, transparent 0.56em) 0 0 / 1em 0.7em,
+                radial-gradient(circle at 50% 100%, transparent 0 0.42em, rgba(255,255,255,0.2) 0.45em 0.52em, transparent 0.56em) 0.5em 0.35em / 1em 0.7em,
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.3), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-diamond {
+            background:
+                radial-gradient(circle, rgba(255,255,255,0.95) 0 0.05em, transparent 0.1em) 0 0 / 2.9em 3.3em,
+                radial-gradient(circle, rgba(255,255,255,0.8) 0 0.04em, transparent 0.09em) 1.4em 1.6em / 3.7em 2.9em,
+                conic-gradient(from 20deg at 50% 42%, rgba(255,255,255,0.2), transparent 14%, rgba(255,255,255,0.1) 28%, transparent 40%, rgba(255,255,255,0.2) 55%, transparent 68%, rgba(255,255,255,0.1) 80%, transparent 92%, rgba(255,255,255,0.2)),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.32), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-ruby {
+            background:
+                repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,215,160,0.17) 0 5deg, transparent 5deg 14deg),
+                radial-gradient(90% 55% at 50% 105%, rgba(255,170,60,0.6), transparent 70%),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.28), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-amethyst {
+            background:
+                radial-gradient(circle, rgba(255,255,255,0.95) 0 0.05em, transparent 0.1em) 0 0 / 2.3em 2.7em,
+                radial-gradient(circle, rgba(255,230,255,0.8) 0 0.04em, transparent 0.09em) 1.1em 1.3em / 3.1em 2.4em,
+                repeating-conic-gradient(from 10deg at 50% 38%, rgba(255,255,255,0.15) 0 7deg, transparent 7deg 22deg),
+                radial-gradient(60% 40% at 78% 22%, rgba(255,120,255,0.45), transparent 70%),
+                radial-gradient(60% 40% at 18% 78%, rgba(90,200,255,0.35), transparent 70%),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.28), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+
+        /* Ambient effects inside ruby and amethyst cards */
+        .cf-fx { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 0; }
+        .cf-fx i { position: absolute; display: block; }
+        .tier-ruby .cf-fx i {
+            bottom: -0.5em; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+            background: radial-gradient(circle, #fff6c4, #ffb23e 45%, rgba(255,90,20,0));
+            opacity: 0;
+            animation: emberRise var(--t) linear var(--dl) infinite;
+        }
+        @keyframes emberRise {
+            0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+            15%  { opacity: 0.95; }
+            100% { transform: translate(var(--dx), -12em) scale(0.2); opacity: 0; }
+        }
+        .tier-amethyst .cf-fx i {
+            left: var(--x); top: var(--y); width: var(--s); height: var(--s);
+            background: #fff;
+            clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+            filter: drop-shadow(0 0 3px #e7b6ff);
+            opacity: 0;
+            animation: starTwinkle var(--t) ease-in-out var(--dl) infinite;
+        }
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+            50%      { opacity: 1; transform: scale(1) rotate(45deg); }
+        }
+
+        /* Reveal when a ruby or amethyst arrives in a hand */
+        .fcard.deal.tier-ruby { animation: dealIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) var(--delay, 0s) backwards, rubyReveal 1.3s ease-out var(--delay, 0s); }
+        .fcard.deal.tier-amethyst { animation: dealIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) var(--delay, 0s) backwards, amethystReveal 1.5s ease-out var(--delay, 0s); }
+        @keyframes rubyReveal {
+            0%   { filter: brightness(2.2) saturate(1.5); box-shadow: 0 0 40px 10px rgba(255,120,40,0.9); }
+            100% { filter: none; }
+        }
+        @keyframes amethystReveal {
+            0%   { filter: brightness(2) hue-rotate(40deg); box-shadow: 0 0 44px 12px rgba(200,120,255,0.9); }
+            60%  { filter: brightness(1.3) hue-rotate(-20deg); }
+            100% { filter: none; }
+        }
+
+        /* Lock-in bursts for ruby and amethyst */
+        .burst.ruby .ring { border-color: #ff9a3a; box-shadow: 0 0 30px #ff5a1f, inset 0 0 18px #ff8a2a; width: 90px; height: 90px; left: -45px; top: -45px; animation-duration: 0.9s; }
+        .burst.ruby i { background: #ffd070; box-shadow: 0 0 10px #ff5a1f, 0 0 3px #fff; width: 7px; height: 7px; animation: fireSpark 1s 0.28s ease-out forwards; }
+        @keyframes fireSpark {
+            0%   { opacity: 1; transform: rotate(var(--a)) translateX(8px) scale(1.3); }
+            100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--r)) translateY(-26px) scale(0.1); }
+        }
+        .burst.amethyst .ring { border-color: #e1a8ff; box-shadow: 0 0 30px #b04cff, inset 0 0 18px #c97bff; width: 90px; height: 90px; left: -45px; top: -45px; animation-duration: 0.9s; }
+        .burst.amethyst .ring.r2 { animation-delay: 0.45s; border-color: #8fd8ff; box-shadow: 0 0 24px #4aa8ff; }
+        .burst.amethyst i {
+            width: 12px; height: 12px; left: -6px; top: -6px; border-radius: 0;
+            background: #fff; box-shadow: none; filter: drop-shadow(0 0 5px #d39bff);
+            clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+            animation: starSpark 1.1s 0.28s ease-out forwards;
+        }
+        @keyframes starSpark {
+            0%   { opacity: 1; transform: rotate(var(--a)) translateX(8px) scale(1.4); }
+            100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--r)) scale(0.2) rotate(180deg); }
+        }
+        .fcard.slam.tier-ruby { animation-duration: 0.75s; }
+        .fcard.slam.tier-amethyst { animation-duration: 0.85s; }
+        .fx-flash { position: fixed; inset: 0; z-index: 4000; pointer-events: none; animation: flashFade 0.8s ease-out forwards; }
+        @keyframes flashFade { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+
+        /* Enlarged card: keep the real proportions and allow tilt */
+        .zoom-card { animation: zoomFlip 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards, zoomFloat 4.5s ease-in-out 0.5s infinite !important; }
+        .zoom-card .cf-zoom { display: none; }
+
+        /* Compact top panel */
+        #turnTimerDisplay { padding: 10px 12px !important; gap: 4px !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cf-fx i, .fx-flash { animation: none !important; opacity: 0 !important; }
+        }
+
+
+        /* V4 tweaks */
+        .tier-emerald {
+            background:
+                radial-gradient(circle at 50% 100%, transparent 0 0.68em, rgba(255,255,255,0.11) 0.7em 0.76em, transparent 0.8em) 0 0 / 1.6em 1.1em,
+                radial-gradient(circle at 50% 100%, transparent 0 0.68em, rgba(255,255,255,0.11) 0.7em 0.76em, transparent 0.8em) 0.8em 0.55em / 1.6em 1.1em,
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.3), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-diamond {
+            background:
+                repeating-linear-gradient(60deg, rgba(255,255,255,0.45) 0 0.05em, transparent 0.05em 3.2em),
+                repeating-linear-gradient(-60deg, rgba(255,255,255,0.4) 0 0.05em, transparent 0.05em 3.2em),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.3) 0 0.05em, transparent 0.05em 3.2em),
+                repeating-linear-gradient(60deg, rgba(255,255,255,0.14) 0 1.6em, transparent 1.6em 3.2em),
+                repeating-linear-gradient(-60deg, rgba(0,40,100,0.2) 0 1.6em, transparent 1.6em 3.2em),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1.6em, transparent 1.6em 3.2em),
+                linear-gradient(125deg, rgba(255,120,200,0.2), rgba(120,225,255,0.22) 40%, rgba(255,255,160,0.16) 70%, rgba(150,255,200,0.2)),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.34), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-diamond .cf-foil {
+            opacity: 1;
+            background: linear-gradient(105deg, transparent 36%, rgba(255,255,255,0.55) 45%, rgba(160,230,255,0.45) 50%, rgba(255,190,255,0.4) 55%, transparent 64%);
+            background-size: 250% 100%;
+            background-position: 150% 0;
+            animation: glint 4.8s ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+        .tier-amethyst .cf-foil { opacity: 0.75; animation-duration: 4s; }
+
+        .tier-diamond .cf-fx i, .tier-amethyst .cf-fx i:not(.m) {
+            left: var(--x); top: var(--y); width: var(--s); height: var(--s);
+            background: #fff;
+            clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+            filter: drop-shadow(0 0 3px #bfeaff);
+            opacity: 0;
+            animation: starTwinkle var(--t) ease-in-out var(--dl) infinite;
+        }
+        .tier-amethyst .cf-fx i:not(.m) { filter: drop-shadow(0 0 3px #e7b6ff); }
+        .tier-amethyst .cf-fx i.m {
+            bottom: -0.6em; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+            background: radial-gradient(circle, #fff, #e08cff 45%, rgba(150,60,255,0));
+            opacity: 0;
+            animation: emberRise var(--t) linear var(--dl) infinite;
+        }
+
+
+        /* =====================================================================
+           V5: instructions, buttons, emerald
+           ===================================================================== */
+        .ins { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); padding-bottom: 20px; text-align: left; max-height: calc(90vh - 200px); overflow-y: auto; padding-right: 6px; font-weight: 600; line-height: 1.45; }
+        .ins h3 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: 0.1em; font-size: 1.5em; color: var(--gold); margin: 22px 0 8px; display: flex; align-items: center; gap: 10px; }
+        .ins h3::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,210,74,0.5), transparent); }
+        .ins h4 { margin: 0 0 4px; font-size: 1.1em; color: #fff; }
+        .ins p { margin: 4px 0; color: #d9dcf0; }
+        .ins ul { margin: 6px 0 4px 20px; color: #d9dcf0; }
+        .ins li { margin: 3px 0; }
+        .ins strong { color: #fff; }
+        .ins-hero { padding: 16px 18px; border-radius: 14px; background: linear-gradient(135deg, rgba(255,210,74,0.18), rgba(120,70,220,0.18)); border: 1px solid rgba(255,210,74,0.35); }
+        .ins-hero-title { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.9em; letter-spacing: 0.08em; color: var(--gold); }
+        .ins-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0 4px; }
+        .ins-step { text-align: center; padding: 10px 4px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 2px; }
+        .ins-step b { width: 26px; height: 26px; margin: 0 auto 2px; border-radius: 50%; background: var(--gold); color: #241a00; display: flex; align-items: center; justify-content: center; }
+        .ins-step span { color: #fff; }
+        .ins-step small { color: #9ea3c8; font-weight: 600; }
+        .ins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+        .ins-card { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); }
+        .ins-tag { display: inline-block; font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; padding: 1px 8px; margin-bottom: 4px; border-radius: 999px; background: rgba(255,210,74,0.18); color: var(--gold); }
+        .ins-note { font-size: 0.9em; color: #a9aed0 !important; }
+        .ins-table { width: 100%; border-collapse: collapse; margin: 4px 0; border-radius: 10px; overflow: hidden; }
+        .ins-table th { text-align: left; font-size: 0.8em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); background: rgba(255,210,74,0.12); }
+        .ins-table th, .ins-table td { padding: 7px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .ins-table td { color: #e6e8f8; }
+        .ins-table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+        .ins-table em { font-style: normal; color: #ff8d8d; }
+        .ins-red { color: #ff7a7a; font-weight: 800; } .ins-green { color: #62ff9f; font-weight: 800; }
+        .ins-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+        .ins-chips span { padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); font-size: 0.9em; color: #e6e8f8; }
+        .ins-chips b { color: #62ff9f; margin-left: 4px; }
+        .ins-rarity { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+        .ins-rarity span { display: flex; justify-content: space-between; padding: 3px 10px; border-radius: 8px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.6); font-size: 0.95em; }
+        .ins-rarity i { font-style: normal; opacity: 0.9; }
+        .r-amethyst { background: linear-gradient(90deg, #c279e8, #4b1f7e); } .r-ruby { background: linear-gradient(90deg, #f26b58, #7a1510); }
+        .r-emerald { background: linear-gradient(90deg, #47e08d, #0f6a38); } .r-diamond { background: linear-gradient(90deg, #5cb8f5, #154a7a); }
+        .r-gold { background: linear-gradient(90deg, #e8b83a, #7a5504); } .r-silver { background: linear-gradient(90deg, #a9aeb5, #4d5359); }
+        .r-bronze { background: linear-gradient(90deg, #dd9455, #6c3a10); }
+        .ins-tip { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: rgba(98,255,159,0.1); border: 1px solid rgba(98,255,159,0.35); color: #d9f9e5; }
+        .ins-tip b { color: #62ff9f; text-transform: uppercase; letter-spacing: 0.1em; margin-right: 8px; }
+        @media (max-width: 600px) { .ins-steps { grid-template-columns: repeat(2, 1fr); } }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(180deg, #ffe76a 0%, #ffc400 100%);
+            color: #2a1f00;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 24px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+            box-shadow: 0 4px 0 rgba(120,80,0,0.55), 0 8px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -2px 0 rgba(0,0,0,0.08);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        button[style*="background"] {
+            background-image: linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0) 52%, rgba(0,0,0,0.16)) !important;
+            border-radius: 12px !important;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.32), 0 8px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.5) !important;
+        }
+        button::after {
+            content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none;
+        }
+        button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08) saturate(1.1); }
+        button:hover:not(:disabled)::after { left: 120%; }
+        button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.35), 0 3px 6px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.4) !important; filter: brightness(0.96); }
+        button:disabled { opacity: 0.45; filter: grayscale(0.6); box-shadow: 0 2px 0 rgba(0,0,0,0.25) !important; }
+        button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .cf-zoom::after, .player-count-btn::after, .position-slot button::after { display: none; }
+        .player-count-btn { box-shadow: none; text-shadow: none; overflow: visible; border-radius: 12px; background: rgba(255,255,255,0.08); }
+        .player-count-btn.selected { background: linear-gradient(180deg, #ffe76a, #ffc400); color: #2a1f00; box-shadow: 0 0 18px rgba(255,210,74,0.55); }
+        .cf-zoom { overflow: visible; border-radius: 50%; }
+
+        /* Emerald: layered greens that drift */
+        .tier-emerald {
+            background:
+                radial-gradient(circle at 50% 100%, transparent 0 0.68em, rgba(255,255,255,0.1) 0.7em 0.76em, transparent 0.8em) 0 0 / 1.6em 1.1em,
+                radial-gradient(circle at 50% 100%, transparent 0 0.68em, rgba(255,255,255,0.1) 0.7em 0.76em, transparent 0.8em) 0.8em 0.55em / 1.6em 1.1em,
+                radial-gradient(60% 42% at 80% 20%, rgba(200,255,120,0.5), transparent 70%),
+                radial-gradient(60% 45% at 15% 82%, rgba(0,210,170,0.42), transparent 70%),
+                radial-gradient(50% 35% at 50% 55%, rgba(0,120,70,0.35), transparent 70%),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.3), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-emerald .cf-foil {
+            opacity: 0.7;
+            background: linear-gradient(115deg, transparent 15%, rgba(190,255,110,0.5) 30%, rgba(60,255,200,0.45) 45%, rgba(255,255,170,0.3) 58%, rgba(40,200,120,0.45) 72%, transparent 88%);
+            background-size: 260% 260%;
+            mix-blend-mode: screen;
+            animation: holoShift 6s ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+        .tier-emerald:hover .cf-foil { opacity: 0.7; animation: holoShift 6s ease-in-out infinite; }
+        .tier-emerald .cf-fx i:not(.e) {
+            left: var(--x); top: var(--y); width: var(--s); height: var(--s);
+            background: #eaffd6; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+            filter: drop-shadow(0 0 3px #9dffb8); opacity: 0;
+            animation: starTwinkle var(--t) ease-in-out var(--dl) infinite;
+        }
+        .tier-emerald .cf-fx i.e {
+            bottom: -0.6em; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+            background: radial-gradient(circle, #f4ffd0, #7dffa8 45%, rgba(0,200,120,0));
+            opacity: 0; animation: emberRise var(--t) linear var(--dl) infinite;
+        }
+
+
+        /* V6: emerald mirrors the diamond design, in green, with one extra layer of detail */
+        .tier-emerald {
+            background:
+                repeating-linear-gradient(60deg, rgba(255,255,255,0.45) 0 0.05em, transparent 0.05em 3.2em),
+                repeating-linear-gradient(-60deg, rgba(255,255,255,0.4) 0 0.05em, transparent 0.05em 3.2em),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.3) 0 0.05em, transparent 0.05em 3.2em),
+                repeating-linear-gradient(60deg, rgba(255,255,255,0.14) 0 1.6em, transparent 1.6em 3.2em),
+                repeating-linear-gradient(-60deg, rgba(0,60,30,0.22) 0 1.6em, transparent 1.6em 3.2em),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1.6em, transparent 1.6em 3.2em),
+                repeating-linear-gradient(30deg, rgba(255,255,255,0.16) 0 0.03em, transparent 0.03em 1.6em),
+                repeating-linear-gradient(-30deg, rgba(255,255,255,0.14) 0 0.03em, transparent 0.03em 1.6em),
+                conic-gradient(from 20deg at 50% 45%, rgba(255,255,255,0.16), transparent 14%, rgba(255,255,255,0.08) 28%, transparent 40%, rgba(255,255,255,0.16) 55%, transparent 68%, rgba(255,255,255,0.08) 80%, transparent 92%, rgba(255,255,255,0.16)),
+                linear-gradient(125deg, rgba(190,255,120,0.26), rgba(60,255,200,0.24) 40%, rgba(255,255,170,0.16) 70%, rgba(80,230,140,0.24)),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.34), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+        .tier-emerald .cf-foil,
+        .tier-emerald:hover .cf-foil {
+            opacity: 1;
+            mix-blend-mode: normal;
+            background: linear-gradient(105deg, transparent 36%, rgba(255,255,255,0.55) 45%, rgba(190,255,180,0.45) 50%, rgba(150,255,230,0.4) 55%, transparent 64%);
+            background-size: 250% 100%;
+            background-position: 150% 0;
+            animation: glint 4.8s ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+
+
+        /* V7: emerald-cut stepped facets over the lattice */
+        .tier-emerald {
+            background:
+                url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 140%22 preserveAspectRatio=%22none%22%3E%3Cpath fill-rule=%22evenodd%22 fill=%22%23ffffff%22 fill-opacity=%220.10%22 d=%22M22%2C5 L78%2C5 L95%2C22 L95%2C118 L78%2C135 L22%2C135 L5%2C118 L5%2C22Z M28%2C14 L72%2C14 L86%2C28 L86%2C112 L72%2C126 L28%2C126 L14%2C112 L14%2C28Z%22/%3E%3Cpath fill-rule=%22evenodd%22 fill=%22%23001a0c%22 fill-opacity=%220.16%22 d=%22M28%2C14 L72%2C14 L86%2C28 L86%2C112 L72%2C126 L28%2C126 L14%2C112 L14%2C28Z M34%2C23 L66%2C23 L77%2C34 L77%2C106 L66%2C117 L34%2C117 L23%2C106 L23%2C34Z%22/%3E%3Cpath fill-rule=%22evenodd%22 fill=%22%23ffffff%22 fill-opacity=%220.10%22 d=%22M34%2C23 L66%2C23 L77%2C34 L77%2C106 L66%2C117 L34%2C117 L23%2C106 L23%2C34Z M40%2C32 L60%2C32 L68%2C40 L68%2C100 L60%2C108 L40%2C108 L32%2C100 L32%2C40Z%22/%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%220.5%22 stroke-width=%220.5%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M22%2C5 L78%2C5 L95%2C22 L95%2C118 L78%2C135 L22%2C135 L5%2C118 L5%2C22Z%22/%3E%3Cpath d=%22M28%2C14 L72%2C14 L86%2C28 L86%2C112 L72%2C126 L28%2C126 L14%2C112 L14%2C28Z%22/%3E%3Cpath d=%22M34%2C23 L66%2C23 L77%2C34 L77%2C106 L66%2C117 L34%2C117 L23%2C106 L23%2C34Z%22/%3E%3Cpath d=%22M40%2C32 L60%2C32 L68%2C40 L68%2C100 L60%2C108 L40%2C108 L32%2C100 L32%2C40Z%22/%3E%3Cpath d=%22M22%2C5 L40%2C32%22/%3E%3Cpath d=%22M78%2C5 L60%2C32%22/%3E%3Cpath d=%22M95%2C22 L68%2C40%22/%3E%3Cpath d=%22M95%2C118 L68%2C100%22/%3E%3Cpath d=%22M78%2C135 L60%2C108%22/%3E%3Cpath d=%22M22%2C135 L40%2C108%22/%3E%3Cpath d=%22M5%2C118 L32%2C100%22/%3E%3Cpath d=%22M5%2C22 L32%2C40%22/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
+                repeating-linear-gradient(60deg, rgba(255,255,255,0.25) 0 0.05em, transparent 0.05em 3.2em),
+                repeating-linear-gradient(-60deg, rgba(255,255,255,0.22) 0 0.05em, transparent 0.05em 3.2em),
+                repeating-linear-gradient(60deg, rgba(255,255,255,0.1) 0 1.6em, transparent 1.6em 3.2em),
+                repeating-linear-gradient(-60deg, rgba(0,60,30,0.18) 0 1.6em, transparent 1.6em 3.2em),
+                conic-gradient(from 20deg at 50% 45%, rgba(255,255,255,0.14), transparent 14%, rgba(255,255,255,0.07) 28%, transparent 40%, rgba(255,255,255,0.14) 55%, transparent 68%, rgba(255,255,255,0.07) 80%, transparent 92%, rgba(255,255,255,0.14)),
+                linear-gradient(125deg, rgba(190,255,120,0.26), rgba(60,255,200,0.24) 40%, rgba(255,255,170,0.16) 70%, rgba(80,230,140,0.24)),
+                radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.34), transparent 55%),
+                linear-gradient(150deg, var(--c1), var(--c2));
+        }
+
+        /* V8: legibility. Dark outlines and plates behind card text */
+        .fcard { text-shadow: 0 1px 2px rgba(0,0,0,0.85), 0 0 4px rgba(0,0,0,0.5); }
+        .cf-ovr {
+            -webkit-text-stroke: 0.07em rgba(0,0,0,0.7);
+            paint-order: stroke fill;
+            text-shadow: 0 0.06em 0 rgba(0,0,0,0.55), 0 0 0.2em rgba(0,0,0,0.55);
+        }
+        .cf-ovr.up, .cf-ovr.down { -webkit-text-stroke: 0.04em rgba(0,0,0,0.8); background: rgba(0,0,0,0.62); }
+        .cf-ovr.up { color: #6dffa6; } .cf-ovr.down { color: #ff8585; }
+        .cf-pos {
+            padding: 0.05em 0.4em; border-radius: 999px;
+            background: rgba(0,0,0,0.5); font-weight: 800;
+            -webkit-text-stroke: 0.03em rgba(0,0,0,0.5); paint-order: stroke fill;
+        }
+        .cf-team, .cf-logo { background-color: rgba(0,0,0,0.5); }
+        .cf-team { font-weight: 800; -webkit-text-stroke: 0.03em rgba(0,0,0,0.4); paint-order: stroke fill; }
+        .cf-logo { border-radius: 50%; padding: 0.15em; box-sizing: border-box; background: rgba(255,255,255,0.82); filter: drop-shadow(0 1px 3px rgba(0,0,0,0.6)); }
+        .cf-name {
+            justify-self: center; padding: 0.08em 0.45em; border-radius: 0.45em;
+            background: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.38));
+            -webkit-text-stroke: 0.035em rgba(0,0,0,0.55); paint-order: stroke fill;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+        .cf-foot {
+            padding: 0.18em 0.4em; border-radius: 0.4em; border-top: none;
+            background: rgba(0,0,0,0.42);
+            -webkit-text-stroke: 0.03em rgba(0,0,0,0.5); paint-order: stroke fill;
+        }
+        .cf-bonus { background: rgba(0,0,0,0.5); border-radius: 0.4em; padding: 0.1em 0.3em; color: #c9ffd9; }
+        .lineup .cf-name { padding: 0.05em 0.3em; }
     </style>
 </head>
 <body>
     <div class="game-container">
-        <div style="background: linear-gradient(135deg, rgba(255,215,0,0.15) 0%, rgba(255,140,0,0.15) 100%); padding: 25px; border-radius: 20px; border: 3px solid rgba(255,215,0,0.4); margin-bottom: 30px; box-shadow: 0 8px 20px rgba(255,215,0,0.3);">
-            <h1 style="margin: 0; font-family: 'Impact', 'Arial Black', sans-serif; letter-spacing: 8px; text-transform: uppercase; background: linear-gradient(45deg, #ffd700, #ffb700, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; background-size: 200% 200%; animation: gradientShift 6s ease infinite;">🏀 STARTING FIVE 🏀</h1>
-        </div>
+        <header class="title-banner">
+            <div class="title-row">
+                <span class="title-ball">🏀</span>
+                <h1>STARTING FIVE</h1>
+                <span class="title-ball">🏀</span>
+            </div>
+        </header>
 
         <div id="setupScreen" class="setup-area">
             
             <!-- Step 1: Mode Selection -->
             <div id="modeSelection">
+                <div class="hero-fan" id="heroFan" aria-hidden="true"></div>
                 <div style="display: flex; gap: 30px; max-width: 1000px; margin: 0 auto; align-items: flex-start; flex-wrap: wrap; justify-content: center;">
                     <!-- Left: Mode buttons -->
                     <div style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 15px; border: 2px solid rgba(255,215,0,0.3); flex: 1; min-width: 400px;">
@@ -679,17 +1719,8 @@
         <div id="gameScreen" style="display: none;">
             <div class="controls">
                 <div style="display: flex; gap: 15px; align-items: flex-start;">
-                    <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
-                        <div style="display: flex; gap: 10px;">
-                            <button onclick="showSettings()" style="padding: 10px 15px; background: #FF6347; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1.2em; flex-shrink: 0;" title="Settings">⚙️</button>
-                            <button onclick="showInstructions()" style="padding: 10px 15px; background: #32CD32; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1.2em; flex-shrink: 0;" title="Game Instructions">📋</button>
-                            <button onclick="showCardIndex()" style="padding: 10px 15px; background: #4169E1; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1.2em; flex-shrink: 0;" title="Card Index">📖</button>
-                            <button onclick="showLineupReview()" style="padding: 10px 15px; background: #9370DB; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1.2em; flex-shrink: 0;" title="Review All Lineups">👥</button>
-                        </div>
-                        <span id="instructionText" style="font-size: 1.3em; color: #ffd700; font-weight: bold; display: block;"></span>
-                        <div id="controlsContent"></div>
-                    </div>
-                    <div style="display: flex; align-items: flex-start; padding-top: 6px;">
+                    <div style="flex: 1; display: flex; gap: 18px; align-items: flex-start;">
+                    <div style="display: flex; align-items: flex-start; ">
                         <!-- Turn Timer (unified widget design, positioned between controls and activity log) -->
                         <div id="turnTimerDisplay" style="display: none; flex-direction: column; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,215,0,0.3); border-radius: 10px; padding: 15px; width: fit-content;">
                             <svg width="110" height="110" style="transform: rotate(-90deg);">
@@ -703,6 +1734,17 @@
                             <span style="color: #ffd700; font-size: 1em; font-weight: bold; letter-spacing: 0.5px;">TIME REMAINING</span>
                         </div>
                     </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="showSettings()" style="padding: 10px 15px; background: #FF6347; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1.2em; flex-shrink: 0;" title="Settings">⚙️</button>
+                            <button onclick="showInstructions()" style="padding: 10px 15px; background: #32CD32; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1.2em; flex-shrink: 0;" title="Game Instructions">📋</button>
+                            <button onclick="showCardIndex()" style="padding: 10px 15px; background: #4169E1; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1.2em; flex-shrink: 0;" title="Card Index">📖</button>
+                            <button onclick="showLineupReview()" style="padding: 10px 15px; background: #9370DB; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1.2em; flex-shrink: 0;" title="Review All Lineups">👥</button>
+                        </div>
+                        <span id="instructionText" style="font-size: 1.3em; color: #ffd700; font-weight: bold; display: block;"></span>
+                        <div id="controlsContent"></div>
+                    </div>
+                    </div>
                     <div style="width: 500px; display: flex; flex-direction: column; gap: 10px;">
                         <!-- Activity Log -->
                         <div style="background: rgba(255,255,255,0.05); border: 2px solid rgba(255,215,0,0.3); border-radius: 10px; padding: 15px;">
@@ -710,7 +1752,7 @@
                                 <h4 style="margin: 0; font-size: 1.1em;">Activity Log</h4>
                                 <button onclick="clearActivityLog()" style="padding: 5px 10px; background: #666; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 0.8em;">Clear</button>
                             </div>
-                            <div id="activityLogContent" style="height: 280px; overflow-y: auto; font-size: 0.9em; color: #ccc; display: flex; flex-direction: column;">
+                            <div id="activityLogContent" style="height: 160px; overflow-y: auto; font-size: 0.9em; color: #ccc; display: flex; flex-direction: column;">
                                 <div style="text-align: center; color: #888; padding: 10px;">No activity yet</div>
                             </div>
                         </div>
@@ -1710,53 +2752,99 @@
         
         function playSound(type) {
             if (gameSettings.volume === 0) return; // Muted
-            
-            const oscillator = audioContext.createOscillator();
-            const gainNode = audioContext.createGain();
-            
-            oscillator.connect(gainNode);
-            gainNode.connect(audioContext.destination);
-            
-            const baseVolume = gameSettings.volume;
-            switch(type) {
+            if (audioContext.state === 'suspended') audioContext.resume();
+            const ctx = audioContext;
+            const vol = gameSettings.volume;
+            const t = ctx.currentTime + 0.005;
+
+            if (!ctx._master) {
+                const comp = ctx.createDynamicsCompressor();
+                comp.threshold.value = -18; comp.ratio.value = 4;
+                const g = ctx.createGain(); g.gain.value = 0.9;
+                g.connect(comp); comp.connect(ctx.destination);
+                ctx._master = g;
+                const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+                ctx._noise = buf;
+            }
+
+            const tone = (f, at, dur, o = {}) => {
+                const osc = ctx.createOscillator(), g = ctx.createGain();
+                osc.type = o.type || 'sine';
+                osc.frequency.setValueAtTime(f, at);
+                if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, at + dur);
+                const v = (o.v || 0.2) * vol;
+                g.gain.setValueAtTime(0.0001, at);
+                g.gain.linearRampToValueAtTime(v, at + (o.a || 0.006));
+                g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+                osc.connect(g); g.connect(ctx._master);
+                osc.start(at); osc.stop(at + dur + 0.05);
+            };
+            const noise = (at, dur, o = {}) => {
+                const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+                src.buffer = ctx._noise;
+                f.type = o.type || 'bandpass';
+                f.Q.value = o.q || 1;
+                f.frequency.setValueAtTime(o.f || 2000, at);
+                if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, at + dur);
+                const v = (o.v || 0.2) * vol;
+                g.gain.setValueAtTime(0.0001, at);
+                g.gain.linearRampToValueAtTime(v, at + (o.a || 0.004));
+                g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+                src.connect(f); f.connect(g); g.connect(ctx._master);
+                src.start(at, Math.random() * 0.5); src.stop(at + dur + 0.05);
+            };
+
+            switch (type) {
                 case 'click':
-                    oscillator.frequency.value = 800;
-                    gainNode.gain.setValueAtTime(0.1 * baseVolume, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01 * baseVolume, audioContext.currentTime + 0.1);
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.1);
+                    tone(1900, t, 0.05, { type: 'triangle', v: 0.1, to: 1200 });
+                    tone(2800, t, 0.03, { v: 0.04 });
                     break;
                 case 'card-select':
-                    // Paper-like sound: quick noise burst
-                    oscillator.type = 'square';
-                    oscillator.frequency.value = 150;
-                    gainNode.gain.setValueAtTime(0.08 * baseVolume, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01 * baseVolume, audioContext.currentTime + 0.08);
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.08);
+                    noise(t, 0.08, { type: 'highpass', f: 3200, v: 0.14 });
+                    tone(260, t, 0.1, { v: 0.14, to: 150 });
                     break;
                 case 'lock-in':
-                    oscillator.frequency.value = 1200;
-                    gainNode.gain.setValueAtTime(0.2 * baseVolume, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01 * baseVolume, audioContext.currentTime + 0.3);
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.3);
+                    tone(150, t, 0.25, { v: 0.45, to: 45 });
+                    noise(t, 0.14, { type: 'lowpass', f: 1200, v: 0.3, to: 300 });
+                    tone(784, t + 0.06, 0.5, { type: 'triangle', v: 0.12 });
+                    tone(1175, t + 0.11, 0.55, { type: 'triangle', v: 0.1 });
                     break;
                 case 'burn':
-                    oscillator.type = 'sawtooth';
-                    oscillator.frequency.value = 200;
-                    gainNode.gain.setValueAtTime(0.15 * baseVolume, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01 * baseVolume, audioContext.currentTime + 0.4);
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.4);
+                    noise(t, 0.8, { f: 2200, to: 250, q: 0.7, v: 0.24 });
+                    tone(95, t, 0.7, { type: 'sawtooth', v: 0.1, to: 38 });
+                    for (let i = 0; i < 7; i++) {
+                        noise(t + 0.06 + i * 0.09 + Math.random() * 0.05, 0.03, { type: 'highpass', f: 3500 + Math.random() * 3000, v: 0.2 });
+                    }
+                    break;
+                case 'ruby':
+                    tone(55, t, 1.0, { type: 'sawtooth', v: 0.14, to: 120, a: 0.35 });
+                    noise(t, 1.0, { f: 350, to: 3400, q: 0.6, v: 0.24, a: 0.3 });
+                    tone(120, t + 0.3, 0.4, { v: 0.45, to: 38 });
+                    noise(t + 0.3, 0.2, { type: 'lowpass', f: 1400, v: 0.3, to: 250 });
+                    [196, 293.66, 392].forEach(f => tone(f, t + 0.3, 1.0, { type: 'sawtooth', v: 0.06 }));
+                    for (let i = 0; i < 12; i++) noise(t + 0.35 + i * 0.07 + Math.random() * 0.05, 0.03, { type: 'highpass', f: 3500 + Math.random() * 3500, v: 0.2 });
+                    break;
+                case 'amethyst':
+                    [220, 329.63, 440].forEach(f => tone(f, t, 1.8, { v: 0.09, a: 0.55 }));
+                    noise(t, 1.2, { type: 'highpass', f: 5000, to: 9000, v: 0.05, a: 0.5 });
+                    [880, 1108.7, 1318.5, 1661.2, 1975.5, 2217.5, 2637].forEach((f, i) => {
+                        tone(f, t + 0.3 + i * 0.075, 1.0, { type: 'triangle', v: 0.09 });
+                        tone(f * 2, t + 0.3 + i * 0.075, 0.6, { v: 0.025 });
+                    });
+                    tone(1318.5, t + 0.9, 1.5, { v: 0.12 });
+                    tone(60, t + 0.85, 0.5, { v: 0.2, to: 40 });
+                    break;
+                case 'zoom':
+                    noise(t, 0.22, { f: 500, to: 2600, q: 0.9, v: 0.12, a: 0.05 });
+                    tone(420, t, 0.18, { v: 0.07, to: 840 });
                     break;
                 case 'success':
-                    oscillator.frequency.value = 1000;
-                    gainNode.gain.setValueAtTime(0.2 * baseVolume, audioContext.currentTime);
-                    oscillator.frequency.exponentialRampToValueAtTime(1500, audioContext.currentTime + 0.2);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01 * baseVolume, audioContext.currentTime + 0.3);
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.3);
+                    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                        tone(f, t + i * 0.09, 0.45, { type: 'triangle', v: 0.15 });
+                        tone(f * 2, t + i * 0.09, 0.3, { v: 0.04 });
+                    });
                     break;
             }
         }
@@ -1913,34 +3001,21 @@
                 POSITIONS.forEach(pos => {
                     const card = player.lineup[pos];
                     if (card) {
-                        let cardColor = '';
-                        if (card.ovr >= 92) cardColor = 'linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%)'; // Amethyst
-                        else if (card.ovr >= 87) cardColor = 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)'; // Ruby
-                        else if (card.ovr >= 83) cardColor = 'linear-gradient(135deg, #2ECC71 0%, #27AE60 100%)'; // Emerald
-                        else if (card.ovr >= 80) cardColor = 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)'; // Diamond
-                        else if (card.ovr >= 78) cardColor = 'linear-gradient(135deg, #DAA520 0%, #B8860B 100%)'; // Gold
-                        else if (card.ovr >= 76) cardColor = 'linear-gradient(135deg, #A9A9A9 0%, #808080 100%)'; // Silver
-                        else cardColor = 'linear-gradient(135deg, #CD7F32 0%, #8B4513 100%)'; // Bronze (includes Benchwarmer)
-                        
                         const penalty = !card.positions.includes(pos) ? calculatePositionPenalty(card, pos) : 0;
+                        const reviewExtra = (penalty > 0 ? `<div class="cf-penalty">-${penalty} OVR</div>` : '') +
+                                            (card === player.captain ? '<div class="cf-captain" title="Captain">⭐</div>' : '');
                         
                         html += `
-                            <div style="background: ${cardColor}; padding: 10px; border-radius: 8px; text-align: center; border: 2px solid rgba(255,255,255,0.3);">
-                                <div style="font-size: 0.7em; font-weight: bold; color: #ffd700;">${pos} SLOT</div>
-                                <div style="font-size: 0.8em; font-weight: bold; margin-top: 5px;">${card.name}</div>
-                                <div style="font-size: 1.2em; font-weight: bold; margin: 5px 0;">${card.ovr} OVR</div>
-                                <div style="font-size: 0.7em;">${card.positions.join('/')}</div>
-                                <div style="font-size: 0.65em; margin-top: 3px;">${card.primary} | Era ${card.era}</div>
-                                <div style="font-size: 0.65em; color: rgba(255,255,255,0.7);">Rank #${card.rank}</div>
-                                ${penalty > 0 ? `<div style="font-size: 0.75em; color: #ff9999; margin-top: 3px; font-weight: bold;">-${penalty} OVR PENALTY</div>` : ''}
-                                ${card === player.captain ? '<div style="font-size: 0.75em; color: #ffd700; margin-top: 3px;">⭐ CAPTAIN</div>' : ''}
+                            <div style="text-align: center;">
+                                <div style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: 0.1em; color: #ffd24a; margin-bottom: 8px; font-size: 1.1em;">${pos}</div>
+                                ${miniCardHTML(card, reviewExtra, card === player.captain ? 'is-captain' : '', effectiveCardOvr(player, card, pos))}
                             </div>
                         `;
                     } else {
                         html += `
-                            <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; text-align: center; border: 2px dashed rgba(255,255,255,0.2);">
-                                <div style="font-size: 0.7em; font-weight: bold; color: #ffd700;">${pos} SLOT</div>
-                                <div style="font-size: 0.75em; margin-top: 15px; color: #888;">Empty</div>
+                            <div style="text-align: center;">
+                                <div style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: 0.1em; color: rgba(255,210,74,0.5); margin-bottom: 8px; font-size: 1.1em;">${pos}</div>
+                                <div style="aspect-ratio: 5 / 7; max-width: 170px; margin: 0 auto; border: 2px dashed rgba(255,255,255,0.18); border-radius: 10px; background: rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; color: #6d7090; font-size: 0.9em;">Empty</div>
                             </div>
                         `;
                     }
@@ -1958,89 +3033,132 @@
             playSound('click');
             const modal = document.getElementById('modalBody');
             modal.innerHTML = `
-                <div style="max-height: 500px; overflow-y: auto; text-align: left;">
-                    <h2 style="color: #ffd700;">Starting Five - Game Rules</h2>
-                    
-                    <h3 style="color: #90EE90; margin-top: 20px;">🎯 Objective</h3>
-                    <p>Build the best starting lineup of 5 NBA players by strategically drafting cards and maximizing your Team OVR (Overall Rating).</p>
-                    
-                    <h3 style="color: #90EE90; margin-top: 20px;">🏀 Setup</h3>
+                <div class="ins">
+                    <div class="ins-hero">
+                        <div class="ins-hero-title">Build the best starting five</div>
+                        <p>Collect NBA legends, lock one into each position (PG, SG, SF, PF, C) and finish with the highest Team OVR. Every card you lock in, ask for or burn changes what your opponents can do, so every turn is a trade-off.</p>
+                    </div>
+
+                    <div class="ins-steps">
+                        <div class="ins-step"><b>1</b><span>Deal</span><small>8 cards each</small></div>
+                        <div class="ins-step"><b>2</b><span>Captain</span><small>Hidden pick</small></div>
+                        <div class="ins-step"><b>3</b><span>Take turns</span><small>Ask, lock in, burn</small></div>
+                        <div class="ins-step"><b>4</b><span>Fill 5 slots</span><small>Game ends</small></div>
+                        <div class="ins-step"><b>5</b><span>Highest OVR</span><small>Wins</small></div>
+                    </div>
+
+                    <h3>Setup</h3>
                     <ul>
-                        <li>Each player is dealt 8 cards</li>
-                        <li>Select a captain from your hand and place it face-down in any position</li>
-                        <li>The player with the WORST captain (highest rank number) goes first</li>
+                        <li>Everyone is dealt <strong>8 cards</strong>.</li>
+                        <li>Pick a <strong>captain</strong> from your hand and lock it into any slot. Captains stay face-down until everyone has chosen, then all are revealed.</li>
+                        <li>Whoever revealed the <strong>weakest captain</strong> (highest card number) goes first.</li>
                     </ul>
-                    
-                    <h3 style="color: #90EE90; margin-top: 20px;">🎮 Turn Flow</h3>
-                    <p><strong>1. Ask for a Position</strong></p>
+
+                    <h3>On your turn</h3>
+                    <div class="ins-grid">
+                        <div class="ins-card">
+                            <div class="ins-tag">Step 1</div>
+                            <h4>Ask for a position</h4>
+                            <p>Name a position (PG, SG, SF, PF or C) and pick an opponent.</p>
+                            <ul>
+                                <li><strong>They have it:</strong> they hand over their best card at that position, draw a replacement, and you burn one card from your hand.</li>
+                                <li><strong>They don't:</strong> they simply draw a card. You keep everything.</li>
+                            </ul>
+                        </div>
+                        <div class="ins-card">
+                            <div class="ins-tag">Step 2</div>
+                            <h4>Lock in a card</h4>
+                            <p>Optional. Select a card, then click a slot it can fill.</p>
+                            <ul>
+                                <li>You pass your <strong>best remaining card</strong> to the player on your right and draw a new one.</li>
+                                <li>They burn a card.</li>
+                                <li>Play moves to the player on your left.</li>
+                            </ul>
+                        </div>
+                        <div class="ins-card">
+                            <div class="ins-tag">Step 3</div>
+                            <h4>End turn</h4>
+                            <p>Not locking anything in? Press <strong>End Turn</strong> and play moves to your left.</p>
+                            <p class="ins-note">You can ask for a position once per turn, then you must lock in or end your turn.</p>
+                        </div>
+                        <div class="ins-card">
+                            <div class="ins-tag">Clock</div>
+                            <h4>Timers</h4>
+                            <ul>
+                                <li><strong>60 seconds</strong> per turn</li>
+                                <li><strong>20 seconds</strong> to burn a card or pick a captain</li>
+                                <li>If time runs out, an AI plays that move for you.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Where cards can go</h3>
+                    <table class="ins-table">
+                        <tr><th>Card</th><th>Natural slot</th><th>Out of position</th></tr>
+                        <tr><td>PG</td><td>PG</td><td>SG <em>(-4)</em></td></tr>
+                        <tr><td>SG</td><td>SG</td><td>PG, SF <em>(-6)</em></td></tr>
+                        <tr><td>SF</td><td>SF</td><td>SG, PF <em>(-6)</em></td></tr>
+                        <tr><td>PF</td><td>PF</td><td>SF, C <em>(-6)</em></td></tr>
+                        <tr><td>C</td><td>C</td><td>PF <em>(-4)</em></td></tr>
+                        <tr><td>LeBron James</td><td>SF</td><td>Any slot <em>(-4)</em></td></tr>
+                    </table>
+                    <p class="ins-note">The penalty is taken off the card's OVR. A penalised card shows its lower rating in <span class="ins-red">red</span>.</p>
+
+                    <h3>Bonuses</h3>
+                    <div class="ins-grid">
+                        <div class="ins-card">
+                            <h4>Team chemistry</h4>
+                            <p>Cards from the same team. Each team counts separately and bonuses stack.</p>
+                            <div class="ins-chips"><span>2 cards <b>+2</b></span><span>3 cards <b>+4</b></span><span>4 cards <b>+8</b></span><span>5 cards <b>+16</b></span></div>
+                            <p class="ins-note">2 Lakers + 2 Celtics = +2 +2 = +4</p>
+                        </div>
+                        <div class="ins-card">
+                            <h4>Era synergy</h4>
+                            <p>Cards that share an era number. These stack too.</p>
+                            <div class="ins-chips"><span>3 cards <b>+2</b></span><span>4 cards <b>+4</b></span><span>5 cards <b>+8</b></span></div>
+                            <p class="ins-note">3 Era 4 + 3 Era 5 = +2 +2 = +4</p>
+                        </div>
+                        <div class="ins-card">
+                            <h4>GOAT bonus</h4>
+                            <p>LeBron James or Michael Jordan get <strong class="ins-green">+4</strong> if none of your other locked-in cards is 90 OVR or higher.</p>
+                        </div>
+                    </div>
+
+                    <h3>Reading a card</h3>
+                    <div class="ins-grid">
+                        <div class="ins-card">
+                            <ul>
+                                <li>The big number is the card's OVR. <span class="ins-green">Green</span> means it is boosted, <span class="ins-red">red</span> means it is penalised.</li>
+                                <li>Cards in your hand preview what they would add if locked in (🤝 team, 📅 era, 🐐 GOAT).</li>
+                                <li>The jersey shows the player's name and number, with their team's logo in the corner.</li>
+                                <li>Click the 🔍 on a hand card, or click any locked-in card, to see it full size.</li>
+                            </ul>
+                        </div>
+                        <div class="ins-card">
+                            <h4>Rarity</h4>
+                            <div class="ins-rarity">
+                                <span class="r-amethyst">Amethyst <i>92+</i></span>
+                                <span class="r-ruby">Ruby <i>87-91</i></span>
+                                <span class="r-emerald">Emerald <i>83-86</i></span>
+                                <span class="r-diamond">Diamond <i>80-82</i></span>
+                                <span class="r-gold">Gold <i>78-79</i></span>
+                                <span class="r-silver">Silver <i>76-77</i></span>
+                                <span class="r-bronze">Bronze <i>under 76</i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Ending the game</h3>
                     <ul>
-                        <li>Ask any opponent for a specific position (PG, SG, SF, PF, C)</li>
-                        <li>If they have it: They give you their BEST card (highest OVR) with that position → They draw a card → You burn a card</li>
-                        <li>If they don't have it: They draw a card → You don't burn (you keep all your cards!)</li>
+                        <li>The game ends as soon as a player fills all 5 slots.</li>
+                        <li>Anyone with empty slots has them filled automatically with their best fitting cards from hand, or a <strong>Benchwarmer (70 OVR)</strong> if nothing fits.</li>
+                        <li>Highest Team OVR wins. If it is tied, the player holding the best card in their hand wins (the <strong>Sixth Man tiebreaker</strong>).</li>
                     </ul>
-                    
-                    <p><strong>2. Lock In a Card (Optional)</strong></p>
-                    <ul>
-                        <li>Place a card from your hand into a position slot</li>
-                        <li>You give your BEST card to the player <strong>counterclockwise</strong> (to your right)</li>
-                        <li>You draw a card</li>
-                        <li>They burn a card</li>
-                        <li>The player <strong>clockwise</strong> from you (to your left) takes their turn next</li>
-                    </ul>
-                    
-                    <p><strong>3. End Turn</strong></p>
-                    <ul>
-                        <li>If you didn't lock in a card, click "End Turn"</li>
-                        <li>Next player <strong>clockwise</strong> (to your left) takes their turn</li>
-                    </ul>
-                    
-                    <h3 style="color: #90EE90; margin-top: 20px;">📊 Position Rules</h3>
-                    <p>Cards can only be placed in valid positions:</p>
-                    <ul>
-                        <li><strong>PG</strong> → PG or SG</li>
-                        <li><strong>SG</strong> → PG, SG, or SF</li>
-                        <li><strong>SF</strong> → SG, SF, or PF</li>
-                        <li><strong>PF</strong> → SF, PF, or C</li>
-                        <li><strong>C</strong> → PF or C</li>
-                        <li><strong>LeBron James</strong> → ANY position (special ability!)</li>
-                    </ul>
-                    
-                    <h3 style="color: #90EE90; margin-top: 20px;">⚠️ Out-of-Position Penalties</h3>
-                    <ul>
-                        <li>Adjacent positions (SG/SF, SF/PF): <strong>-6 OVR</strong></li>
-                        <li>PG→SG or C→PF: <strong>-4 OVR</strong></li>
-                        <li>LeBron out of SF: <strong>-4 OVR</strong> (instead of -6)</li>
-                    </ul>
-                    
-                    <h3 style="color: #90EE90; margin-top: 20px;">🤝 Bonuses (STACKING!)</h3>
-                    <p><strong>GOAT Bonus:</strong> LeBron/Jordan get +4 OVR if you have no other 90+ OVR cards</p>
-                    
-                    <p><strong>Team Chemistry (bonuses stack!):</strong></p>
-                    <ul>
-                        <li>2 same team cards: <strong>+2 OVR</strong></li>
-                        <li>3 same team cards: <strong>+4 OVR</strong></li>
-                        <li>4 same team cards: <strong>+8 OVR</strong></li>
-                        <li>5 same team cards: <strong>+16 OVR</strong></li>
-                        <li>Example: 2 Lakers + 2 Celtics = +2 + +2 = <strong>+4 OVR total</strong></li>
-                    </ul>
-                    
-                    <p><strong>Era Synergy (bonuses stack!):</strong></p>
-                    <ul>
-                        <li>3 cards with same era: <strong>+2 OVR</strong></li>
-                        <li>4 cards with same era: <strong>+4 OVR</strong></li>
-                        <li>5 cards with same era: <strong>+8 OVR</strong></li>
-                        <li>Example: 3 Era 4 cards + 3 Era 5 cards = +2 + +2 = <strong>+4 OVR total</strong></li>
-                    </ul>
-                    
-                    <h3 style="color: #90EE90; margin-top: 20px;">🎯 Winning</h3>
-                    <p>First player to complete their starting lineup (5 cards) triggers the end of the game. Empty positions are automatically filled with the best available cards from your hand (or benchwarmers if none fit). The player with the HIGHEST Team OVR wins!</p>
-                    
-                    <p style="margin-top: 20px; padding: 10px; background: rgba(255,215,0,0.2); border-radius: 5px;">
-                        <strong>💡 Pro Tip:</strong> Cards in your hand show potential bonuses (🤝 for team, 📅 for era, 🐐 for GOAT) to help you make strategic decisions!
-                    </p>
+
+                    <div class="ins-tip"><b>Tip</b> When you lock in, your best card still in hand is the one you pass on. Lock your strongest cards into slots early so they can't be handed to a rival.</div>
                 </div>
             `;
-            showModal('📖 Game Instructions');
+            showModal('📋 How to Play');
         }
 
         function showCardIndex() {
@@ -2058,7 +3176,7 @@
             const optionStyle = 'style="background: #1a1a2e; color: white;"';
             
             let controlsHtml = `
-                <div style="position: sticky; top: 0; background: #1a1a2e; padding-bottom: 12px; z-index: 5;">
+                <div style="position: sticky; top: 0; background: #1c1f3d; padding-bottom: 12px; z-index: 5;">
                     <input type="text" id="cardIndexSearch" placeholder="Search players..." 
                            oninput="filterCardIndex()"
                            style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid rgba(255,215,0,0.4); background: rgba(255,255,255,0.08); color: white; font-size: 1em; box-sizing: border-box;">
@@ -2129,27 +3247,10 @@
                 if (cards.length === 0) continue;
                 
                 html += `<h3 style="margin-top: 20px; color: #ffd700;">${tierName} (${cards.length} cards)</h3>`;
-                html += '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 20px;">';
+                html += '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 12px; padding-top: 10px; margin-bottom: 24px;">';
                 
                 cards.forEach(card => {
-                    let cardColor = '';
-                    if (card.ovr >= 92) cardColor = 'linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%)'; // Amethyst
-                    else if (card.ovr >= 87) cardColor = 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)'; // Ruby
-                    else if (card.ovr >= 83) cardColor = 'linear-gradient(135deg, #2ECC71 0%, #27AE60 100%)'; // Emerald
-                    else if (card.ovr >= 80) cardColor = 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)'; // Diamond
-                    else if (card.ovr >= 78) cardColor = 'linear-gradient(135deg, #DAA520 0%, #B8860B 100%)'; // Gold
-                    else if (card.ovr >= 76) cardColor = 'linear-gradient(135deg, #A9A9A9 0%, #808080 100%)'; // Silver
-                    else cardColor = 'linear-gradient(135deg, #CD7F32 0%, #8B4513 100%)'; // Bronze
-                    
-                    html += `
-                        <div style="background: ${cardColor}; padding: 10px; border-radius: 8px; text-align: center; border: 2px solid rgba(255,255,255,0.3);">
-                            <div style="font-size: 0.8em; font-weight: bold;">${card.name}</div>
-                            <div style="font-size: 1.2em; font-weight: bold; margin: 5px 0;">${card.ovr} OVR</div>
-                            <div style="font-size: 0.7em;">${card.positions.join('/')}</div>
-                            <div style="font-size: 0.65em; margin-top: 3px;">${card.primary} | Era ${card.era}</div>
-                            <div style="font-size: 0.65em; color: rgba(255,255,255,0.7);">Rank #${card.rank}</div>
-                        </div>
-                    `;
+                    html += miniCardHTML(card);
                 });
                 
                 html += '</div>';
@@ -2159,6 +3260,7 @@
         }
 
         function startGame() {
+            handSeen = {}; lineupSeen = new Set(); lastTeamOvr = {}; lastBurnTop = null;
             const humanCount = gameState.menuState.humanPlayers;
             const aiCount = gameState.menuState.aiPlayers;
             const totalPlayers = humanCount + aiCount;
@@ -2426,7 +3528,7 @@
                 <div class="player-header">
                     <div class="player-name" style="${isYou ? 'color: #ffa500; text-shadow: 0 0 10px rgba(255,165,0,0.5);' : ''}">${player.name}</div>
                     <div class="team-ovr">
-                        ${showTeamOVR ? `${teamOVR} OVR` : '??? OVR'}
+                        ${showTeamOVR ? `<span class="ovr-num">${teamOVR}</span> OVR` : '??? OVR'}
                         ${showTeamOVR && goatBonus > 0 ? `<span style="color: #00ff00; font-size: 0.8em; margin-left: 5px;">🐐+${goatBonus}</span>` : ''}
                         ${showTeamOVR && teamBonus > 0 ? `<span style="color: #00ff00; font-size: 0.8em; margin-left: 5px;">🤝+${teamBonus}</span>` : ''}
                         ${showTeamOVR && eraBonus > 0 ? `<span style="color: #00ff00; font-size: 0.8em; margin-left: 5px;">📅+${eraBonus}</span>` : ''}
@@ -2442,6 +3544,16 @@
             `;
             
             container.appendChild(playerDiv);
+            
+            // Count the Team OVR up or down when it changes
+            const ovrNum = playerDiv.querySelector('.ovr-num');
+            if (ovrNum) {
+                const prevOvr = lastTeamOvr[player.id];
+                if (prevOvr !== undefined && prevOvr !== teamOVR && !prefersReducedMotion()) {
+                    animateCount(ovrNum, prevOvr, teamOVR);
+                }
+                lastTeamOvr[player.id] = teamOVR;
+            }
             
             // Render lineup
             renderLineup(player);
@@ -2478,6 +3590,7 @@
                     if (gameState.phase === 'captainSelection' && player.captainHidden) {
                         // Captain already placed, don't make slots clickable
                     } else if (canPlaceCardAtPosition(cardToPlace, pos)) {
+                        slot.classList.add('slot-ready');
                         slot.style.cursor = 'pointer';
                         slot.style.borderColor = 'rgba(255, 215, 0, 0.8)';
                         slot.style.borderStyle = 'solid';
@@ -2503,6 +3616,7 @@
                 slot.appendChild(label);
 
                 const card = player.lineup[pos];
+                slot.classList.toggle('slot-empty', !card);
                 if (card) {
                     // During captain selection, hide OTHER players' captain cards until all are placed
                     const isOwnView = (gameState.viewMode === 'separate' && player.id === gameState.currentView) || 
@@ -2511,32 +3625,49 @@
                     
                     if (gameState.phase === 'captainSelection' && card === player.captain && !isOwnView) {
                         const hiddenDiv = document.createElement('div');
-                        hiddenDiv.style.cssText = 'padding: 15px; text-align: center; background: rgba(0,0,0,0.5); border-radius: 8px;';
+                        hiddenDiv.className = 'card-back';
                         hiddenDiv.innerHTML = `
-                            <div style="font-size: 1.5em;">🃏</div>
-                            <div style="font-size: 0.7em; margin-top: 5px; color: #ffd700;">CAPTAIN</div>
-                            <div style="font-size: 0.6em; color: #888;">Hidden</div>
+                            <div class="cb-ball">🏀</div>
+                            <div class="cb-text">CAPTAIN</div>
                         `;
                         slot.appendChild(hiddenDiv);
                     } else {
-                        const cardDiv = createCardElement(card, false);
+                        const eff = effectiveCardOvr(player, card, pos);
+                        const cardDiv = createCardElement(card, false, eff);
+                        
+                        // Animate cards that just arrived in this slot
+                        const seenKey = `${player.id}:${pos}:${card.rank}`;
+                        if (!lineupSeen.has(seenKey)) {
+                            lineupSeen.add(seenKey);
+                            cardDiv.classList.add('slam');
+                            const slamTier = getTier(card.ovr);
+                            cardDiv.appendChild(buildBurst(slamTier));
+                            if (slamTier === 'ruby') { screenFlash('rgba(255,110,30,0.55)'); playSound('ruby'); }
+                            else if (slamTier === 'amethyst') { screenFlash('rgba(190,110,255,0.6)'); playSound('amethyst'); }
+                            if (card.ovr >= 87) {
+                                const area = lineupDiv.closest('.player-area');
+                                if (area) area.classList.add('shake');
+                            }
+                        }
                         
                         // Show if card is out of position
                         if (!card.positions.includes(pos)) {
                             const penalty = calculatePositionPenalty(card, pos);
                             if (penalty > 0) {
                                 const penaltyLabel = document.createElement('div');
-                                penaltyLabel.style.cssText = 'font-size: 0.7em; color: #ff9999; margin-top: 5px;';
+                                penaltyLabel.className = 'cf-penalty';
                                 penaltyLabel.textContent = `-${penalty} OVR`;
                                 cardDiv.appendChild(penaltyLabel);
                             }
                         }
                         
                         if (card === player.captain) {
-                            const captainLabel = document.createElement('div');
-                            captainLabel.style.cssText = 'font-size: 0.7em; margin-top: 5px; color: #ffd700;';
-                            captainLabel.textContent = '⭐ CAPTAIN';
-                            cardDiv.appendChild(captainLabel);
+                            cardDiv.classList.add('is-captain');
+                            const captainBadge = document.createElement('div');
+                            captainBadge.className = 'cf-captain';
+                            captainBadge.title = 'Captain';
+                            captainBadge.textContent = '⭐';
+                            cardDiv.appendChild(captainBadge);
                         }
                         
                         slot.appendChild(cardDiv);
@@ -2849,9 +3980,11 @@
             const handDiv = document.getElementById(`hand-${player.id}`);
             handDiv.innerHTML = '';
 
+            let freshCount = 0;
+            let revealSound = null;
             player.hand.forEach((card, index) => {
                 const cardDiv = document.createElement('div');
-                cardDiv.className = 'hand-card';
+                cardDiv.className = 'hand-card fcard tier-' + getTier(card.ovr);
                 
                 // Check if this is the newly acquired card
                 const isNewCard = gameState.newlyAcquiredCard === card;
@@ -2875,25 +4008,15 @@
                     }
                 }
                 
-                // Color based on OVR rating - NEW RARITY SYSTEM
-                let cardColor = '';
-                if (card.ovr >= 92) cardColor = 'linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%)'; // Amethyst
-                else if (card.ovr >= 87) cardColor = 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)'; // Ruby
-                else if (card.ovr >= 83) cardColor = 'linear-gradient(135deg, #2ECC71 0%, #27AE60 100%)'; // Emerald
-                else if (card.ovr >= 80) cardColor = 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)'; // Diamond
-                else if (card.ovr >= 78) cardColor = 'linear-gradient(135deg, #DAA520 0%, #B8860B 100%)'; // Gold (darker)
-                else if (card.ovr >= 76) cardColor = 'linear-gradient(135deg, #A9A9A9 0%, #808080 100%)'; // Silver (darker)
-                else cardColor = 'linear-gradient(135deg, #CD7F32 0%, #8B4513 100%)'; // Bronze (includes Benchwarmer)
+                skinCard(cardDiv, card);
+                if (isNewCard) cardDiv.classList.add('is-new');
                 
-                cardDiv.style.background = cardColor;
-                
-                // Special styling for newly acquired card
-                if (isNewCard) {
-                    cardDiv.style.borderColor = '#00ffff';
-                    cardDiv.style.borderWidth = '4px';
-                    cardDiv.style.borderStyle = 'solid';
-                    cardDiv.style.boxShadow = '0 0 20px #00ffff';
-                    cardDiv.style.animation = 'pulse 1.5s infinite';
+                // Deal-in animation for cards this hand has not shown before
+                const seenSet = (handSeen[player.id] = handSeen[player.id] || new Set());
+                if (!seenSet.has(card.rank)) {
+                    seenSet.add(card.rank);
+                    cardDiv.classList.add('deal');
+                    cardDiv.style.setProperty('--delay', (freshCount++ * 0.07) + 's');
                 }
                 
                 // Disable selection if player already has a captain (during captain selection)
@@ -2913,22 +4036,27 @@
                     cardDiv.onclick = () => selectCard(player.id, card);
                 }
                 
-                cardDiv.innerHTML = `
-                    <div style="font-size: ${card.name.length > 18 ? '0.65em' : card.name.length > 15 ? '0.7em' : '0.75em'}; font-weight: bold;">${card.name}</div>
-                    <div style="font-size: 1.3em; font-weight: bold; margin: 5px 0;">${card.ovr}</div>
-                    <div style="font-size: 0.65em;">${card.positions.join('/')}</div>
-                    <div style="font-size: 0.6em; color: rgba(255,255,255,0.8); margin-top: 3px;">${card.primary} | E${card.era}</div>
-                    <div style="font-size: 0.6em; color: rgba(255,255,255,0.7); margin-top: 2px;">#${card.rank}</div>
-                    ${bonuses.total > 0 || hasGoatBonus ? `<div style="font-size: 0.65em; color: #00ff00; margin-top: 3px; font-weight: bold;">${bonuses.teamChemistry > 0 ? '🤝+' + bonuses.teamChemistry : ''}${(bonuses.teamChemistry > 0 && bonuses.era > 0) || (bonuses.teamChemistry > 0 && hasGoatBonus) ? ' ' : ''}${bonuses.era > 0 ? '📅+' + bonuses.era : ''}${((bonuses.era > 0 || bonuses.teamChemistry > 0) && hasGoatBonus) ? ' ' : ''}${hasGoatBonus ? '🐐+4' : ''}</div>` : ''}
-                    ${isNewCard ? '<div style="font-size: 0.65em; color: #00ffff; margin-top: 3px; font-weight: bold;">⭐ NEW ⭐</div>' : ''}
-                `;
+                const bonusHTML = (bonuses.total > 0 || hasGoatBonus) ? `<div class="cf-bonus">${bonuses.teamChemistry > 0 ? '🤝+' + bonuses.teamChemistry : ''}${(bonuses.teamChemistry > 0 && bonuses.era > 0) || (bonuses.teamChemistry > 0 && hasGoatBonus) ? ' ' : ''}${bonuses.era > 0 ? '📅+' + bonuses.era : ''}${((bonuses.era > 0 || bonuses.teamChemistry > 0) && hasGoatBonus) ? ' ' : ''}${hasGoatBonus ? '🐐+4' : ''}</div>` : '';
+                const handDisp = card.ovr + bonuses.total + (hasGoatBonus ? 4 : 0);
+                const handNotes = [];
+                if (bonuses.teamChemistry > 0) handNotes.push(`Team chemistry if locked in: +${bonuses.teamChemistry}`);
+                if (bonuses.era > 0) handNotes.push(`Era bonus if locked in: +${bonuses.era}`);
+                if (hasGoatBonus) handNotes.push('GOAT bonus: +4');
+                cardDiv.innerHTML = cardFaceHTML(card, bonusHTML + (isNewCard ? '<div class="cf-new">NEW</div>' : ''), { disp: handDisp, note: handNotes.join('  |  ') });
                 
+                if (cardDiv.classList.contains('deal')) {
+                    const tr = getTier(card.ovr);
+                    if (tr === 'amethyst') revealSound = 'amethyst';
+                    else if (tr === 'ruby' && revealSound !== 'amethyst') revealSound = 'ruby';
+                }
                 handDiv.appendChild(cardDiv);
             });
+            if (revealSound) setTimeout(() => playSound(revealSound), 250);
         }
 
         function burnCard(playerId, card) {
             if (gameState.phase === 'final') return; // Game is over, no more actions allowed
+            playBurnFx(card);
             
             const player = gameState.players[playerId];
             
@@ -3069,29 +4197,402 @@
             burnCard(playerId, card);
         }
 
-        function createCardElement(card, showDetails = true) {
+        // ==================== CARD DESIGN + ANIMATION HELPERS ====================
+        let handSeen = {};          // per-player set of hand cards already shown (drives the deal-in animation)
+        let lineupSeen = new Set(); // lineup cards already shown (drives the slam-in animation)
+        let lastTeamOvr = {};       // last Team OVR shown per player (drives the count-up)
+        let lastBurnTop = null;     // top card of the burn pile last time it rendered
+        let lastLogRendered = 0;    // number of activity log rows last rendered
+
+        function prefersReducedMotion() {
+            return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        }
+
+        function getTier(ovr) {
+            if (ovr >= 92) return 'amethyst';
+            if (ovr >= 87) return 'ruby';
+            if (ovr >= 83) return 'emerald';
+            if (ovr >= 80) return 'diamond';
+            if (ovr >= 78) return 'gold';
+            if (ovr >= 76) return 'silver';
+            return 'bronze';
+        }
+
+        // ==================== TEAM + JERSEY DATA ====================
+        // c1 = jersey body, c2 = trim, t = lettering colour. Logos come from ESPN's CDN; if one fails to load the card falls back to the team code.
+        const TEAMS = {
+            ATL: { logo: 'atl',  c1: '#e03a3e', c2: '#fdb927', t: '#ffffff' },
+            BKN: { logo: 'bkn',  c1: '#1c1c1e', c2: '#ffffff', t: '#ffffff' },
+            BOS: { logo: 'bos',  c1: '#007a33', c2: '#ffffff', t: '#ffffff' },
+            CHA: { logo: 'cha',  c1: '#00788c', c2: '#1d1160', t: '#ffffff' },
+            CHI: { logo: 'chi',  c1: '#ce1141', c2: '#111111', t: '#ffffff' },
+            CHS: { logo: null,   c1: '#b5121b', c2: '#ffffff', t: '#ffffff' },
+            CLE: { logo: 'cle',  c1: '#860038', c2: '#fdbb30', t: '#fdbb30' },
+            DAL: { logo: 'dal',  c1: '#0064b1', c2: '#bbc4ca', t: '#ffffff' },
+            DEN: { logo: 'den',  c1: '#0e2240', c2: '#fec524', t: '#fec524' },
+            DET: { logo: 'det',  c1: '#1d42ba', c2: '#c8102e', t: '#ffffff' },
+            GSW: { logo: 'gs',   c1: '#1d428a', c2: '#ffc72c', t: '#ffc72c' },
+            HOU: { logo: 'hou',  c1: '#ce1141', c2: '#c4ced4', t: '#ffffff' },
+            IND: { logo: 'ind',  c1: '#002d62', c2: '#fdbb30', t: '#fdbb30' },
+            LAC: { logo: 'lac',  c1: '#c8102e', c2: '#1d428a', t: '#ffffff' },
+            LAL: { logo: 'lal',  c1: '#552583', c2: '#fdb927', t: '#fdb927' },
+            MEM: { logo: 'mem',  c1: '#5d76a9', c2: '#12173f', t: '#ffffff' },
+            MIA: { logo: 'mia',  c1: '#98002e', c2: '#f9a01b', t: '#f9a01b' },
+            MIL: { logo: 'mil',  c1: '#00471b', c2: '#eee1c6', t: '#eee1c6' },
+            MIN: { logo: 'min',  c1: '#0c2340', c2: '#78be20', t: '#ffffff' },
+            NOP: { logo: 'no',   c1: '#0c2340', c2: '#c8102e', t: '#e1c58a' },
+            NYK: { logo: 'ny',   c1: '#006bb6', c2: '#f58426', t: '#ffffff' },
+            OKC: { logo: 'okc',  c1: '#007ac1', c2: '#ef3b24', t: '#ffffff' },
+            ORL: { logo: 'orl',  c1: '#0077c0', c2: '#111111', t: '#ffffff' },
+            PHI: { logo: 'phi',  c1: '#006bb6', c2: '#ed174c', t: '#ffffff' },
+            PHO: { logo: 'phx',  c1: '#1d1160', c2: '#e56020', t: '#ffffff' },
+            POR: { logo: 'por',  c1: '#e03a3e', c2: '#111111', t: '#ffffff' },
+            SAC: { logo: 'sac',  c1: '#5a2d81', c2: '#a1a1a4', t: '#ffffff' },
+            SAS: { logo: 'sa',   c1: '#1a1a1c', c2: '#c4ced4', t: '#c4ced4' },
+            TOR: { logo: 'tor',  c1: '#ce1141', c2: '#111111', t: '#ffffff' },
+            UTA: { logo: 'utah', c1: '#002b5c', c2: '#f9a01b', t: '#f9a01b' },
+            WAS: { logo: 'wsh',  c1: '#002b5c', c2: '#e31837', t: '#ffffff' }
+        };
+
+        // Jersey numbers (from memory, one number per player; a few obscure players have none and show their position instead)
+        const JERSEY_NUM = {
+            "LeBron James":23,"Michael Jordan":23,"Kareem Abdul-Jabbar":33,"Tim Duncan":21,"Bill Russell":6,"Kobe Bryant":24,"Wilt Chamberlain":13,"Magic Johnson":32,"Shaquille O'Neal":34,"Larry Bird":33,
+            "Kevin Durant":35,"Karl Malone":32,"Hakeem Olajuwon":34,"Stephen Curry":30,"Kevin Garnett":21,"Nikola Jokić":15,"David Robinson":50,"Dirk Nowitzki":41,"Chris Paul":3,"John Havlicek":17,
+            "Jerry West":44,"Giannis Antetokounmpo":34,"John Stockton":12,"Charles Barkley":34,"Oscar Robertson":14,"James Harden":13,"Kawhi Leonard":2,"Bob Pettit":9,"Dwyane Wade":3,"Bob Cousy":14,
+            "Moses Malone":2,"Scottie Pippen":33,"Dolph Schayes":4,"Gary Payton":20,"Julius Erving":6,"Jason Kidd":5,"Dwight Howard":12,"Russell Westbrook":0,"Clyde Drexler":22,"Steve Nash":13,
+            "George Mikan":99,"Anthony Davis":3,"Elgin Baylor":22,"Sam Jones":24,"Walt Frazier":10,"Allen Iverson":3,"Patrick Ewing":33,"Paul Pierce":34,"Shai Gilgeous-Alexander":2,"Jimmy Butler":22,
+            "Isiah Thomas":11,"Ben Wallace":3,"Bill Sharman":21,"Elvin Hayes":11,"Joel Embiid":21,"Damian Lillard":0,"Rudy Gobert":27,"Willis Reed":19,"Paul George":13,"Dikembe Mutombo":55,
+            "Ray Allen":34,"Pau Gasol":16,"Luka Dončić":77,"Tracy McGrady":1,"Tom Heinsohn":15,"Dominique Wilkins":21,"Hal Greer":15,"Sidney Moncrief":4,"Manu Ginóbili":20,"Rick Barry":24,
+            "Kevin McHale":32,"Draymond Green":23,"Paul Arizin":11,"Robert Parish":0,"Reggie Miller":31,"Chauncey Billups":1,"Kyrie Irving":2,"Dave Cowens":18,"Vern Mikkelsen":19,"Tony Parker":9,
+            "Jayson Tatum":0,"George Gervin":44,"Neil Johnston":17,"Carmelo Anthony":15,"Dennis Rodman":10,"Wes Unseld":41,"James Worthy":42,"Ed Macauley":22,"Dennis Johnson":3,"Alonzo Mourning":33,
+            "Jerry Lucas":16,"Slater Martin":22,"Chris Bosh":1,"Karl-Anthony Towns":32,"Al Horford":42,"Grant Hill":33,"Vince Carter":15,"Joe Dumars":4,"Blake Griffin":32,"Yao Ming":11,
+            "Kevin Johnson":7,"Bailey Howell":18,"Chris Webber":4,"LaMarcus Aldridge":12,"Bob McAdoo":11,"Bill Walton":32,"Bobby Jones":24,"Adrian Dantley":4,"Chet Walker":25,"Bob Lanier":16,
+            "Tim Hardaway":10,"Robert Horry":25,"Donovan Mitchell":45,"Marc Gasol":33,"Alex English":2,"Maurice Cheeks":10,"Horace Grant":54,"Shawn Marion":31,"Andre Iguodala":9,"Amar'e Stoudemire":1,
+            "Chris Mullin":17,"Kyle Lowry":7,"Paul Westphal":44,"Cliff Hagan":16,"Michael Cooper":21,"Kevin Love":0,"Mitch Richmond":23,"Jim Pollard":17,"Harry Gallatin":11,"Dave DeBusschere":22,
+            "Marques Johnson":8,"Mark Price":25,"Jalen Brunson":11,"Clyde Lovellette":34,"Klay Thompson":11,"Jo Jo White":10,"Bob Dandridge":10,"Jack Sikma":43,"Frank Ramsey":23,"Don Nelson":19,
+            "Tom Sanders":16,"Rajon Rondo":9,"Tiny Archibald":1,"Bob Davies":11,"Rasheed Wallace":30,"Eddie Jones":6,"Anfernee Hardaway":1,"Billy Cunningham":32,"Larry Nance":22,"Shawn Kemp":40,
+            "Gus Williams":1,"Victor Wembanyama":1,"Lenny Wilkens":19,"DeMar DeRozan":10,"Paul Silas":35,"Walt Bellamy":8,"Bernard King":30,"Richie Guerin":9,"Alvin Robertson":21,"Bill Laimbeer":40,
+            "Artis Gilmore":53,"Jaylen Brown":7,"Walter Davis":6,"Nate Thurmond":42,"Jack Twyman":27,"Dave Bing":21,"Pascal Siakam":43,"Ron Harper":4,"K.C. Jones":25,"Terry Porter":30,
+            "DeAndre Jordan":6,"Lou Hudson":23,"Jeff Hornacek":14,"Gail Goodrich":25,"Sam Cassell":10,"Joakim Noah":13,"Earl Monroe":15,"Carl Braun":6,"Tyrese Haliburton":0,"Andrei Kirilenko":47,
+            "Deron Williams":8,"Domantas Sabonis":10,"Peja Stojaković":16,"Jermaine O'Neal":7,"Bam Adebayo":13,"Brad Daugherty":43,"Jamaal Wilkes":52,"Detlef Schrempf":11,"Gilbert Arenas":0,"Paul Millsap":24,
+            "Joe Johnson":2,"David West":30,"Toni Kukoč":7,"Devin Booker":1,"Mookie Blaylock":2,"Cedric Maxwell":31,"Dan Majerle":9,"Gus Johnson":25,"Pete Maravich":44,"Mike Conley":11,
+            "Elton Brand":42,"Dick McGuire":15,"David Thompson":33,"Glen Rice":41,"Derrick Rose":1,"Mark Aguirre":24,"John Wall":2,"Spencer Haywood":24,"Tyson Chandler":6,"Kemba Walker":15,
+            "Joe Fulks":10,"Anthony Edwards":5,"Marcus Camby":21,"Buck Williams":52,"Fat Lever":12,"Rashard Lewis":9,"Tom Gola":15,"Baron Davis":1,"Danny Green":14,"DeMarcus Cousins":15,
+            "Ben Simmons":25,"Chet Holmgren":7,"Vlade Divac":12,"Evan Mobley":4,"Lamar Odom":7,"Terry Cummings":34,"Trae Young":11,"Rudy LaRusso":33,"Brook Lopez":11,"Derek Fisher":2,
+            "A.C. Green":45,"Bob Love":10,"Shane Battier":31,"Dick Barnett":12,"Larry Siegfried":20,"Terrell Brandon":11,"Jason Terry":31,"Michael Finley":4,"Mark Jackson":13,"Norm Van Lier":2,
+            "Doc Rivers":25,"Maurice Lucas":20,"Stephon Marbury":3
+        };
+
+        function lastNameOf(name) {
+            if (name === 'Metta World Peace') return 'World Peace';
+            const parts = name.split(' ');
+            return parts[parts.length - 1];
+        }
+
+        function jerseyHTML(card) {
+            const t = TEAMS[card.primary];
+            const c1 = t ? t.c1 : '#6b6f76';
+            const trim = t ? t.c2 : '#d3d6db';
+            const txt = t ? t.t : '#ffffff';
+            const num = JERSEY_NUM[card.name];
+            const label = num !== undefined ? String(num) : card.positions[0];
+            const last = lastNameOf(card.name).toUpperCase();
+            const nameFs = Math.max(7, Math.min(14, 64 / (last.length * 0.7)));
+            const numFs = label.length > 1 ? 44 : 50;
+            return `<svg class="cf-jersey" viewBox="0 0 100 112" aria-hidden="true">` +
+                `<path d="M30 2 L40 2 C40 16 44 24 50 24 C56 24 60 16 60 2 L70 2 C72 22 80 30 88 34 L86 100 Q86 108 78 108 L22 108 Q14 108 14 100 L12 34 C20 30 28 22 30 2 Z" fill="${c1}" stroke="${trim}" stroke-width="3" stroke-linejoin="round"/>` +
+                `<path d="M20 38 L21 100 M80 38 L79 100" stroke="${trim}" stroke-width="2.2" opacity="0.55" fill="none"/>` +
+                `<path d="M40 2 C40 16 44 24 50 24 C56 24 60 16 60 2 M70 2 C72 22 80 30 88 34 M30 2 C28 22 20 30 12 34 M14 98 L86 98" stroke="${trim}" stroke-width="4" stroke-linecap="round" fill="none"/>` +
+                `<path d="M12 34 C20 30 28 22 30 2 L40 2 C40 16 44 24 50 24 L50 108 L22 108 Q14 108 14 100 Z" fill="#fff" opacity="0.08"/>` +
+                `<text x="50" y="45" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="${nameFs.toFixed(1)}" letter-spacing="0.4" fill="${txt}" stroke="rgba(0,0,0,0.55)" stroke-width="1.6" paint-order="stroke" stroke-linejoin="round">${last}</text>` +
+                `<text x="50" y="92" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="${numFs}" fill="${txt}" stroke="rgba(0,0,0,0.6)" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">${label}</text>` +
+                `</svg>`;
+        }
+
+        // What the card should actually show: base OVR adjusted by position penalty and the GOAT bonus
+        function effectiveCardOvr(player, card, pos) {
+            let disp = card.ovr;
+            const notes = [];
+            if (pos && !card.positions.includes(pos)) {
+                const pen = calculatePositionPenalty(card, pos);
+                if (pen > 0) { disp -= pen; notes.push(`Out of position at ${pos}: -${pen}`); }
+            }
+            if (card.goat) {
+                const others = POSITIONS.map(p => player.lineup[p]).filter(c => c && c !== card);
+                if (!others.some(c => c.ovr >= 90)) { disp += 4; notes.push('GOAT bonus: +4'); }
+            }
+            return { disp, note: notes.join('  |  ') };
+        }
+
+        // Rising embers for rubies, twinkling stars for amethysts
+        function fxHTML(card) {
+            const tier = getTier(card.ovr);
+            if (tier !== 'ruby' && tier !== 'amethyst' && tier !== 'diamond' && tier !== 'emerald') return '';
+            let h = '<span class="cf-fx">';
+            const n = tier === 'ruby' ? 9 : tier === 'amethyst' ? 12 : tier === 'emerald' ? 8 : 6;
+            const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+            if (false) {
+                for (let i = 0; i < 6; i++) {
+                    h += `<i class="e" style="--x:${r(6, 92)}%;--s:${r(0.3, 0.55)}em;--dx:${r(-1.5, 1.5)}em;--t:${r(3.5, 6)}s;--dl:${r(0, 4)}s"></i>`;
+                }
+            }
+            if (tier === 'amethyst') {
+                for (let i = 0; i < 7; i++) {
+                    h += `<i class="m" style="--x:${r(6, 92)}%;--s:${r(0.3, 0.6)}em;--dx:${r(-1.8, 1.8)}em;--t:${r(3, 5.2)}s;--dl:${r(0, 4)}s"></i>`;
+                }
+            }
+            for (let i = 0; i < n; i++) {
+                if (tier === 'ruby') {
+                    h += `<i style="--x:${r(6, 92)}%;--s:${r(0.25, 0.5)}em;--dx:${r(-1.5, 1.5)}em;--t:${r(2.4, 4.2)}s;--dl:${r(0, 3.5)}s"></i>`;
+                } else {
+                    h += `<i style="--x:${r(4, 90)}%;--y:${r(4, 90)}%;--s:${r(0.5, 1.1)}em;--t:${r(1.8, 3.6)}s;--dl:${r(0, 3)}s"></i>`;
+                }
+            }
+            return h + '</span>';
+        }
+
+        function screenFlash(color) {
+            const f = document.createElement('div');
+            f.className = 'fx-flash';
+            f.style.background = `radial-gradient(circle at 50% 55%, ${color}, transparent 65%)`;
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 900);
+        }
+
+        function cardFaceHTML(card, extraHTML, opts) {
+            opts = opts || {};
+            const disp = opts.disp !== undefined ? opts.disp : card.ovr;
+            const dir = disp > card.ovr ? 'up' : disp < card.ovr ? 'down' : '';
+            const len = card.name.length;
+            const nameCls = len > 19 ? 'xl' : len > 14 ? 'lg' : '';
+            const t = TEAMS[card.primary];
+            const code = card.primary === 'N/A' ? '' : card.primary;
+            const badge = t && t.logo
+                ? `<img class="cf-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/${t.logo}.png" alt="${code}" loading="lazy" onerror="var s=document.createElement('span');s.className='cf-team';s.textContent='${code}';this.replaceWith(s)">`
+                : `<span class="cf-team">${code || '\u2014'}</span>`;
+            const zoom = (card.rank !== 999 && !opts.noZoom)
+                ? `<button type="button" class="cf-zoom" aria-label="Enlarge card" data-rank="${card.rank}" data-disp="${disp}" data-note="${(opts.note || '').replace(/"/g, '&quot;')}">\u{1F50D}</button>` : '';
+            return `<span class="cf-foil"></span>` +
+                `<div class="cf-top"><span class="cf-ovr ${dir}">${disp}</span><span class="cf-pos">${card.positions.join('/')}</span></div>` +
+                badge +
+                fxHTML(card) +
+                `<div class="cf-jwrap">${jerseyHTML(card)}</div>` +
+                `<div class="cf-name ${nameCls}">${card.name}</div>` +
+                `<div class="cf-foot"><span>ERA ${card.era}</span><span>#${card.rank}</span></div>` +
+                (extraHTML || '') + zoom;
+        }
+
+        // ---- Enlarged card view (tap a card or its magnifier) ----
+        function openCardZoom(card, disp, note) {
+            closeCardZoom(true);
+            const ov = document.createElement('div');
+            ov.id = 'cardZoom';
+            ov.className = 'card-zoom';
+            const w = Math.min(window.innerWidth * 0.78, window.innerHeight * 0.64 * 5 / 7, 380);
+            const dir = disp > card.ovr ? 'up' : disp < card.ovr ? 'down' : '';
+            const base = dir ? `<div class="zoom-line">Base OVR ${card.ovr} <b class="${dir}">\u2192 ${disp}</b></div>` : '';
+            ov.innerHTML =
+                `<div class="zoom-stage">` +
+                `<div class="fcard zoom-card tier-${getTier(card.ovr)}" style="width:${w}px;height:${(w * 1.4).toFixed(0)}px;font-size:${(w / 9.4).toFixed(1)}px">${cardFaceHTML(card, '', { disp, noZoom: true })}</div>` +
+                `<div class="zoom-info">${base}${note ? `<div class="zoom-line">${note}</div>` : ''}<div class="zoom-hint">Tap anywhere to close</div></div>` +
+                `</div>`;
+            ov.addEventListener('click', () => closeCardZoom());
+            document.body.appendChild(ov);
+            requestAnimationFrame(() => ov.classList.add('open'));
+            playSound('zoom');
+        }
+
+        function closeCardZoom(instant) {
+            const ov = document.getElementById('cardZoom');
+            if (!ov) return;
+            if (instant) { ov.remove(); return; }
+            ov.classList.remove('open');
+            setTimeout(() => ov.remove(), 180);
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCardZoom(); });
+
+        // Capture phase so the magnifier never also selects the card
+        document.addEventListener('click', e => {
+            const el = e.target.closest && e.target.closest('.fcard');
+            if (!el || el.classList.contains('zoom-card') || el.closest('.hero-fan') || el.classList.contains('burn-ghost')) return;
+            const btn = e.target.closest('.cf-zoom');
+            // Hand cards select on click, so they only enlarge from the magnifier
+            if (!btn && el.classList.contains('hand-card')) return;
+            const b = btn || el.querySelector('.cf-zoom');
+            if (!b) return;
+            e.stopPropagation();
+            e.preventDefault();
+            const card = CARDS.find(c => String(c.rank) === b.dataset.rank);
+            if (card) openCardZoom(card, Number(b.dataset.disp), b.dataset.note || '');
+        }, true);
+
+
+        // Tags a card element so rarity styling and glint timing work
+        function skinCard(el, card) {
+            el.dataset.rank = card.rank;
+            el.style.setProperty('--d', (Math.random() * 4.5).toFixed(2) + 's');
+        }
+
+        // Compact card for modals (Card Index, Lineup Review) and the burn pile
+        function miniCardHTML(card, extraHTML, extraClass, opts) {
+            return `<div class="fcard mini tier-${getTier(card.ovr)} ${extraClass || ''}" data-rank="${card.rank}">${cardFaceHTML(card, extraHTML, opts)}</div>`;
+        }
+
+        function buildBurst(tier) {
+            const rare = tier === 'ruby' || tier === 'amethyst';
+            const b = document.createElement('div');
+            b.className = 'burst' + (rare ? ' ' + tier : '');
+            let h = '<span class="ring"></span>' + (tier === 'amethyst' ? '<span class="ring r2"></span>' : '');
+            const n = rare ? 18 : 10;
+            for (let i = 0; i < n; i++) {
+                h += `<i style="--a:${i * (360 / n) + ((Math.random() * 14) | 0)}deg;--r:${(rare ? 70 : 46) + ((Math.random() * (rare ? 50 : 28)) | 0)}px"></i>`;
+            }
+            b.innerHTML = h;
+            setTimeout(() => b.remove(), 1600);
+            return b;
+        }
+
+        function animateCount(el, from, to) {
+            el.classList.remove('ovr-pop');
+            void el.offsetWidth;
+            el.classList.add('ovr-pop');
+            const start = performance.now();
+            const dur = 650;
+            (function step(t) {
+                const k = Math.min(1, (t - start) / dur);
+                const eased = 1 - Math.pow(1 - k, 3);
+                el.textContent = Math.round(from + (to - from) * eased);
+                if (k < 1) requestAnimationFrame(step); else el.textContent = to;
+            })(start);
+        }
+
+        // Burned card flies toward the burn pile and chars on the way
+        function playBurnFx(card) {
+            try {
+                if (prefersReducedMotion()) return;
+                const src = document.querySelector(`.hand-card[data-rank="${card.rank}"]`);
+                if (!src) return;
+                const r = src.getBoundingClientRect();
+                const ghost = src.cloneNode(true);
+                ghost.classList.remove('selected', 'deal', 'is-new', 'hand-card');
+                ghost.classList.add('burn-ghost');
+                ghost.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;`;
+                let dx = 0, dy = -30;
+                const pile = document.getElementById('burnPile');
+                if (pile) {
+                    const pr = pile.getBoundingClientRect();
+                    dx = (pr.left + Math.min(pr.width, 120) / 2) - (r.left + r.width / 2);
+                    dy = (pr.top + 40) - (r.top + r.height / 2);
+                    dx = Math.max(-500, Math.min(500, dx));
+                    dy = Math.max(-300, Math.min(520, dy));
+                }
+                ghost.style.setProperty('--dx', dx + 'px');
+                ghost.style.setProperty('--dy', dy + 'px');
+                document.body.appendChild(ghost);
+                for (let i = 0; i < 14; i++) {
+                    const e = document.createElement('div');
+                    e.className = 'ember';
+                    e.style.left = (r.left + Math.random() * r.width) + 'px';
+                    e.style.top = (r.top + Math.random() * r.height) + 'px';
+                    e.style.setProperty('--ex', (-30 + Math.random() * 60) + 'px');
+                    e.style.setProperty('--ey', (-40 - Math.random() * 70) + 'px');
+                    e.style.setProperty('--t', (0.6 + Math.random() * 0.6) + 's');
+                    e.style.animationDelay = (Math.random() * 0.25) + 's';
+                    document.body.appendChild(e);
+                    setTimeout(() => e.remove(), 1500);
+                }
+                setTimeout(() => ghost.remove(), 1000);
+            } catch (err) { /* effects are cosmetic, never block the game */ }
+        }
+
+        function launchConfetti() {
+            if (prefersReducedMotion()) return;
+            const cv = document.createElement('canvas');
+            cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3000;';
+            cv.width = window.innerWidth;
+            cv.height = window.innerHeight;
+            document.body.appendChild(cv);
+            const ctx = cv.getContext('2d');
+            const colors = ['#ffd24a', '#c279e8', '#f26b58', '#47e08d', '#5cb8f5', '#ffffff'];
+            const ps = Array.from({ length: 150 }, () => ({
+                x: Math.random() * cv.width,
+                y: -20 - Math.random() * cv.height * 0.6,
+                w: 6 + Math.random() * 6,
+                h: 8 + Math.random() * 8,
+                vx: -1.5 + Math.random() * 3,
+                vy: 2 + Math.random() * 3.5,
+                rot: Math.random() * 6.28,
+                vr: -0.2 + Math.random() * 0.4,
+                c: colors[(Math.random() * colors.length) | 0]
+            }));
+            const t0 = performance.now();
+            (function frame(t) {
+                const el = t - t0;
+                ctx.clearRect(0, 0, cv.width, cv.height);
+                ps.forEach(p => {
+                    p.x += p.vx + Math.sin(p.y * 0.02);
+                    p.y += p.vy;
+                    p.rot += p.vr;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.c;
+                    ctx.globalAlpha = Math.max(0, 1 - el / 5200);
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                if (el < 5200) requestAnimationFrame(frame); else cv.remove();
+            })(t0);
+        }
+
+        // Cards tilt toward the pointer and catch the light
+        (function initCardTilt() {
+            if (prefersReducedMotion()) return;
+            document.addEventListener('pointermove', e => {
+                if (e.pointerType === 'touch') return;
+                const el = e.target.closest && e.target.closest('.fcard');
+                if (!el || el.classList.contains('burn-ghost')) return;
+                const r = el.getBoundingClientRect();
+                const px = (e.clientX - r.left) / r.width;
+                const py = (e.clientY - r.top) / r.height;
+                el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+                el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+                el.style.setProperty('--ry', ((px - 0.5) * 16).toFixed(1) + 'deg');
+                el.style.setProperty('--rx', ((0.5 - py) * 16).toFixed(1) + 'deg');
+            });
+            document.addEventListener('pointerout', e => {
+                const el = e.target.closest && e.target.closest('.fcard');
+                if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+                el.style.removeProperty('--rx');
+                el.style.removeProperty('--ry');
+            });
+        })();
+
+        // Menu hero: a fan of five real cards, one per rarity colour
+        function buildHeroFan() {
+            const fan = document.getElementById('heroFan');
+            if (!fan || fan.children.length) return;
+            const pick = (min, max) => CARDS.find(c => c.ovr >= min && c.ovr <= max);
+            const picks = [pick(78, 79), pick(80, 82), CARDS[0], pick(87, 91), pick(83, 86)].filter(Boolean);
+            const rots = [-14, -7, 0, 7, 14];
+            picks.forEach((card, i) => {
+                const el = createCardElement(card);
+                el.classList.remove('card');
+                el.classList.add('hero', 'deal');
+                el.style.setProperty('--base', `rotate(${rots[i]}deg) translateY(${Math.abs(rots[i]) * 1.1}px)`);
+                el.style.setProperty('--delay', (i * 0.12) + 's');
+                el.style.zIndex = i === 2 ? 3 : (i === 1 || i === 3 ? 2 : 1);
+                fan.appendChild(el);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', buildHeroFan);
+
+        function createCardElement(card, showDetails = true, opts) {
             const cardDiv = document.createElement('div');
-            cardDiv.className = `card ${card.positions[0].toLowerCase()}`;
-            
-            // Color based on OVR rating - NEW RARITY SYSTEM
-            let cardColor = '';
-            if (card.ovr >= 92) cardColor = 'linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%)'; // Amethyst
-            else if (card.ovr >= 87) cardColor = 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)'; // Ruby
-            else if (card.ovr >= 83) cardColor = 'linear-gradient(135deg, #2ECC71 0%, #27AE60 100%)'; // Emerald
-            else if (card.ovr >= 80) cardColor = 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)'; // Diamond
-            else if (card.ovr >= 78) cardColor = 'linear-gradient(135deg, #DAA520 0%, #B8860B 100%)'; // Gold
-            else if (card.ovr >= 76) cardColor = 'linear-gradient(135deg, #A9A9A9 0%, #808080 100%)'; // Silver
-            else cardColor = 'linear-gradient(135deg, #CD7F32 0%, #8B4513 100%)'; // Bronze
-            
-            cardDiv.style.background = cardColor;
-            
-            cardDiv.innerHTML = `
-                <div class="card-position">${card.positions.join('/')} - ${card.primary} - ERA ${card.era}</div>
-                <div class="card-name">${card.name}</div>
-                <div class="card-ovr">${card.ovr}</div>
-                <div class="card-rank">#${card.rank}</div>
-            `;
-            
+            cardDiv.className = `card fcard tier-${getTier(card.ovr)}`;
+            skinCard(cardDiv, card);
+            cardDiv.innerHTML = cardFaceHTML(card, '', opts);
             return cardDiv;
         }
 
@@ -3701,38 +5202,11 @@
             const burnDiv = document.getElementById('burnPile');
             burnDiv.innerHTML = '';
             
-            gameState.burnPile.forEach(card => {
-                const cardDiv = document.createElement('div');
-                cardDiv.style.cssText = `
-                    border-radius: 8px;
-                    padding: 10px;
-                    text-align: center;
-                    min-width: 100px;
-                    border: 2px solid rgba(255,255,255,0.3);
-                `;
-                
-                // Color based on OVR rating
-                let cardColor = '';
-                if (card.ovr >= 92) cardColor = 'linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%)'; // Amethyst
-                else if (card.ovr >= 87) cardColor = 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)'; // Ruby
-                else if (card.ovr >= 83) cardColor = 'linear-gradient(135deg, #2ECC71 0%, #27AE60 100%)'; // Emerald
-                else if (card.ovr >= 80) cardColor = 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)'; // Diamond
-                else if (card.ovr >= 78) cardColor = 'linear-gradient(135deg, #DAA520 0%, #B8860B 100%)'; // Gold
-                else if (card.ovr >= 76) cardColor = 'linear-gradient(135deg, #A9A9A9 0%, #808080 100%)'; // Silver
-                else cardColor = 'linear-gradient(135deg, #CD7F32 0%, #8B4513 100%)'; // Bronze
-                
-                cardDiv.style.background = cardColor;
-                
-                cardDiv.innerHTML = `
-                    <div style="font-size: 0.75em; font-weight: bold;">${card.name}</div>
-                    <div style="font-size: 1.3em; font-weight: bold; margin: 5px 0;">${card.ovr}</div>
-                    <div style="font-size: 0.65em;">${card.positions.join('/')}</div>
-                    <div style="font-size: 0.6em; color: rgba(255,255,255,0.8); margin-top: 3px;">${card.primary} | E${card.era}</div>
-                    <div style="font-size: 0.6em; color: rgba(255,255,255,0.7); margin-top: 2px;">#${card.rank}</div>
-                `;
-                
-                burnDiv.appendChild(cardDiv);
+            gameState.burnPile.forEach((card, i) => {
+                const isNewest = i === 0 && lastBurnTop !== card.rank;
+                burnDiv.insertAdjacentHTML('beforeend', miniCardHTML(card, '', 'burned' + (isNewest ? ' burn-in' : '')));
             });
+            lastBurnTop = gameState.burnPile.length ? gameState.burnPile[0].rank : null;
         }
 
         function endGame() {
@@ -3894,6 +5368,7 @@
                 <button onclick="location.reload()" style="width: 100%; padding: 15px; font-size: 1.2em; margin-top: 10px;">🎮 New Game</button>
             `;
             showModal('🏆 Final Results');
+            launchConfetti();
             
             // Also render the results into the left panel so they remain visible after the modal is closed
             updateControls();
@@ -3947,6 +5422,7 @@
                 
                 // Reset local game state
                 captainsRevealed = false;
+                handSeen = {}; lineupSeen = new Set(); lastTeamOvr = {}; lastBurnTop = null;
                 gameState = {
                     phase: 'captainSelection',
                     currentPlayerIndex: 0,
@@ -4324,6 +5800,7 @@
             const timerDisplay = document.getElementById('turnTimerDisplay');
             if (timerDisplay) {
                 timerDisplay.style.display = 'none';
+                timerDisplay.classList.remove('timer-urgent');
             }
         }
         
@@ -4333,6 +5810,8 @@
             if (!timerText || !timerCircle) return;
             
             timerText.textContent = turnTimer.timeLeft;
+            const timerBox = document.getElementById('turnTimerDisplay');
+            if (timerBox) timerBox.classList.toggle('timer-urgent', turnTimer.timeLeft <= 10 && turnTimer.timeLeft > 0);
             
             // Calculate circle depletion (circumference = 2 * PI * r = 2 * 3.14159 * 46 ≈ 289)
             const circumference = 289;
@@ -4561,6 +6040,10 @@
             });
             
             logContent.innerHTML = html;
+            if (rendered.length > lastLogRendered && logContent.lastElementChild) {
+                logContent.lastElementChild.classList.add('log-new');
+            }
+            lastLogRendered = rendered.length;
             
             // Auto-scroll to bottom (newest message)
             logContent.scrollTop = logContent.scrollHeight;
