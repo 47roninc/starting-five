@@ -1611,6 +1611,21 @@
             padding: 0.05em 0.3em; font-size: 0.85em; font-weight: 800; line-height: 1.25;
             -webkit-text-stroke: 0.03em rgba(0,0,0,0.5); paint-order: stroke fill;
         }
+
+        /* V10: Card Index runs without effects unless enabled in Settings */
+        .no-fx .fcard, .no-fx .fcard * { animation: none !important; transition: none !important; }
+        .no-fx .fcard { --rx: 0deg !important; --ry: 0deg !important; --lift: 0px !important; box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 0 0 1.5px var(--edge) !important; filter: none !important; }
+        .no-fx .fcard:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 0 0 1.5px var(--edge) !important; }
+        .no-fx .fcard::after, .no-fx .cf-fx, .no-fx .cf-foil { display: none !important; }
+        .no-fx .cf-jersey, .no-fx .cf-logo { filter: none !important; }
+        .set-toggle { display: flex; gap: 14px; align-items: center; cursor: pointer; font-size: 1.05em; }
+        .set-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+        .set-switch { flex: none; width: 50px; height: 28px; border-radius: 999px; background: rgba(255,255,255,0.18); position: relative; transition: background 0.15s; }
+        .set-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 0.15s; box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+        .set-toggle input:checked + .set-switch { background: #2fbf71; }
+        .set-toggle input:checked + .set-switch::after { transform: translateX(22px); }
+        .set-toggle input:focus-visible + .set-switch { outline: 3px solid #fff; outline-offset: 2px; }
+        #cardIndexResults .fcard:hover { z-index: 2; }
     </style>
 </head>
 <body>
@@ -2760,7 +2775,8 @@
         // Settings
         let gameSettings = {
             volume: 1.0,
-            uiScale: 1.0
+            uiScale: 1.0,
+            indexEffects: false // card animations in the Card Index (off by default, they lag)
         };
         
         function playSound(type) {
@@ -2881,6 +2897,13 @@
                     <input type="range" id="scaleSlider" min="75" max="125" value="${gameSettings.uiScale * 100}" 
                            style="width: 100%;" oninput="updateUIScale(this.value)">
                 </div>
+                <div style="margin: 20px 0;">
+                    <label class="set-toggle">
+                        <input type="checkbox" id="indexFxToggle" ${gameSettings.indexEffects ? 'checked' : ''} onchange="updateIndexEffects(this.checked)">
+                        <span class="set-switch"></span>
+                        <span><strong>Card Index animations</strong><br><small style="color:#a9aed0; font-weight:600;">Shine, sparkles and tilt on cards in the Card Index. Turn on only if your device handles it smoothly.</small></span>
+                    </label>
+                </div>
             `;
             showModal('Settings');
         }
@@ -2891,6 +2914,11 @@
             playSound('click'); // Test sound
         }
         
+        function updateIndexEffects(on) {
+            gameSettings.indexEffects = !!on;
+            playSound('click');
+        }
+
         function updateUIScale(value) {
             gameSettings.uiScale = value / 100;
             document.getElementById('scaleValue').textContent = Math.round(value) + '%';
@@ -3189,7 +3217,7 @@
             const optionStyle = 'style="background: #1a1a2e; color: white;"';
             
             let controlsHtml = `
-                <div style="position: sticky; top: 0; background: #1c1f3d; padding-bottom: 12px; z-index: 5;">
+                <div style="position: sticky; top: 0; background: #1c1f3d; padding-bottom: 12px; z-index: 50;">
                     <input type="text" id="cardIndexSearch" placeholder="Search players..." 
                            oninput="filterCardIndex()"
                            style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid rgba(255,215,0,0.4); background: rgba(255,255,255,0.08); color: white; font-size: 1em; box-sizing: border-box;">
@@ -3237,6 +3265,7 @@
         function renderCardIndexResults(cardList) {
             const resultsDiv = document.getElementById('cardIndexResults');
             if (!resultsDiv) return;
+            resultsDiv.classList.toggle('no-fx', !gameSettings.indexEffects);
             
             if (cardList.length === 0) {
                 resultsDiv.innerHTML = '<div style="text-align: center; padding: 40px; color: #888;">No players match your search/filters.</div>';
@@ -4297,7 +4326,7 @@
             "Joe Fulks":10,"Anthony Edwards":5,"Marcus Camby":21,"Buck Williams":52,"Fat Lever":12,"Rashard Lewis":9,"Tom Gola":15,"Baron Davis":1,"Danny Green":14,"DeMarcus Cousins":15,
             "Ben Simmons":25,"Chet Holmgren":7,"Vlade Divac":12,"Evan Mobley":4,"Lamar Odom":7,"Terry Cummings":34,"Trae Young":11,"Rudy LaRusso":33,"Brook Lopez":11,"Derek Fisher":2,
             "A.C. Green":45,"Bob Love":10,"Shane Battier":31,"Dick Barnett":12,"Larry Siegfried":20,"Terrell Brandon":11,"Jason Terry":31,"Michael Finley":4,"Mark Jackson":13,"Norm Van Lier":2,
-            "Doc Rivers":25,"Maurice Lucas":20,"Stephon Marbury":3
+            "Doc Rivers":25,"Benchwarmer":"00","Maurice Lucas":20,"Stephon Marbury":3
         };
 
         function lastNameOf(name) {
@@ -4387,8 +4416,8 @@
             const badge = t && t.logo
                 ? `<img class="cf-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/${t.logo}.png" alt="${code}" loading="lazy" onerror="var s=document.createElement('span');s.className='cf-team';s.textContent='${code}';this.replaceWith(s)">`
                 : `<span class="cf-team">${code || '\u2014'}</span>`;
-            const zoom = (card.rank !== 999 && !opts.noZoom)
-                ? `<button type="button" class="cf-zoom" aria-label="Enlarge card" data-rank="${card.rank}" data-disp="${disp}" data-note="${(opts.note || '').replace(/"/g, '&quot;')}">\u{1F50D}</button>` : '';
+            const zoom = !opts.noZoom
+                ? `<button type="button" class="cf-zoom" aria-label="Enlarge card" data-rank="${card.rank}" data-pos="${card.positions[0]}" data-disp="${disp}" data-note="${(opts.note || '').replace(/"/g, '&quot;')}">\u{1F50D}</button>` : '';
             return `<span class="cf-foil"></span>` +
                 `<div class="cf-top"><span class="cf-ovr ${dir}">${disp}</span><span class="cf-pos">${card.positions.join('/')}</span></div>` +
                 badge +
@@ -4440,7 +4469,9 @@
             if (!b) return;
             e.stopPropagation();
             e.preventDefault();
-            const card = CARDS.find(c => String(c.rank) === b.dataset.rank);
+            const card = b.dataset.rank === '999'
+                ? { name: 'Benchwarmer', ovr: 70, positions: [b.dataset.pos || 'C'], primary: 'N/A', era: '0', rank: 999 }
+                : CARDS.find(c => String(c.rank) === b.dataset.rank);
             if (card) openCardZoom(card, Number(b.dataset.disp), b.dataset.note || '');
         }, true);
 
