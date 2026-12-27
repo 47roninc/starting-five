@@ -2975,7 +2975,16 @@
             
             let html = '<div style="max-height: 500px; overflow-y: auto;">';
             
-            gameState.players.forEach(player => {
+            gameState.players.forEach(realPlayer => {
+                // During captain selection, other players' captains stay hidden (card, OVR and bonuses)
+                const isOwnView = (gameState.viewMode === 'separate' && realPlayer.id === gameState.currentView) ||
+                                  (gameState.viewMode === 'shared') ||
+                                  (onlineGame.enabled && onlineGame.gamePlayerId !== undefined && realPlayer.id === onlineGame.gamePlayerId);
+                const hideCaptain = gameState.phase === 'captainSelection' && !isOwnView && !!realPlayer.captain;
+                const hiddenLineup = {};
+                POSITIONS.forEach(pos => { if (realPlayer.lineup[pos] && !(hideCaptain && realPlayer.lineup[pos] === realPlayer.captain)) hiddenLineup[pos] = realPlayer.lineup[pos]; });
+                const captainHiddenPos = hideCaptain ? POSITIONS.find(pos => realPlayer.lineup[pos] && realPlayer.lineup[pos] === realPlayer.captain) : null;
+                const player = hideCaptain ? Object.assign({}, realPlayer, { lineup: hiddenLineup }) : realPlayer;
                 const teamOVR = calculateTeamOVR(player);
                 
                 // Calculate bonuses
@@ -3031,7 +3040,7 @@
                     <div style="margin-bottom: 30px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px; border: 2px solid rgba(255,215,0,0.3);">
                         <h3 style="color: #ffd700; margin-bottom: 10px;">${player.name}</h3>
                         <div style="font-size: 1.2em; margin-bottom: 10px;">
-                            <strong>Team OVR:</strong> ${teamOVR}
+                            <strong>Team OVR:</strong> ${captainHiddenPos ? '?' : teamOVR}
                             ${goatBonus > 0 ? `<span style="color: #00ff00; margin-left: 10px;">🐐 GOAT Bonus: +${goatBonus}</span>` : ''}
                             ${teamBonus > 0 ? `<span style="color: #ffd700; margin-left: 10px;">🤝 Team Bonus: +${teamBonus}</span>` : ''}
                             ${eraBonus > 0 ? `<span style="color: #90EE90; margin-left: 10px;">📅 Era Bonus: +${eraBonus}</span>` : ''}
@@ -3050,6 +3059,13 @@
                             <div style="text-align: center;">
                                 <div style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: 0.1em; color: #ffd24a; margin-bottom: 8px; font-size: 1.1em;">${pos}</div>
                                 ${miniCardHTML(card, reviewExtra, card === player.captain ? 'is-captain' : '', effectiveCardOvr(player, card, pos))}
+                            </div>
+                        `;
+                    } else if (pos === captainHiddenPos) {
+                        html += `
+                            <div style="text-align: center;">
+                                <div style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: 0.1em; color: #ffd24a; margin-bottom: 8px; font-size: 1.1em;">${pos}</div>
+                                <div class="card-back" style="aspect-ratio: 5 / 7; max-width: 170px; margin: 0 auto;"><div class="cb-ball">🏀</div><div class="cb-text">CAPTAIN</div></div>
                             </div>
                         `;
                     } else {
@@ -4363,10 +4379,7 @@
                 const pen = calculatePositionPenalty(card, pos);
                 if (pen > 0) { disp -= pen; notes.push(`Out of position at ${pos}: -${pen}`); }
             }
-            if (card.goat) {
-                const others = POSITIONS.map(p => player.lineup[p]).filter(c => c && c !== card);
-                if (!others.some(c => c.ovr >= 90)) { disp += 4; notes.push('GOAT bonus: +4'); }
-            }
+            // GOAT, team and era bonuses show in the hand and in the team total, not on locked cards
             return { disp, note: notes.join('  |  ') };
         }
 
@@ -4621,8 +4634,15 @@
         function buildHeroFan() {
             const fan = document.getElementById('heroFan');
             if (!fan || fan.children.length) return;
-            const pick = (min, max) => CARDS.find(c => c.ovr >= min && c.ovr <= max);
-            const picks = [pick(78, 79), pick(80, 82), CARDS[0], pick(87, 91), pick(83, 86)].filter(Boolean);
+            const pickPos = pos => {
+                // Weighted: each OVR point makes a card about 15% more likely
+                const pool = CARDS.filter(c => c.positions[0] === pos);
+                const w = pool.map(c => Math.pow(1.15, c.ovr - 75));
+                let r = Math.random() * w.reduce((a, b) => a + b, 0);
+                for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i]; }
+                return pool[pool.length - 1];
+            };
+            const picks = ['PG', 'SG', 'SF', 'PF', 'C'].map(pickPos).filter(Boolean);
             const rots = [-14, -7, 0, 7, 14];
             picks.forEach((card, i) => {
                 const el = createCardElement(card);
