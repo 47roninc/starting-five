@@ -1713,6 +1713,17 @@ body.sim-open{overflow:hidden}
 .tb-champ{display:flex;align-items:center;justify-content:center;gap:18px;padding:20px;border-radius:16px;background:linear-gradient(135deg,rgba(255,210,74,.25),rgba(255,255,255,.04));border:1px solid #ffd24a;animation:fin .6s}.tb-ch-t{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;color:#ffd24a;font-size:1.4em}.tb-ch-n{font-size:2em;font-weight:800}
 @media(max-width:800px){.tb-grid{grid-template-columns:1fr!important}}
 
+.sd-badge{display:inline-block;margin:0 6px;padding:1px 7px;border-radius:10px;background:#ffd24a;color:#1a1a2e;font-size:.62em;font-weight:900;letter-spacing:.04em;vertical-align:middle}
+.sb-name .sd-badge{font-size:.6em}
+
+.sim-dot.bnch circle{stroke-dasharray:1.1 .7}
+.sim-dot.subin circle{animation:subpulse .9s}
+@keyframes subpulse{0%{r:3.3;opacity:.5}100%{r:2.35;opacity:1}}
+
+.dot-name{font-size:1.5px;font-weight:700;fill:#fff;paint-order:stroke;stroke:rgba(10,12,30,.85);stroke-width:.45px;stroke-linejoin:round;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+.sim-dot.actor circle{stroke:#fff;stroke-width:.9;filter:drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 2px rgba(255,255,255,.8))}
+.sim-dot.actor .dot-name{font-size:2.3px;fill:#ffd24a}
+
 /* ===== Daily challenges ===== */
 .daily-shell{max-width:860px}
 .dc-streak{font-weight:700;color:#ffb347;margin-right:6px}
@@ -6779,7 +6790,7 @@ const SIM_ERA3 = [0, 0, 0.01, 0.03, 0.07, 0.16, 0.30, 0.40];
 const SIM_POS3 = { PG: 1.15, SG: 1.2, SF: 1.0, PF: 0.7, C: 0.2 };
 const SIM_BLK = { PG: 0.4, SG: 0.4, SF: 0.7, PF: 1.3, C: 2.0 };
 const SIM_FOUL = { PG: 0.8, SG: 0.9, SF: 1.0, PF: 1.2, C: 1.3 };
-const SIM_EDGE = 0.0018;
+const SIM_EDGE = 0.0015;
 const SIM_STATKEYS = ['pts', 'fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta', 'reb', 'ast', 'stl', 'blk', 'tov', 'pf'];
 
 function _clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
@@ -6824,8 +6835,8 @@ function buildSimTeam(player, idx) {
             const p3 = _clamp(SIM_ERA3[Math.round(eraAvg)] * SIM_POS3[pos] * (pos === 'C' && eraAvg >= 6 ? 2.2 : 1), 0, 0.55);
             return { slot: pos, name: card.name, card, jersey: JERSEY_NUM[card.name] || '0', e, f, ovr: card.ovr, ppg: st[0], rpg: st[1], apg: st[2], ts: st[3] / 100, p3, bench: true, minShare: mins[slots.length + k] / 48 };
         });
-        slots.forEach((p, i) => { p.minShare = mins[i] / 48; p.use = p.minShare; });
-        benchPlayers.forEach(p => p.use = p.minShare);
+        slots.forEach((p, i) => { p.minShare = mins[i] / 48; p.use = 1; });
+        benchPlayers.forEach(p => p.use = 1);
     } else {
         const wsum = k => slots.reduce((a, s) => a + s[k] * s.f, 0);
         slots.forEach((p, i) => { p.minShare = mins[i] / 48; p.use = 1; });
@@ -6833,7 +6844,38 @@ function buildSimTeam(player, idx) {
         benchPlayers = [{ slot: 'BN', name: 'Bench', card: null, jersey: 'BN', e: 72, f: 0.5, ovr: null, ppg: wsum('ppg') * 0.22 / 0.5, rpg: wsum('rpg') * 0.13 / 0.5, apg: wsum('apg') * 0.12 / 0.5, ts: 0.53, p3: 0.12, bench: true, minShare: bs, use: 1 }];
     }
     const all = slots.concat(benchPlayers);
-    return { id: player.id, name: player.name, logo, players: all, nStart: slots.length, teamOvr, offE: slots.reduce((a, s) => a + s.e, 0) / slots.length };
+    const team = { id: player.id, name: player.name, logo, players: all, nStart: slots.length, teamOvr, offE: slots.reduce((a, s) => a + s.e, 0) / slots.length, rotation: null };
+    if (benchCards.length) {
+        // 16 three-minute segments, 5 players each. Targets come from the OVR-based minutes above.
+        const SEG = 16, N = all.length;
+        const lo = all.map((p, i) => i < slots.length ? 12 : 2), hi = all.map((p, i) => i < slots.length ? 14 : 6);
+        while (hi.reduce((a, b) => a + b, 0) < SEG * 5) for (let i = 0; i < slots.length; i++) hi[i]++;
+        const tgt = all.map((p, i) => _clamp(Math.round(mins[i] / 3), lo[i], hi[i]));
+        let sum = tgt.reduce((a, b) => a + b, 0), guard = 0;
+        while (sum !== SEG * 5 && guard++ < 200) {
+            if (sum > SEG * 5) { let k = -1, bv = -1e9; tgt.forEach((v, i) => { if (v > lo[i] && v - mins[i] / 3 > bv) { bv = v - mins[i] / 3; k = i; } }); if (k < 0) break; tgt[k]--; sum--; }
+            else { let k = -1, bv = 1e9; tgt.forEach((v, i) => { if (v < hi[i] && v - mins[i] / 3 < bv) { bv = v - mins[i] / 3; k = i; } }); if (k < 0) break; tgt[k]++; sum++; }
+        }
+        const rrng = seededRng('rot|' + player.name + '|' + all.map(p => p.name).join(','));
+        const rem = tgt.slice(), rot = [];
+        for (let sgi = 0; sgi < SEG; sgi++) {
+            const left = SEG - sgi;
+            let on = [];
+            const must = [], can = [];
+            for (let i = 0; i < N; i++) { if (rem[i] <= 0) continue; if (rem[i] >= left || (sgi === 0 && i < slots.length)) must.push(i); else can.push(i); }
+            on = must.slice(0, 5);
+            const need = 5 - on.length;
+            const pool = can.slice();
+            for (let k = 0; k < need && pool.length; k++) { const j = _pick(rrng, pool, i => rem[i] / left + 0.05); on.push(pool.splice(j, 1)[0]); }
+            on.sort((a, b) => a - b);
+            on.forEach(i => rem[i]--);
+            rot.push(on);
+        }
+        team.rotation = rot;
+        team.segMin = tgt.map(c => c * 3);
+        all.forEach((p, i) => p.minShare = tgt[i] * 3 / 48);
+    }
+    return team;
 }
 
 function _pick(rng, items, wf) {
@@ -6866,11 +6908,19 @@ function simulateGame(teams, seed) {
         }
         return { made, lastMissed: !last };
     }
+    let cur = [[], []];
+    function pk(team, ids, wf) { return ids[_pick(rng, ids, i => wf(team.players[i]))]; }
+    function lineupAt(t, elapsed) {
+        const rot = T[t].rotation;
+        if (!rot) return T[t].players.map((p, i) => i);
+        if (elapsed >= 2880) return [0, 1, 2, 3, 4];
+        return rot[Math.min(15, Math.floor(elapsed / 180))];
+    }
     function reboundAfter(o, d, miss3, incs) {
         const pOff = miss3 ? 0.30 : 0.26;
         const offReb = rng() < pOff;
         const team = offReb ? o : d;
-        const i = _pick(rng, T[team].players, p => p.rpg * p.f * p.use);
+        const i = pk(T[team], cur[team], p => p.rpg * p.f * p.use);
         inc(incs, team, i, 'reb');
         return { team, i, off: offReb };
     }
@@ -6886,20 +6936,23 @@ function simulateGame(teams, seed) {
                 const clockStart = clock;
                 clock = Math.max(0, clock - dur);
                 const O = T[o], D = T[d];
+                const elapsed = q <= 4 ? (q - 1) * 720 + (720 - clockStart) : 2880 + (q - 5) * 300 + (300 - clockStart);
+                cur = [lineupAt(0, elapsed), lineupAt(1, elapsed)];
+                const ocO = cur[o], ocD = cur[d];
                 const incs = [];
-                const ev = { q, clockStart, clockEnd: clock, off: o, type: '', incs, text: '', shooter: -1, assist: -1, stealer: -1, blocker: -1, rebound: null, made: false, pts: 0, x: 0, y: 0, shotType: '' };
+                const ev = { on: [cur[0].slice(), cur[1].slice()], dur: clockStart - clock, q, clockStart, clockEnd: clock, off: o, type: '', incs, text: '', shooter: -1, assist: -1, stealer: -1, blocker: -1, rebound: null, made: false, pts: 0, x: 0, y: 0, shotType: '' };
                 const diff = (D.offE - O.offE);
                 const edge = (O.teamOvr - D.teamOvr) * SIM_EDGE;
                 // turnover
                 const pTov = _clamp(0.125 + diff * 0.0015, 0.08, 0.18);
                 if (rng() < pTov) {
-                    const i = _pick(rng, O.players, p => (p.apg * 0.6 + p.ppg * 0.4) * p.f * p.use);
+                    const i = pk(O, ocO, p => (p.apg * 0.6 + p.ppg * 0.4) * p.f * p.use);
                     inc(incs, o, i, 'tov');
                     ev.type = 'tov'; ev.shooter = i;
-                    if (rng() < 0.55) { const s = _pick(rng, D.players, p => (p.apg + p.rpg * 0.3) * p.f * p.use); inc(incs, d, s, 'stl'); ev.stealer = s; ev.text = `${nm(d, s)} steals it from ${nm(o, i)}`; }
+                    if (rng() < 0.55) { const s = pk(D, ocD, p => (p.apg + p.rpg * 0.3) * p.f * p.use); inc(incs, d, s, 'stl'); ev.stealer = s; ev.text = `${nm(d, s)} steals it from ${nm(o, i)}`; }
                     else ev.text = `${nm(o, i)} turns it over`;
                 } else {
-                    const si = _pick(rng, O.players, p => Math.pow(p.ppg * p.f, 0.65) * p.use);
+                    const si = pk(O, ocO, p => Math.pow(p.ppg * p.f, 0.65) * p.use);
                     const S = O.players[si];
                     ev.shooter = si;
                     const is3 = rng() < S.p3;
@@ -6923,7 +6976,7 @@ function simulateGame(teams, seed) {
                     const foul = rng() < (is3 ? 0.035 : 0.115);
                     inc(incs, o, si, 'fga'); if (is3) inc(incs, o, si, 'tpa');
                     const made = rng() < pMake;
-                    const fouler = foul ? _pick(rng, D.players, p => (SIM_FOUL[p.slot] || 0.5) * p.use) : -1;
+                    const fouler = foul ? pk(D, ocD, p => (SIM_FOUL[p.slot] || 0.5) * p.use) : -1;
                     if (foul) inc(incs, d, fouler, 'pf');
                     const verb = dist < 3 ? (S.slot === 'C' || S.slot === 'PF' ? 'dunks it' : 'finishes at the rim') : dist < 8 ? 'scores inside' : is3 ? 'knocks down a three' : dist < 15 ? 'hits the jumper' : 'hits the pull-up';
                     if (made) {
@@ -6932,7 +6985,7 @@ function simulateGame(teams, seed) {
                         score[o] += pts; ev.made = true; ev.pts = pts;
                         const asst = rng() < (is3 ? 0.85 : dist < 5 ? 0.62 : 0.52);
                         let a = -1;
-                        if (asst) { const cand = O.players.map((p, i) => ({ p, i })).filter(x => x.i !== si); const k = _pick(rng, cand, x => x.p.apg * x.p.f * x.p.use); a = cand[k].i; inc(incs, o, a, 'ast'); }
+                        if (asst) { const cand = ocO.filter(x => x !== si).map(i => ({ p: O.players[i], i })); const k = _pick(rng, cand, x => x.p.apg * x.p.f * x.p.use); a = cand[k].i; inc(incs, o, a, 'ast'); }
                         ev.assist = a; ev.type = 'made';
                         ev.text = `${nm(o, si)} ${verb}${a >= 0 ? ` (${nm(o, a)} assists)` : ''}`;
                         if (foul) {
@@ -6949,7 +7002,7 @@ function simulateGame(teams, seed) {
                     } else {
                         ev.type = 'miss';
                         const blk = !is3 && dist < 14 && rng() < 0.085;
-                        if (blk) { const b = _pick(rng, D.players, p => (SIM_BLK[p.slot] || 0.5) * p.f * p.use); inc(incs, d, b, 'blk'); ev.blocker = b; ev.text = `${nm(d, b)} blocks ${nm(o, si)}`; }
+                        if (blk) { const b = pk(D, ocD, p => (SIM_BLK[p.slot] || 0.5) * p.f * p.use); inc(incs, d, b, 'blk'); ev.blocker = b; ev.text = `${nm(d, b)} blocks ${nm(o, si)}`; }
                         else ev.text = `${nm(o, si)} misses ${is3 ? 'the three' : dist < 8 ? 'in the paint' : 'the jumper'}`;
                         const rb = reboundAfter(o, d, is3, incs); ev.rebound = rb;
                         ev.text += rb.off ? `, ${nm(o, rb.i)} grabs the offensive board` : `, ${nm(d, rb.i)} rebounds`;
@@ -6998,7 +7051,9 @@ function canSimulate() { return gameState && gameState.players && gameState.play
 function simButtonHTML() { return canSimulate() ? (gameState.players.length === 2 ? '<button class="sim-btn-final" onclick="startTournament()">🏀 Simulate Game</button>' : '<button class="sim-btn-final" onclick="startTournament()">🏆 Simulate Tournament</button>') : ''; }
 
 function boxName(n) { const l = lastNameOf(n); const f = n.trim().charAt(0).toUpperCase(); return l === n ? n : f + '. ' + l; }
+function dotName(p) { if (!p.card) return 'Bench'; const l = lastNameOf(p.name); return l.length > 11 ? l.slice(0, 10) + '.' : l; }
 function initialsOf(p) { if (!p.card) return 'BN'; const l = lastNameOf(p.name); return (p.name.trim().charAt(0) + l.charAt(0)).toUpperCase(); }
+function sdb(ti) { return SimUI.seedNo && SimUI.seedNo[ti] ? `<span class="sd-badge" title="Seed ${SimUI.seedNo[ti]} (by Team OVR)">#${SimUI.seedNo[ti]}</span>` : ''; }
 function simColors(teams) {
     const c = t => { const L = normLogo(t.logo); return [L.c1, L.c2]; };
     const dist = (a, b) => { const x = n => [1, 3, 5].map(i => parseInt(n.substr(i, 2), 16)); const A = x(a), B = x(b); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
@@ -7046,7 +7101,7 @@ function courtSVG(teams) {
 function tableHTML(t, ti) {
     const head = ['PLAYER', 'OVR', 'MIN', 'PTS', 'REB', 'AST', 'STL', 'BLK', 'TO', 'PF', 'FG', '3P', 'FT'];
     return `<div class="sim-box" id="simBox${ti}">
-        <div class="sim-box-h"><span class="sim-box-logo">${logoSVG(t.logo, 26, t.name.charAt(0))}</span><b>${t.name}</b><span class="sim-box-tot" id="simTot${ti}"></span></div>
+        <div class="sim-box-h"><span class="sim-box-logo">${logoSVG(t.logo, 26, t.name.charAt(0))}</span><b>${t.name}</b>${sdb(ti)}<span class="sim-box-tot" id="simTot${ti}"></span></div>
         <div class="sim-box-scroll"><table><thead><tr>${head.map((h, i) => `<th class="${i ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody id="simTb${ti}"></tbody><tfoot id="simTf${ti}"></tfoot></table></div></div>`;
 }
 
@@ -7069,7 +7124,7 @@ function renderBox(ti, progress, hotIdx) {
     const totalMin = SimUI.res.periods <= 4 ? 48 : 48 + (SimUI.res.periods - 4) * 5;
     const row = (p, i) => {
         const x = b[i];
-        const m = totalMin * mins[i] * progress;
+        const m = t.rotation ? SimUI.sec[ti][i] / 60 : totalMin * mins[i] * progress;
         // bench players have fewer minutes, so judge them on a smaller pace
         const pr = Math.max(progress * Math.min(1, mins[i] / 0.7) * (p.bench ? 1 : 1), 0.0001);
         const c = (k, v) => statCls(k, v, pr, 0);
@@ -7098,9 +7153,12 @@ function openSimulation(a, b, opts) {
     const players = gameState.players;
     SimUI.teams = [a, b].map(i => buildSimTeam(players[i], i));
     const seed = SimUI.cur.seed;
+    const order = computeFinalScores().map(x => players.findIndex(p => p.id === x.playerId));
+    SimUI.seedNo = [a, b].map(i => order.indexOf(i) + 1);
     SimUI.res = simulateGame(SimUI.teams, seed);
     SimUI.box = [emptyBox(SimUI.teams[0]), emptyBox(SimUI.teams[1])];
     SimUI.idx = 0; SimUI.skip = false; SimUI.shots = [];
+    SimUI.sec = SimUI.teams.map(t => t.players.map(() => 0)); SimUI.map = null; SimUI.prevOn = [null, null]; SimUI.started = false;
     SimUI.colors = simColors(SimUI.teams);
     let ov = document.getElementById('simOverlay');
     if (!ov) { ov = document.createElement('div'); ov.id = 'simOverlay'; document.body.appendChild(ov); }
@@ -7119,11 +7177,11 @@ function openSimulation(a, b, opts) {
             </div>
             <div class="sim-stage">
                 <div class="scorebug">
-                    <div class="sb-team">${logoSVG(T[0].logo, 44, T[0].name.charAt(0))}<div class="sb-name">${T[0].name}<small id="sbFoul0"></small></div></div>
+                    <div class="sb-team">${logoSVG(T[0].logo, 44, T[0].name.charAt(0))}<div class="sb-name">${sdb(0)}${T[0].name}<small id="sbFoul0"></small></div></div>
                     <div class="sb-score" id="sbA">0</div>
                     <div class="sb-mid"><div class="sb-q" id="sbQ">Q1</div><div class="sb-clock" id="sbClock">12:00</div></div>
                     <div class="sb-score" id="sbB">0</div>
-                    <div class="sb-team r"><div class="sb-name">${T[1].name}<small id="sbFoul1"></small></div>${logoSVG(T[1].logo, 44, T[1].name.charAt(0))}</div>
+                    <div class="sb-team r"><div class="sb-name">${T[1].name}${sdb(1)}<small id="sbFoul1"></small></div>${logoSVG(T[1].logo, 44, T[1].name.charAt(0))}</div>
                 </div>
                 <div class="sim-court-wrap">${courtSVG(T)}<div class="sim-flash" id="simFlash"></div></div>
                 <div class="sim-ticker"><div class="tk-main" id="tkMain">Tip-off!</div><div class="tk-prev" id="tkPrev"></div></div>
@@ -7153,7 +7211,7 @@ function setupDots() {
     const g = document.getElementById('simDots'); let html = '';
     SimUI.teams.forEach((t, ti) => t.players.slice(0, 5).forEach((p, i) => {
         const c = SimUI.colors[ti];
-        html += `<g class="sim-dot" id="dot${ti}_${i}" style="transform:translate(47px,25px)"><circle r="2.35" fill="${c.fill}" stroke="${c.ring}" stroke-width=".55"/><text y=".95" text-anchor="middle" font-size="2.1" font-weight="800" fill="${c.text}" class="dot-num">${initialsOf(p)}</text></g>`;
+        html += `<g class="sim-dot" id="dot${ti}_${i}" style="transform:translate(47px,25px)"><circle r="2.35" fill="${c.fill}" stroke="${c.ring}" stroke-width=".55"/><text y=".95" text-anchor="middle" font-size="2.1" font-weight="800" fill="${c.text}" class="dot-num">${initialsOf(p)}</text><text y="5.1" text-anchor="middle" class="dot-name">${dotName(p)}</text><title>${p.name}</title></g>`;
     }));
     g.innerHTML = html;
     SimUI.dotLabel = {};
@@ -7162,7 +7220,37 @@ function setupDots() {
 }
 function attackRightFor(off, q) { const firstHalf = q <= 2 || q > 4; return (off === 0) === firstHalf ? true : false; }
 
-function dotIdx(ti, pi) { const p = SimUI.teams[ti].players[pi]; if (pi < SimUI.teams[ti].nStart) return pi; if (!p.card) return 2; const k = POSITIONS.indexOf(p.card.positions[0]); return k < 0 ? 2 : k; }
+function dotIdx(ti, pi) { const m = SimUI.map && SimUI.map[ti]; if (m && m[pi] !== undefined) return m[pi]; return pi < 5 ? pi : 2; }
+// Work out which dot each on-court player uses for this event (subs take the dot of a resting starter, preferably the same position).
+function assignDots(ev) {
+    const m = [{}, {}];
+    for (let t = 0; t < 2; t++) {
+        const T = SimUI.teams[t], free = [0, 1, 2, 3, 4], on = ev.on[t];
+        on.filter(i => i < T.nStart).forEach(i => { m[t][i] = i; free.splice(free.indexOf(i), 1); });
+        on.filter(i => i >= T.nStart && T.players[i].card).forEach(i => { const k = POSITIONS.indexOf(T.players[i].card.positions[0]); const d = free.includes(k) ? k : (free.length ? free[0] : 2); if (free.includes(d)) free.splice(free.indexOf(d), 1); m[t][i] = d; });
+        on.filter(i => i >= T.nStart && !T.players[i].card).forEach(i => { m[t][i] = 2; });
+    }
+    return m;
+}
+function applyLineup(ev, announce) {
+    const m = assignDots(ev);
+    SimUI.map = m;
+    for (let t = 0; t < 2; t++) {
+        const T = SimUI.teams[t];
+        if (!T.rotation) continue;
+        const prev = SimUI.prevOn[t] || [];
+        const inn = ev.on[t].filter(i => !prev.includes(i)), out = prev.filter(i => !ev.on[t].includes(i));
+        ev.on[t].forEach(i => {
+            const d = m[t][i], p = T.players[i], g = dot(t, d); if (!g) return;
+            const lab = initialsOf(p);
+            if (SimUI.dotLabel[t + '_' + d] !== lab) { SimUI.dotLabel[t + '_' + d] = lab; g.querySelector('text').textContent = lab; g.querySelector('.dot-name').textContent = dotName(p); g.querySelector('title').textContent = p.name; g.classList.remove('subin'); void g.getBoundingClientRect(); if (SimUI.started) g.classList.add('subin'); }
+            g.classList.toggle('bnch', i >= T.nStart);
+        });
+        if (announce && SimUI.started && inn.length && out.length) pushTicker(`🔁 ${T.name}: ${inn.map(i => boxName(T.players[i].name)).join(', ')} in for ${out.map(i => boxName(T.players[i].name)).join(', ')}`, false);
+        SimUI.prevOn[t] = ev.on[t].slice();
+    }
+    SimUI.started = true;
+}
 function dot(ti, i) { return document.getElementById('dot' + ti + '_' + i); }
 function moveDot(ti, i, x, y) { const d = dot(ti, i); if (d) d.style.transform = `translate(${x}px,${y}px)`; }
 function moveBall(x, y, ms) { const b = document.getElementById('simBall'); b.style.transition = ms ? `transform ${ms}ms ease-out` : 'none'; b.style.transform = `translate(${x}px,${y}px)`; }
@@ -7172,9 +7260,9 @@ function placeFormation(off, q, instant, ms) {
     const ar = attackRightFor(off, q);
     setDotTransition(instant ? 0 : (ms || 500));
     for (let ti = 0; ti < 2; ti++) {
-        SimUI.teams[ti].players.slice(0, 5).forEach((p, i) => {
+        [0, 1, 2, 3, 4].forEach(i => {
             const isOff = ti === off;
-            let [x, y] = spot(p.slot, ar);
+            let [x, y] = spot(POSITIONS[i], ar);
             if (!isOff) { const k = ar ? 1 : -1; x += k * 4.2; y = 25 + (y - 25) * 0.86; }
             else { y += ((i * 7) % 3 - 1) * 0.6; }
             moveDot(ti, i, x, y);
@@ -7220,6 +7308,7 @@ function addMark(ev, attackRight) {
 
 function applyEventState(ev) {
     applyIncs(SimUI.box, ev.incs);
+    for (let t = 0; t < 2; t++) if (SimUI.teams[t].rotation) ev.on[t].forEach(i => SimUI.sec[t][i] += ev.dur);
 }
 
 async function animateEvent(ev, token) {
@@ -7234,26 +7323,29 @@ async function animateEvent(ev, token) {
     const prev = ev.score.slice(); if (ev.made || ev.pts) { prev[o] -= ev.pts; }
     const clk = () => { if (token !== SimUI.token || SimUI.skip) return; const k = Math.min(1, (performance.now() - t0) / totalMs); updateScorebug(ev, clockFrom + (clockTo - clockFrom) * k, prev); if (k < 1) requestAnimationFrame(clk); };
     clk();
-    // 1. set formation
+    // 1. set lineup and formation
+    applyLineup(ev, true);
     placeFormation(o, ev.q, false, 420 / sp);
     const handler = T[o].players.findIndex(p => p.slot === 'PG');
     const pgPos = spot('PG', ar);
     moveBall(pgPos[0] + 1.6, pgPos[1], 0);
     await _sleep(430 / sp); if (token !== SimUI.token || SimUI.skip) return;
     const actor = ev.shooter, actP = T[o].players[actor];
-    const label = actor >= T[o].nStart ? initialsOf(actP) : null;
+    const label = !actP.card ? 'BN' : null;
     if (label) setLabel(o, dotIdx(o, actor), label);
     const actIdx = dotIdx(o, actor);
+    document.querySelectorAll('.sim-dot.actor').forEach(d => d.classList.remove('actor'));
+    { const ad = dot(o, actIdx); if (ad) ad.classList.add('actor'); }
     // pass
     if (ev.assist >= 0 && ev.assist !== undefined) {
         const aIdx = dotIdx(o, ev.assist);
-        const ap = spot(T[o].players[aIdx].slot, ar);
+        const ap = spot(POSITIONS[aIdx], ar);
         moveBall(ap[0], ap[1], 230 / sp);
         await _sleep(240 / sp); if (token !== SimUI.token || SimUI.skip) return;
     }
     if (ev.type === 'tov') {
         const d = ev.stealer >= 0 ? dotIdx(1 - o, ev.stealer) : -1;
-        if (d >= 0) { const [dx, dy] = spot(T[1 - o].players[d].slot, ar); moveBall(dx + (ar ? 3 : -3), dy, 260 / sp); flashText('STEAL', 'steal'); }
+        if (d >= 0) { const [dx, dy] = spot(POSITIONS[d], ar); moveBall(dx + (ar ? 3 : -3), dy, 260 / sp); flashText('STEAL', 'steal'); }
         else flashText('TURNOVER', 'steal');
         await _sleep(450 / sp);
     } else {
@@ -7289,7 +7381,7 @@ async function animateEvent(ev, token) {
         addMark(ev, ar);
         if (ev.rebound) {
             const rbIdx = dotIdx(ev.rebound.team, ev.rebound.i);
-            const [rx, ry] = spot(T[ev.rebound.team].players[rbIdx].slot, ar);
+            const [rx, ry] = spot(POSITIONS[rbIdx], ar);
             const rbX = hoop[0] + (ar ? -5 : 5), rbY = 25 + (ry - 25) * 0.35;
             setDotTransition(250 / sp);
             moveBall(rbX, rbY, 250 / sp);
@@ -7337,7 +7429,7 @@ async function simRun(token) {
     if (SimUI.skip) {   // fast-forward remaining events
         for (let i = SimUI.idx; i < ev.length; i++) { const e = ev[i]; applyEventState(e); if (e.type !== 'tov') addMark(e, attackRightFor(e.off, e.q)); }
         const last = ev[ev.length - 1];
-        updateScorebug(last, 0, last.score); placeFormation(last.off, last.q, true);
+        updateScorebug(last, 0, last.score); applyLineup(last, false); placeFormation(last.off, last.q, true);
         pushTicker('Final buzzer!', false);
         renderBox(0, 1); renderBox(1, 1); foulsText();
     } else { renderBox(0, 1); renderBox(1, 1); }
@@ -7359,12 +7451,12 @@ function simShowFinal() {
     let best = null;
     T.forEach((t, ti) => t.players.forEach((p, i) => { if (!p.card) return; const b = SimUI.box[ti][i]; const gs = gameScore(b) + (ti === w ? 1.5 : 0); if (!best || gs > best.gs) best = { ti, i, p, b, gs }; }));
     const qh = Array.from({ length: R.periods }, (_, k) => `<th>${qLabel(k + 1)}</th>`).join('');
-    const row = ti => `<tr><td class="pl"><span class="ls-logo">${logoSVG(T[ti].logo, 22, T[ti].name.charAt(0))}</span>${T[ti].name}</td>${R.quarters[ti].map(x => `<td>${x}</td>`).join('')}<td class="b">${f[ti]}</td></tr>`;
+    const row = ti => `<tr><td class="pl"><span class="ls-logo">${logoSVG(T[ti].logo, 22, T[ti].name.charAt(0))}</span>${T[ti].name}${sdb(ti)}</td>${R.quarters[ti].map(x => `<td>${x}</td>`).join('')}<td class="b">${f[ti]}</td></tr>`;
     const line = `${best.b.pts} PTS, ${best.b.reb} REB, ${best.b.ast} AST` + (best.b.stl ? `, ${best.b.stl} STL` : '') + (best.b.blk ? `, ${best.b.blk} BLK` : '');
     const el = document.getElementById('simFinal'); if (!el) return;
     el.innerHTML = `<div class="sim-final">
         <div class="sf-banner"><span class="sf-tag">FINAL${R.periods > 4 ? (R.periods > 5 ? ' / ' + (R.periods - 4) + 'OT' : ' / OT') : ''}</span>
-            <div class="sf-win">${logoSVG(T[w].logo, 64, T[w].name.charAt(0))}<div><div class="sf-wn">${T[w].name} win</div><div class="sf-sc">${f[w]} - ${f[1 - w]}</div></div></div></div>
+            <div class="sf-win">${logoSVG(T[w].logo, 64, T[w].name.charAt(0))}<div><div class="sf-wn">${sdb(w)}${T[w].name} win</div><div class="sf-sc">${f[w]} - ${f[1 - w]}</div></div></div></div>
         <div class="sf-grid">
             <div class="sf-card"><div class="sf-h">Line score</div><table class="sf-ls"><thead><tr><th></th>${qh}<th>T</th></tr></thead><tbody>${row(0)}${row(1)}</tbody></table></div>
             <div class="sf-card potg"><div class="sf-h">Player of the game</div>
