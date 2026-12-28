@@ -1626,6 +1626,124 @@
         .set-toggle input:checked + .set-switch::after { transform: translateX(22px); }
         .set-toggle input:focus-visible + .set-switch { outline: 3px solid #fff; outline-offset: 2px; }
         #cardIndexResults .fcard:hover { z-index: 2; }
+
+/* ===== Logo maker ===== */
+.team-logo{display:inline-block;vertical-align:middle;flex:none}
+.name-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.name-row input{margin:0!important}
+.logo-pick-btn{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:10px;border:2px solid #555;background:rgba(255,255,255,.07);color:#fff;cursor:pointer;font-size:.95em;transition:transform .15s,border-color .15s}
+.logo-pick-btn:hover{transform:translateY(-2px);border-color:#ffd24a}
+.logo-pick-btn .lp-txt{text-align:left;line-height:1.15}.logo-pick-btn .lp-txt small{display:block;color:#aab;font-size:.78em}
+.lg-wrap{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:16px}
+.lg-preview{flex:0 0 190px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px;border-radius:14px;background:rgba(255,255,255,.05)}
+.lg-big{filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}.lg-row-sm{display:flex;gap:12px;align-items:center}
+.lg-opts{flex:1;min-width:260px}.lg-h{font-size:.78em;letter-spacing:.12em;text-transform:uppercase;color:#ffd24a;margin:12px 0 6px}
+.lg-grid{display:flex;flex-wrap:wrap;gap:6px}.lg-chip{width:50px;height:50px;border-radius:10px;border:2px solid transparent;background:rgba(255,255,255,.07);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.lg-chip:hover{background:rgba(255,255,255,.14)}.lg-chip.on{border-color:#ffd24a;background:rgba(255,210,74,.16)}
+.lg-swatches{display:flex;flex-wrap:wrap;gap:6px}.lg-sw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
+.lg-sw.on{border-color:#fff;box-shadow:0 0 0 3px #ffd24a}
+.lg-btn{width:100%;padding:14px;font-size:1.1em;font-weight:700;border:none;border-radius:10px;background:linear-gradient(135deg,#ffd24a,#e0a800);color:#1a1a2e;cursor:pointer}
+.lg-btn.alt{background:rgba(255,255,255,.12);color:#fff;padding:9px 14px;font-size:.95em}
+.lg-init{width:56px;font-size:1.4em;text-align:center;border-radius:8px;border:2px solid #555;padding:4px;text-transform:uppercase}
+.pn-logo{margin-right:6px;vertical-align:-0.35em}
+/* ===== Simulation ===== */
+body.sim-open{overflow:hidden}
+.sim-overlay{display:none;position:fixed;inset:0;z-index:2000;background:radial-gradient(ellipse at 50% 0,#1d2547 0,#0a0d1f 70%);overflow-y:auto;color:#fff}
+.sim-overlay.show{display:block}
+.sim-shell{max-width:1180px;margin:0 auto;padding:12px 16px 40px}
+.sim-topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sim-title{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.7em;letter-spacing:.08em;color:#ffd24a}
+.sim-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sim-lbl{font-size:.8em;color:#aab;margin-right:2px}
+.sim-sp{padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-weight:600;font-size:.9em}
+.sim-sp.on{background:#ffd24a;color:#1a1a2e;border-color:#ffd24a}.sim-sp.close{background:rgba(255,80,80,.18);border-color:rgba(255,80,80,.5)}
+.sim-stage{border-radius:16px;overflow:hidden;border:1px solid rgba(255,210,74,.4);box-shadow:0 14px 40px rgba(0,0,0,.55);background:#0c1030}
+.scorebug{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:linear-gradient(180deg,#171c42,#0e1233);border-bottom:2px solid #ffd24a}
+.sb-team{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.sb-team.r{justify-content:flex-end;text-align:right}
+.sb-name{font-weight:800;font-size:1.15em;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}.sb-name small{display:block;font-weight:500;font-size:.62em;color:#9aa3d0;letter-spacing:.06em;text-transform:uppercase}
+.sb-score{font-family:'Bebas Neue',Impact,sans-serif;font-size:3.2em;line-height:1;min-width:2.1ch;text-align:center;background:rgba(0,0,0,.35);border-radius:8px;padding:2px 10px;transition:color .2s}
+.sb-score.lead{color:#ffd24a}.sb-score.pop{animation:sbpop .35s}
+@keyframes sbpop{0%{transform:scale(1.3)}100%{transform:scale(1)}}
+.sb-mid{text-align:center;min-width:92px}.sb-q{font-weight:800;color:#ffd24a;letter-spacing:.12em;font-size:.95em}.sb-clock{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.9em;line-height:1;font-variant-numeric:tabular-nums}
+.sim-court-wrap{position:relative;background:#a8651f;line-height:0}
+.sim-court-svg{width:100%;height:auto;display:block}
+.sim-dot{transition:transform .5s}.sim-dot circle{filter:drop-shadow(0 .4px .5px rgba(0,0,0,.6))}.dot-num{font-family:'Bebas Neue',Impact,sans-serif;pointer-events:none}
+.mark{opacity:.8;animation:mkin .4s}@keyframes mkin{from{opacity:0;transform-box:fill-box}to{opacity:.8}}
+.sim-flash{position:absolute;left:50%;top:12%;transform:translateX(-50%) scale(.6);font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(1.6rem,5vw,3.6rem);letter-spacing:.06em;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.8);opacity:0;pointer-events:none;white-space:nowrap}
+.sim-flash.go{animation:flashgo .9s ease-out}
+@keyframes flashgo{0%{opacity:0;transform:translateX(-50%) scale(.5)}15%{opacity:1;transform:translateX(-50%) scale(1.15)}70%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) scale(1)}}
+.sim-flash.three{color:#7CFC8A}.sim-flash.dunk{color:#ffd24a}.sim-flash.miss,.sim-flash.steal,.sim-flash.block{color:#ff8a8a}.sim-flash.qend{font-size:clamp(1.2rem,3.2vw,2.4rem);color:#ffd24a;background:rgba(0,0,0,.6);padding:6px 22px;border-radius:10px}
+.sim-ticker{padding:10px 16px;background:#0e1233;border-top:1px solid rgba(255,255,255,.1);min-height:74px}
+.tk-main{font-size:1.08em;font-weight:700}.tk-main.score{color:#7CFC8A}.tk-prev div{font-size:.85em;color:#8f98c9;margin-top:2px}.tk-prev div:nth-child(2){opacity:.7}.tk-prev div:nth-child(3){opacity:.45}
+.sim-boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:900px){.sim-boxes{grid-template-columns:1fr}.scorebug{gap:6px;padding:8px}.sb-name{font-size:.9em;max-width:90px}.sb-score{font-size:2.2em}}
+.sim-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden}
+.sim-box-h{display:flex;align-items:center;gap:8px;padding:9px 12px;background:rgba(255,255,255,.07);font-size:1.05em}.sim-box-tot{margin-left:auto;font-size:.8em;color:#aab}
+.sim-box-scroll{overflow-x:auto}.sim-box table{width:100%;border-collapse:collapse;font-size:.85em;font-variant-numeric:tabular-nums}
+.sim-box th{padding:6px 7px;color:#8f98c9;font-weight:600;font-size:.78em;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
+.sim-box td{padding:6px 7px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.sim-box .n{text-align:right}.sim-box th.n{text-align:right}.sim-box td.b{font-weight:800;color:#ffd24a}.sim-box .pl{font-weight:600}.sim-box .pos{display:inline-block;width:2.2em;color:#8f98c9;font-size:.78em;font-weight:700}
+.sim-box tr.hot{animation:rowhot 1.2s}@keyframes rowhot{0%{background:rgba(124,252,138,.35)}100%{background:transparent}}
+.sim-box tr.hotp td.b{color:#7CFC8A}.sim-box tfoot td{font-weight:800;border-top:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.sim-final{margin-top:18px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(255,210,74,.14),rgba(255,255,255,.04));border:1px solid rgba(255,210,74,.5);animation:fin .6s}
+@keyframes fin{from{opacity:0;transform:translateY(12px)}}
+.sf-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sf-tag{font-family:'Bebas Neue',Impact,sans-serif;font-size:2em;letter-spacing:.14em;color:#ffd24a}
+.sf-win{display:flex;align-items:center;gap:14px}.sf-wn{font-size:1.4em;font-weight:800}.sf-sc{font-family:'Bebas Neue',Impact,sans-serif;font-size:2.4em;line-height:1}
+.sf-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}@media(max-width:800px){.sf-grid{grid-template-columns:1fr}}
+.sf-card{background:rgba(0,0,0,.25);border-radius:12px;padding:12px}.sf-h{font-size:.78em;letter-spacing:.12em;text-transform:uppercase;color:#ffd24a;margin-bottom:8px}
+.sf-ls{width:100%;border-collapse:collapse}.sf-ls th,.sf-ls td{padding:7px 8px;text-align:center}.sf-ls td.pl{text-align:left;font-weight:700;white-space:nowrap}.sf-ls .ls-logo{margin-right:6px;vertical-align:middle}.sf-ls td.b{font-weight:800;color:#ffd24a}
+.potg-in{display:flex;gap:14px;align-items:center}.potg-in .fcard.mini{flex:none;transform:scale(.82);transform-origin:left center;margin-right:-22px}
+.potg-n{font-size:1.25em;font-weight:800}.potg-t{color:#aab;margin:2px 0 6px}.potg-l{font-weight:700;color:#7CFC8A}.potg-s{font-size:.85em;color:#aab}
+.sf-btns{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.sim-btn-final{width:100%;padding:15px;font-size:1.2em;margin-top:10px;background:linear-gradient(135deg,#ff8a1f,#d9480f);border:none;border-radius:8px;color:#fff;cursor:pointer;font-weight:bold}
+
+.sim-box td.sg{color:#7CFC8A;font-weight:700}.sim-box td.sy{color:#ffd24a;font-weight:700}.sim-box td.sr{color:#ff6b6b;font-weight:700}
+.sim-box td.ovr{color:#aab3de}.sim-box tr.bn td{opacity:.92}.sim-box tr.bn-h td{padding:3px 7px;font-size:.68em;letter-spacing:.16em;color:#8f98c9;background:rgba(255,255,255,.04)}
+.sim-box th{padding:6px 5px}.sim-box td{padding:6px 5px}.sim-box table{font-size:.82em}
+
+/* ===== Daily challenges ===== */
+.daily-shell{max-width:860px}
+.dc-streak{font-weight:700;color:#ffb347;margin-right:6px}
+.dc-hero{text-align:center;padding:22px 10px 10px}.dc-date{font-family:'Bebas Neue',Impact,sans-serif;font-size:2.4em;letter-spacing:.06em;color:#ffd24a}.dc-no{font-weight:700;color:#cfd4f5}.dc-sub{color:#8f98c9;margin-top:4px;font-size:.92em}
+.dc-list{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+.dc-card{display:flex;align-items:center;gap:16px;text-align:left;padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));color:#fff;cursor:pointer;transition:transform .15s,border-color .15s}
+.dc-card:hover{transform:translateY(-2px);border-color:#ffd24a}.dc-ico{font-size:2.3em;width:56px;text-align:center}.dc-body{flex:1}.dc-name{font-size:1.3em;font-weight:800}.dc-desc{color:#aab3de;font-size:.9em;margin-top:3px}
+.dc-badge{font-size:.78em;font-weight:700;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.12);white-space:nowrap}.dc-badge.won{background:#2e7d32}.dc-badge.lost{background:#8e2b2b}.dc-badge.prog{background:#b57b0a}
+.dc-wrap{padding:8px 4px 30px;position:relative}
+.dc-toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:30px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3000}.dc-toast.show{opacity:1}
+.gs-clues{display:grid;grid-template-columns:110px 1fr 130px;gap:10px}@media(max-width:640px){.gs-clues{grid-template-columns:1fr 1fr}.gs-clue.wide{grid-column:1/-1;order:3}}
+.gs-clue{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px;text-align:center}.gs-k{font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:#ffd24a;margin-bottom:6px}
+.gs-v.big{font-family:'Bebas Neue',Impact,sans-serif;font-size:2.6em;line-height:1}.gs-v{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.tier-amethyst-txt{color:#c58bff}.tier-ruby-txt{color:#ff6b81}.tier-emerald-txt{color:#4cd98a}.tier-diamond-txt{color:#6fd3ff}.tier-gold-txt{color:#ffd24a}.tier-silver-txt{color:#d0d6e0}.tier-bronze-txt{color:#d49a6a}
+.dc-team{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;background:rgba(0,0,0,.35);font-weight:700;font-size:.85em}.dc-team img{width:18px;height:18px}.dc-team.hit{background:#2e7d32}
+.gs-hints{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}
+.gs-hint{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);font-size:.85em;color:#8f98c9}.gs-hint.on{background:rgba(255,210,74,.1);border:1px solid rgba(255,210,74,.5);color:#fff}.gs-hint b{font-weight:700}
+.gs-count{text-align:center;color:#aab3de;margin:12px 0;font-size:.92em}
+.gs-input{position:relative;max-width:480px;margin:0 auto 12px}.gs-input input{width:100%;padding:14px 16px;font-size:1.05em;border-radius:12px;border:2px solid #555;background:#fff;color:#111}
+.gs-sug{position:absolute;left:0;right:0;top:100%;z-index:5;background:#1b2048;border:1px solid #ffd24a;border-radius:10px;overflow:hidden}.gs-sug:empty{display:none}
+.gs-sug button{display:flex;justify-content:space-between;width:100%;padding:10px 14px;border:none;background:transparent;color:#fff;cursor:pointer;font-size:.95em}.gs-sug button:hover{background:rgba(255,210,74,.2)}.gs-sug small{color:#aab3de}
+.gs-rows{display:flex;flex-direction:column;gap:8px;margin-top:6px}.gs-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)}.gs-row.win{background:rgba(46,125,50,.35)}
+.gs-name{font-weight:800;flex:1;min-width:140px}.gs-pill{padding:5px 10px;border-radius:8px;font-size:.82em;font-weight:700}.gs-pill.ok{background:#2e7d32}.gs-pill.near{background:#b8860b}.gs-pill.no{background:#3a3f63;color:#c8cdea}
+.dc-end{margin-top:18px;padding:16px;border-radius:14px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2)}.dc-end.won{border-color:#4cd98a;background:rgba(46,125,50,.2)}.dc-end.lost{border-color:#ff6b6b;background:rgba(142,43,43,.2)}.dc-end-t{font-size:1.4em;font-weight:800;margin-bottom:10px}
+.dc-end-row{display:flex;gap:18px;align-items:center;justify-content:center;text-align:left;flex-wrap:wrap}
+.cn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.cn-tile{min-height:68px;padding:6px;border-radius:10px;border:2px solid transparent;background:#e9e6dc;color:#1a1a2e;font-weight:800;font-size:.92em;cursor:pointer;line-height:1.15;transition:transform .12s}.cn-tile:hover{transform:scale(1.03)}.cn-tile.sel{background:#3b3f66;color:#fff;border-color:#ffd24a;transform:scale(.97)}
+@media(max-width:560px){.cn-tile{font-size:.76em;min-height:58px}}
+.cn-group{border-radius:10px;padding:12px;margin:8px 0;text-align:center;color:#1a1a2e;animation:fin .4s}.cn-gt{font-weight:900;text-transform:uppercase;letter-spacing:.04em}.cn-gn{font-size:.9em;margin-top:2px;font-weight:600}
+.cn-mist{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 10px}.cn-dot{width:14px;height:14px;border-radius:50%;background:#ffd24a;display:inline-block}.cn-dot.used{background:#444a73}
+.cn-btns{display:flex;gap:8px;justify-content:center}.sim-sp:disabled{opacity:.4;cursor:default}.cn-msg{text-align:center;min-height:1.4em;font-weight:800;color:#ffd24a}.cn-msg.flash{animation:cnflash 1.6s}@keyframes cnflash{0%{opacity:0;transform:scale(.8)}15%{opacity:1;transform:scale(1.1)}80%{opacity:1}100%{opacity:.3}}
+.ln-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:700px){.ln-slots{grid-template-columns:repeat(3,1fr)}}
+.ln-slot{min-height:210px;border:2px dashed rgba(255,255,255,.25);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;background:rgba(255,255,255,.04)}.ln-slot.full{border-style:solid;border-color:rgba(255,210,74,.5)}
+.ln-pos{font-weight:900;letter-spacing:.1em;color:#ffd24a}.ln-empty{margin:auto;color:#8f98c9;font-size:.85em}.ln-pen{font-size:.7em;color:#ff8a8a;font-weight:700}
+.ln-bar{display:flex;justify-content:space-between;align-items:center;margin:14px 0;padding:10px 14px;background:rgba(255,255,255,.06);border-radius:12px}.ln-bar b{font-size:1.4em;color:#ffd24a}
+.ln-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px;justify-items:center}
+.ln-card{background:none;border:3px solid transparent;border-radius:14px;padding:2px;cursor:pointer}.ln-card.pick{border-color:#ffd24a;box-shadow:0 0 16px rgba(255,210,74,.6)}.ln-card.used{opacity:.3}
+.ln-best{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:8px;font-size:.88em;color:#cfd4f5}.ln-best b{color:#ffd24a;margin-right:4px}
+.lg-save-wrap{position:sticky;bottom:-30px;padding:10px 0 0;background:linear-gradient(180deg,transparent,#151833 40%)}
+.ln-card,.ln-slot .fcard{width:132px;max-width:132px}.ln-card .fcard,.ln-slot .fcard{width:132px;max-width:132px;margin:0;font-size:14px}
+.ln-card{padding:0;margin:0;box-shadow:none;background:none}
+@media(max-width:700px){.ln-card,.ln-card .fcard,.ln-slot .fcard{width:104px;max-width:104px;font-size:11px}}
+
     </style>
 </head>
 <body>
@@ -1660,6 +1778,9 @@
                         <h3 style="margin: 0 0 20px 0; font-size: 1.3em; text-align: center;">Game Info</h3>
                         <button onclick="showInstructions()" style="width: 100%; padding: 15px 20px; margin: 10px 0; background: #32CD32; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: bold;">
                             <span style="font-size: 1.3em;">📋</span> Instructions
+                        </button>
+                        <button onclick="openDaily()" style="width: 100%; padding: 15px 20px; margin: 10px 0; background: #FF9A1F; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: bold;">
+                            <span style="font-size: 1.3em;">📅</span> Daily Challenge
                         </button>
                         <button onclick="showCardIndex()" style="width: 100%; padding: 15px 20px; margin: 10px 0; background: #4169E1; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: bold;">
                             <span style="font-size: 1.3em;">📖</span> Card Index
@@ -1711,8 +1832,10 @@
                     <h2 style="margin-bottom: 40px; font-size: 2em;">Online Multiplayer</h2>
                     <div id="roomCreation">
                         <p style="margin: 25px 0; font-size: 1.3em;">Enter your name:</p>
-                        <input type="text" id="playerName" placeholder="Your Name" maxlength="16" style="padding: 15px; font-size: 1.2em; border-radius: 8px; margin: 15px; min-width: 250px; border: 2px solid #555;">
-                        <br>
+                        <div class="name-row">
+                            <input type="text" id="playerName" placeholder="Your Name" maxlength="16" oninput="refreshLogoPreview()" style="padding: 15px; font-size: 1.2em; border-radius: 8px; min-width: 250px; border: 2px solid #555;">
+                            <button type="button" class="logo-pick-btn" onclick="openLogoPicker()" title="Choose your team logo"><span id="logoPreviewBtn"></span><span class="lp-txt">Team logo<small>Tap to customize</small></span></button>
+                        </div>
                         
                         <div style="display: flex; align-items: center; justify-content: center; gap: 30px; margin-top: 30px; flex-wrap: wrap;">
                             <div style="flex: 1; min-width: 200px; max-width: 300px;">
@@ -1884,7 +2007,8 @@
                     [onlineGame.playerId]: {
                         name: playerName,
                         ready: false,
-                        online: true
+                        online: true,
+                        logo: getMyLogo()
                     }
                 },
                 gameStarted: false,
@@ -1917,6 +2041,10 @@
                     const isYou = id === onlineGame.playerId;
                     playerDiv.style.cssText = `display: flex; align-items: center; justify-content: center; padding: 10px; margin: 5px 0; background: ${isYou ? 'rgba(255,165,0,0.2)' : 'rgba(255,255,255,0.1)'}; border-radius: 5px; position: relative; ${isYou ? 'border: 2px solid #ffa500;' : ''}`;
                     
+                    const logoSpan = document.createElement('span');
+                    logoSpan.className = 'pn-logo';
+                    logoSpan.innerHTML = logoSVG(player.logo || defaultLogo(0), 30, (player.name || 'A').charAt(0));
+                    playerDiv.appendChild(logoSpan);
                     const nameSpan = document.createElement('span');
                     nameSpan.textContent = player.name;
                     nameSpan.style.cssText = isYou ? 'color: #ffa500; font-weight: bold;' : '';
@@ -1992,7 +2120,8 @@
                 database.ref(`rooms/${roomCode}/players/${onlineGame.playerId}`).set({
                     name: playerName,
                     ready: false,
-                    online: true
+                    online: true,
+                    logo: getMyLogo()
                 });
                 
                 // Set up presence detection
@@ -2007,7 +2136,8 @@
                     const players = snapshot.val();
                     
                     // Check if you've been kicked
-                    if (players && !players[onlineGame.playerId]) {
+                    // (Only in the pre-game lobby: once a game is running, a missing seat means we dropped and are coming back)
+                    if (players && !players[onlineGame.playerId] && !onlineGame.inGame) {
                         alert('You have been removed from the room by the host.');
                         leaveRoom();
                         return;
@@ -2028,7 +2158,8 @@
                         const playerDiv = document.createElement('div');
                         const isYou = id === onlineGame.playerId;
                         playerDiv.style.cssText = `padding: 10px; margin: 5px 0; background: ${isYou ? 'rgba(255,165,0,0.2)' : 'rgba(255,255,255,0.1)'}; border-radius: 5px; text-align: center; ${isYou ? 'border: 2px solid #ffa500; color: #ffa500; font-weight: bold;' : ''}`;
-                        playerDiv.textContent = player.name;
+                        playerDiv.innerHTML = `<span class="pn-logo">${logoSVG(player.logo || defaultLogo(0), 30, (player.name || 'A').charAt(0))}</span>`;
+                        playerDiv.appendChild(document.createTextNode(player.name));
                         lobbyDiv.appendChild(playerDiv);
                     });
                 });
@@ -2043,12 +2174,14 @@
         }
 
         function leaveRoom() {
+            try { sessionStorage.removeItem('sf_session'); } catch (e) {}
             if (database && onlineGame.roomCode) {
                 // Remove player from room
                 database.ref(`rooms/${onlineGame.roomCode}/players/${onlineGame.playerId}`).remove();
             }
             
             onlineGame.enabled = false;
+            onlineGame.inGame = false;
             onlineGame.roomCode = null;
             onlineGame.playerId = null;
             onlineGame.isHost = false;
@@ -2079,13 +2212,22 @@
                     // Store the mapping of game IDs to Firebase IDs and player names
                     onlineGame.playerMapping = {};
                     onlineGame.playerNames = {};
+                    onlineGame.playerLogos = {};
                     playerIds.forEach((id, index) => {
                         onlineGame.playerMapping[index] = id;
                         onlineGame.playerNames[index] = players[id].name;
+                        onlineGame.playerLogos[index] = players[id].logo || defaultLogo(index);
                     });
                     
                     // Store this player's game ID
                     onlineGame.gamePlayerId = myIndex;
+                    
+                    onlineGame.inGame = true;
+                    // Remember this seat so a refresh or a dropped connection can come back to it
+                    try { sessionStorage.setItem('sf_session', JSON.stringify({ roomCode: onlineGame.roomCode, playerId: onlineGame.playerId, playerName: onlineGame.playerName })); } catch (e) {}
+                    const seats = {};
+                    playerIds.forEach((id, index) => { seats[index] = { id: id, name: players[id].name, logo: players[id].logo || null }; });
+                    database.ref(`rooms/${onlineGame.roomCode}/seats`).set(seats);
                     
                     startGame();
                     
@@ -2105,8 +2247,8 @@
             
             const gameRef = database.ref(`rooms/${onlineGame.roomCode}/gameState`);
             
-            // If host, initialize the game state
-            if (onlineGame.isHost) {
+            // If host, initialize the game state (never when rejoining a game already in progress)
+            if (onlineGame.isHost && !onlineGame.resuming) {
                 // Shuffle deck and store it
                 const shuffledDeck = [...CARDS];
                 shuffleArray(shuffledDeck);
@@ -2169,9 +2311,13 @@
                 if (!players) return;
                 
                 onlineGame.lastPlayers = players;
-                // Ignore this check if we ourselves are not listed (that means WE are the one offline)
+                // If our own seat is missing, we were dropped (refresh, sleep, lost connection) and are back: take it back
                 const myFid = onlineGame.playerMapping[onlineGame.gamePlayerId];
-                if (!myFid || !players[myFid]) return;
+                if (!myFid) return;
+                if (!players[myFid]) {
+                    if (gameState.phase !== 'final') reclaimSeat();
+                    return;
+                }
                 
                 onlineGame.announcedGone = onlineGame.announcedGone || {};
                 const goneIndexes = [];
@@ -2186,16 +2332,23 @@
                     }
                 });
                 
-                // The covering player hands control of anyone who left to the AI (shared through Firebase)
+                // The covering player hands control of anyone who left to the AI (shared through Firebase),
+                // but only after a short grace period so a quick refresh doesn't lose the seat
+                onlineGame.goneTimers = onlineGame.goneTimers || {};
                 if (goneIndexes.length > 0 && (gameState.phase === 'captainSelection' || gameState.phase === 'playing') && amProxy()) {
-                    const updates = {};
                     goneIndexes.forEach(i => {
-                        if (!isAIControlled(i)) updates[`aiControlled/${i}`] = true;
+                        if (isAIControlled(i) || onlineGame.goneTimers[i]) return;
+                        onlineGame.goneTimers[i] = setTimeout(() => {
+                            onlineGame.goneTimers[i] = null;
+                            const fid = onlineGame.playerMapping[i];
+                            if (onlineGame.lastPlayers && fid && !onlineGame.lastPlayers[fid] && !isAIControlled(i) && amProxy()) {
+                                onlineGame.aiControlled = onlineGame.aiControlled || {};
+                                onlineGame.aiControlled[i] = true;
+                                syncToFirebase({ [`aiControlled/${i}`]: true });
+                                setTimeout(scheduleProxyAI, 500);
+                            }
+                        }, 5000);
                     });
-                    if (Object.keys(updates).length) {
-                        goneIndexes.forEach(i => { onlineGame.aiControlled = onlineGame.aiControlled || {}; onlineGame.aiControlled[i] = true; });
-                        syncToFirebase(updates);
-                    }
                 }
                 setTimeout(scheduleProxyAI, 800);
             });
@@ -2437,24 +2590,28 @@
                     }
                 }
                 
-                // AI takeover state (players who disconnected)
-                if (syncedState.aiControlled) {
-                    onlineGame.aiControlled = onlineGame.aiControlled || {};
-                    onlineGame.announcedAI = onlineGame.announcedAI || {};
-                    Object.keys(syncedState.aiControlled).forEach(k => {
-                        const i = parseInt(k);
-                        if (!syncedState.aiControlled[k]) return;
-                        onlineGame.aiControlled[i] = true;
-                        const p = gameState.players[i];
-                        if (p) {
-                            p.aiControlled = true;
-                            if (!onlineGame.announcedAI[i]) {
-                                onlineGame.announcedAI[i] = true;
-                                addActivityLog({ type: 'system', alwaysText: `AI is now playing for ${p.name}` });
-                            }
+                // AI takeover state (players who disconnected, or came back)
+                onlineGame.aiControlled = onlineGame.aiControlled || {};
+                onlineGame.announcedAI = onlineGame.announcedAI || {};
+                onlineGame.announcedGone = onlineGame.announcedGone || {};
+                gameState.players.forEach(p => {
+                    const on = !!(syncedState.aiControlled && syncedState.aiControlled[p.id]);
+                    if (on) {
+                        onlineGame.aiControlled[p.id] = true;
+                        p.aiControlled = true;
+                        if (!onlineGame.announcedAI[p.id]) {
+                            onlineGame.announcedAI[p.id] = true;
+                            addActivityLog({ type: 'system', alwaysText: `AI is now playing for ${p.name}` });
                         }
-                    });
-                }
+                    } else if (onlineGame.aiControlled[p.id] && !(onlineGame.pendingAI && onlineGame.pendingAI[p.id])) {
+                        onlineGame.aiControlled[p.id] = false;
+                        p.aiControlled = false;
+                        onlineGame.announcedAI[p.id] = false;
+                        onlineGame.announcedGone[p.id] = false;
+                        if (p.id !== onlineGame.gamePlayerId) addActivityLog({ type: 'system', alwaysText: `${p.name} reconnected and is playing again` });
+                    }
+                });
+                if (syncedState.phase === 'final') { try { sessionStorage.removeItem('sf_session'); } catch (e) {} }
                 
                 updateDisplay();
                 updateBurnPile();
@@ -2464,6 +2621,93 @@
             }
         }
         
+        // ---- Coming back after a refresh or a dropped connection ----
+        function resyncOnlineState() {
+            if (!database || !onlineGame.roomCode) return;
+            database.ref(`rooms/${onlineGame.roomCode}/gameState`).once('value').then(snap => {
+                const ss = snap.val();
+                if (!ss) return;
+                // Throw away anything this browser may have missed while it was away and rebuild from Firebase
+                gameState.players.forEach(p => {
+                    p.lineup = { PG: null, SG: null, SF: null, PF: null, C: null };
+                    p.captain = null; p.captainHidden = false; p.hand = [];
+                });
+                gameState.selectedCard = null; gameState.selectedCardPlayer = undefined;
+                gameState.targetPlayer = null; gameState.positionAsked = null;
+                onlineGame.lastMessage = null;
+                try { closeModal(); } catch (e) {}
+                onlineGame.processingSync = false;
+                syncGameStateFromFirebase(ss);
+            });
+        }
+
+        function reclaimSeat() {
+            const now = Date.now();
+            if (onlineGame.reclaiming || (onlineGame.lastReclaim && now - onlineGame.lastReclaim < 1500)) return;
+            onlineGame.lastReclaim = now;
+            onlineGame.reclaiming = true;
+            const me = onlineGame.gamePlayerId;
+            onlineGame.pendingAI = onlineGame.pendingAI || {};
+            onlineGame.pendingAI[me] = true;
+            // One atomic write: put our seat back and take control back from the AI
+            database.ref(`rooms/${onlineGame.roomCode}`).update({
+                [`players/${onlineGame.playerId}`]: { name: onlineGame.playerName, ready: true, online: true, logo: getMyLogo() },
+                [`gameState/aiControlled/${me}`]: null
+            }).then(() => {
+                setupPresenceTracking(onlineGame.roomCode, onlineGame.playerId);
+                if (gameState.players[me]) { gameState.players[me].aiControlled = false; }
+                if (onlineGame.aiControlled) onlineGame.aiControlled[me] = false;
+                onlineGame.pendingAI[me] = false;
+                addActivityLog({ type: 'system', alwaysText: 'You are back in the game' });
+                resyncOnlineState();
+            }).finally(() => { onlineGame.reclaiming = false; });
+        }
+
+        function tryResumeOnlineGame() {
+            if (!database || onlineGame.enabled) return;
+            let session = null;
+            try { session = JSON.parse(sessionStorage.getItem('sf_session') || 'null'); } catch (e) {}
+            if (!session || !session.roomCode || !session.playerId) return;
+            const give_up = () => { try { sessionStorage.removeItem('sf_session'); } catch (e) {} };
+            database.ref(`rooms/${session.roomCode}`).once('value').then(snap => {
+                const room = snap.val();
+                if (!room || !room.gameStarted || !room.seats || !room.gameState || room.gameState.phase === 'final') return give_up();
+                const seatKeys = Object.keys(room.seats);
+                const myIndex = seatKeys.find(k => room.seats[k].id === session.playerId);
+                if (myIndex === undefined) return give_up();
+                
+                onlineGame.enabled = true;
+                onlineGame.inGame = true;
+                onlineGame.resuming = true;
+                onlineGame.roomCode = session.roomCode;
+                onlineGame.playerId = session.playerId;
+                onlineGame.playerName = session.playerName || room.seats[myIndex].name;
+                onlineGame.isHost = room.host === session.playerId;
+                onlineGame.playerMapping = {};
+                onlineGame.playerNames = {};
+                onlineGame.playerLogos = {};
+                seatKeys.forEach(k => { onlineGame.playerMapping[parseInt(k)] = room.seats[k].id; onlineGame.playerNames[parseInt(k)] = room.seats[k].name; onlineGame.playerLogos[parseInt(k)] = room.seats[k].logo || defaultLogo(parseInt(k)); });
+                onlineGame.gamePlayerId = parseInt(myIndex);
+                onlineGame.pendingAI = { [onlineGame.gamePlayerId]: true };
+                gameState.menuState.humanPlayers = seatKeys.length;
+                gameState.menuState.aiPlayers = 0;
+                
+                // Put our seat back and take control back from the AI in one write
+                return database.ref(`rooms/${session.roomCode}`).update({
+                    [`players/${session.playerId}`]: { name: onlineGame.playerName, ready: true, online: true, logo: getMyLogo() },
+                    [`gameState/aiControlled/${myIndex}`]: null
+                }).then(() => {
+                    setupPresenceTracking(session.roomCode, session.playerId);
+                    startGame();
+                    setupOnlineSync();
+                    onlineGame.resuming = false;
+                    onlineGame.pendingAI[onlineGame.gamePlayerId] = false;
+                    addActivityLog({ type: 'system', alwaysText: 'You are back in the game' });
+                });
+            }).catch(() => {});
+        }
+        window.addEventListener('load', () => setTimeout(tryResumeOnlineGame, 200));
+
         // ---- AI takeover for disconnected players (online) ----
         // One remaining player's browser (the lowest-numbered one still connected) plays for anyone who left.
         function isAIControlled(i) { return !!(onlineGame.aiControlled && onlineGame.aiControlled[i]); }
@@ -3510,7 +3754,8 @@
                     lineup: { PG: null, SG: null, SF: null, PF: null, C: null },
                     captain: null,
                     captainHidden: false,
-                    isAI: isAI
+                    isAI: isAI,
+                    logo: (onlineGame.enabled && onlineGame.playerLogos && onlineGame.playerLogos[i]) ? onlineGame.playerLogos[i] : (!onlineGame.enabled && i === 0 ? getMyLogo() : defaultLogo(i + 1))
                 });
             }
 
@@ -3741,7 +3986,7 @@
             
             playerDiv.innerHTML = `
                 <div class="player-header">
-                    <div class="player-name" style="${isYou ? 'color: #ffa500; text-shadow: 0 0 10px rgba(255,165,0,0.5);' : ''}">${player.name}${player.aiControlled ? ' \u{1F916}' : ''}</div>
+                    <div class="player-name" style="${isYou ? 'color: #ffa500; text-shadow: 0 0 10px rgba(255,165,0,0.5);' : ''}"><span class="pn-logo">${playerLogoHTML(player, 30)}</span>${player.name}${player.aiControlled ? ' \u{1F916}' : ''}</div>
                     <div class="team-ovr">
                         ${showTeamOVR ? `<span class="ovr-num">${teamOVR}</span> OVR` : '??? OVR'}
                         ${showTeamOVR && goatBonus > 0 ? `<span style="color: #00ff00; font-size: 0.8em; margin-left: 5px;">🐐+${goatBonus}</span>` : ''}
@@ -4634,7 +4879,7 @@
             if (!el || el.classList.contains('zoom-card') || el.closest('.hero-fan') || el.classList.contains('burn-ghost')) return;
             const btn = e.target.closest('.cf-zoom');
             // Hand cards select on click, so they only enlarge from the magnifier
-            if (!btn && el.classList.contains('hand-card')) return;
+            if (!btn && (el.classList.contains('hand-card') || el.closest('.ln-card, .ln-slot'))) return;
             const b = btn || el.querySelector('.cf-zoom');
             if (!b) return;
             e.stopPropagation();
@@ -5173,6 +5418,7 @@
                     controlsDiv.innerHTML = `
                         <h4 style="margin: 0 0 10px 0; color: #ffd700;">Final Standings</h4>
                         ${buildStandingsHTML(scores, true)}
+                        ${canSimulate() ? '<button class="sim-btn-final" onclick="openSimulation()">🏀 Simulate Game</button>' : ''}
                     `;
                 } else {
                     controlsDiv.innerHTML = '';
@@ -5549,7 +5795,7 @@
                 
                 return `
                     <div style="padding: ${compact ? '10px' : '15px'}; margin: 8px 0; background: ${i === 0 ? 'linear-gradient(135deg, #DAA520 0%, #B8860B 100%)' : 'rgba(255,255,255,0.1)'}; border-radius: 8px; font-size: ${compact ? '0.95em' : '1.1em'};">
-                        <div><strong>${i === 0 ? '👑 ' : ''}${i + 1}. ${s.player}</strong>: ${s.ovr} Team OVR${tieInfo}</div>
+                        <div><strong>${i === 0 ? '👑 ' : ''}${i + 1}. <span class="pn-logo">${playerLogoHTML(player, 26)}</span>${s.player}</strong>: ${s.ovr} Team OVR${tieInfo}</div>
                         <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.2); color: #ccc; font-size: 0.9em;">
                             ${lineupHTML}
                         </div>
@@ -5592,6 +5838,7 @@
                 ${onlineGame.enabled && onlineGame.roomCode ? 
                     `<button onclick="returnToRoom()" style="width: 100%; padding: 15px; font-size: 1.2em; margin-top: 10px; background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%); border: none; border-radius: 8px; color: white; cursor: pointer; font-weight: bold;">🔄 Return to Room</button>` 
                     : ''}
+                ${canSimulate() ? `<button class="sim-btn-final" onclick="openSimulation()">🏀 Simulate Game</button>` : ''}
                 <button onclick="location.reload()" style="width: 100%; padding: 15px; font-size: 1.2em; margin-top: 10px;">🎮 New Game</button>
             `;
             showModal('🏆 Final Results');
@@ -5634,6 +5881,7 @@
                 const myReturnedId = existingCount.toString();
                 returnedPlayersRef.child(myReturnedId).set({
                     name: playerName,
+                    logo: getMyLogo(),
                     joinedAt: Date.now(),
                     online: true
                 });
@@ -5747,6 +5995,10 @@
                     const playerDiv = document.createElement('div');
                     playerDiv.style.cssText = `display: flex; align-items: center; justify-content: center; padding: 10px; margin: 5px 0; background: ${isYou ? 'rgba(255,165,0,0.2)' : 'rgba(255,255,255,0.1)'}; border-radius: 5px; position: relative; ${isYou ? 'border: 2px solid #ffa500;' : ''}`;
                     
+                    const logoSpan = document.createElement('span');
+                    logoSpan.className = 'pn-logo';
+                    logoSpan.innerHTML = logoSVG(player.logo || defaultLogo(0), 30, (player.name || 'A').charAt(0));
+                    playerDiv.appendChild(logoSpan);
                     const nameSpan = document.createElement('span');
                     nameSpan.textContent = player.name;
                     nameSpan.style.cssText = isYou ? 'color: #ffa500; font-weight: bold;' : '';
@@ -5795,6 +6047,7 @@
                 playerIds.forEach((id) => {
                     playersData[id] = {
                         name: returnedPlayers[id].name,
+                        logo: returnedPlayers[id].logo || null,
                         isReady: true
                     };
                 });
@@ -6327,7 +6580,9 @@
             // Also mark entire player as removed on disconnect
             playerRef.onDisconnect().remove();
             
-            // Listen for player disconnections
+            // Listen for player disconnections (only once per page)
+            if (onlineGame.presenceListenerAttached) return;
+            onlineGame.presenceListenerAttached = true;
             database.ref(`rooms/${roomCode}/players`).on('value', (snapshot) => {
                 const players = snapshot.val();
                 if (!players) return;
@@ -6350,6 +6605,1091 @@
             });
         }
     </script>
+    <script id="extras">
+const PLAYER_STATS = {"LeBron James":[26.8,7.5,7.4,59.0,"CLE, MIA, LAL",2004,2026],"Michael Jordan":[30.1,6.2,5.3,56.9,"CHI, WAS",1985,2003],"Kareem Abdul-Jabbar":[24.6,11.2,3.6,59.2,"LAL, MIL",1970,1989],"Bill Russell":[15.1,22.5,4.3,47.1,"BOS",1957,1969],"Wilt Chamberlain":[30.1,22.9,4.4,54.7,"SFW, PHI, LAL",1960,1973],"Stephen Curry":[24.8,4.7,6.4,62.6,"GSW",2010,2026],"Magic Johnson":[19.5,7.2,11.2,61.0,"LAL",1980,1996],"Larry Bird":[24.3,10.0,6.3,56.4,"BOS",1980,1992],"Tim Duncan":[19.0,10.8,3.0,55.1,"SAS",1998,2016],"Nikola Jokić":[22.2,11.1,7.5,64.1,"DEN",2016,2026],"Shaquille O'Neal":[23.7,10.9,2.5,58.6,"LAL, ORL, MIA, PHO, CLE, BOS",1993,2011],"Kobe Bryant":[25.0,5.2,4.7,55.0,"LAL",1997,2016],"Kevin Durant":[27.1,6.9,4.4,62.2,"OKC, GSW, BRK, PHO, HOU",2008,2026],"Oscar Robertson":[25.7,7.5,9.5,56.4,"CIN, MIL",1961,1974],"Hakeem Olajuwon":[21.8,11.1,2.5,55.3,"HOU, TOR",1985,2002],"David Robinson":[21.1,10.6,2.5,58.3,"SAS",1990,2003],"Karl Malone":[25.0,10.1,3.6,57.7,"UTA, LAL",1986,2004],"Giannis Antetokounmpo":[24.1,9.9,5.0,61.3,"MIL",2014,2026],"Dirk Nowitzki":[20.7,7.5,2.4,57.7,"DAL",1999,2019],"Jerry West":[27.0,5.8,6.7,55.0,"LAL",1961,1974],"Kevin Garnett":[17.8,10.0,3.7,54.6,"MIN, BOS, BRK",1996,2016],"Moses Malone":[20.6,12.2,1.4,56.9,"HOU, PHI, ATL, WSB, MIL, SAS, BUF",1975,1995],"Charles Barkley":[22.1,11.7,3.9,61.2,"PHI, PHO, HOU",1985,2000],"Julius Erving":[22.0,6.7,3.9,55.8,"PHI",1977,1987],"Elgin Baylor":[27.4,13.5,4.3,49.4,"LAL",1959,1972],"George Mikan":[23.1,13.4,2.8,48.3,"MNL",1949,1956],"Chris Paul":[16.8,4.4,9.2,58.0,"LAC, NOK, PHO, HOU, OKC, SAS, GSW",2006,2026],"John Stockton":[13.1,2.7,10.5,60.8,"UTA",1985,2003],"James Harden":[24.0,5.6,7.3,60.8,"HOU, OKC, LAC, PHI, BRK, CLE",2010,2026],"Dwyane Wade":[22.0,4.7,5.4,55.4,"MIA, CHI, CLE",2004,2019],"Kawhi Leonard":[20.7,6.4,3.1,60.7,"SAS, LAC, TOR",2012,2026],"John Havlicek":[20.8,6.3,4.8,49.2,"BOS",1963,1978],"Bob Pettit":[26.4,16.2,3.0,51.1,"STL",1955,1965],"Bob Cousy":[18.4,5.2,7.5,44.6,"BOS, CIN",1951,1970],"Scottie Pippen":[16.1,6.4,5.2,53.6,"CHI, POR, HOU",1988,2004],"Isiah Thomas":[19.2,3.6,9.3,51.6,"DET",1982,1994],"Russell Westbrook":[20.9,6.9,8.0,52.6,"OKC, HOU, WAS, LAC, LAL, DEN, SAC",2009,2026],"Allen Iverson":[26.7,3.7,6.2,51.8,"PHI, DEN, DET, MEM",1997,2010],"Anthony Davis":[24.0,10.7,2.6,59.1,"NOH, LAL, DAL",2013,2026],"Steve Nash":[14.3,3.0,8.5,60.5,"PHO, DAL, LAL",1997,2014],"Damian Lillard":[25.1,4.3,6.7,59.0,"POR, MIL",2013,2025],"Shai Gilgeous-Alexander":[25.3,4.7,5.3,61.6,"OKC, LAC",2019,2026],"Dominique Wilkins":[24.8,6.7,2.5,53.6,"ATL, BOS, SAS, LAC, ORL",1983,1999],"Rick Barry":[23.2,6.5,5.1,51.0,"GSW, HOU",1966,1980],"Patrick Ewing":[21.0,9.8,1.9,55.3,"NYK, SEA, ORL",1986,2002],"Walt Frazier":[18.9,5.9,6.1,54.2,"NYK, CLE",1968,1980],"Kevin McHale":[17.9,7.3,1.7,60.5,"BOS",1981,1993],"Gary Payton":[16.3,3.9,6.7,52.8,"SEA, LAL, BOS, MIA, MIL",1991,2007],"Clyde Drexler":[20.4,6.1,5.6,54.7,"POR, HOU",1984,1998],"Jason Kidd":[12.6,6.3,8.7,50.7,"NJN, DAL, PHO, NYK",1995,2013],"Dolph Schayes":[18.5,12.1,3.1,48.8,"SYR",1950,1964],"Tracy McGrady":[19.6,5.6,4.4,51.9,"ORL, HOU, TOR, DET, ATL, NYK",1998,2012],"Joel Embiid":[27.6,10.8,3.7,61.3,"PHI",2017,2026],"Luka Dončić":[29.2,8.5,8.2,59.2,"DAL, LAL",2019,2026],"George Gervin":[26.2,4.6,2.8,57.2,"SAS, CHI",1977,1986],"Ray Allen":[18.9,4.1,3.4,58.0,"MIL, BOS, SEA, MIA",1997,2014],"Reggie Miller":[18.2,3.0,3.0,61.4,"IND",1988,2005],"Kyrie Irving":[23.7,4.1,5.6,58.4,"CLE, BOS, BRK, DAL",2012,2025],"Paul Arizin":[22.8,8.6,2.3,50.6,"PHW",1951,1962],"Dwight Howard":[15.7,11.8,1.3,60.2,"ORL, HOU, LAL, ATL, CHO, PHI, WAS",2005,2022],"Paul George":[20.5,6.2,3.7,57.1,"IND, LAC, OKC, PHI",2011,2026],"Carmelo Anthony":[22.5,6.2,2.7,54.3,"DEN, NYK, POR, OKC, LAL, HOU",2004,2022],"Elvin Hayes":[21.0,12.5,1.8,49.1,"WSB, SDR",1969,1984],"Paul Pierce":[19.7,5.6,3.5,56.8,"BOS, WAS, BRK, LAC",1999,2017],"Jimmy Butler":[18.4,5.4,4.4,59.2,"MIA, CHI, MIN, PHI, GSW",2012,2026],"James Worthy":[17.6,5.1,3.0,55.9,"LAL",1983,1994],"Willis Reed":[18.7,12.9,1.8,52.3,"NYK",1965,1974],"Neil Johnston":[19.4,11.3,2.5,53.4,"PHW",1952,1959],"Dave Cowens":[17.6,13.6,3.8,49.6,"BOS, MIL",1971,1983],"Wes Unseld":[10.8,14.0,3.9,53.7,"WSB",1969,1981],"Bob McAdoo":[22.1,9.4,2.3,55.1,"BUF, NYK, LAL, DET, BOS, PHI, NJN",1973,1986],"Adrian Dantley":[24.3,5.7,3.0,61.7,"UTA, DET, LAL, BUF, DAL, IND, MIL",1977,1991],"Sidney Moncrief":[15.6,4.7,3.6,59.1,"MIL, ATL",1980,1991],"Jayson Tatum":[23.5,7.4,3.9,58.2,"BOS",2018,2026],"Jerry Lucas":[17.0,15.6,3.3,54.4,"CIN, NYK, SFW",1964,1974],"Yao Ming":[19.0,9.2,1.6,59.6,"HOU",2003,2011],"Dikembe Mutombo":[9.8,10.3,1.0,57.3,"ATL, DEN, HOU, PHI, NYK, NJN",1992,2009],"Bill Walton":[13.3,10.5,3.4,55.1,"POR, SDC, BOS",1975,1987],"Pau Gasol":[17.0,9.2,3.2,56.5,"LAL, MEM, CHI, SAS, MIL",2002,2019],"Robert Parish":[14.5,9.1,1.4,57.1,"BOS, GSW, CHH, CHI",1977,1997],"Vince Carter":[16.7,4.3,3.1,53.6,"TOR, NJN, DAL, ORL, MEM, PHO, ATL, SAC",1999,2020],"Sam Jones":[17.7,4.9,2.5,50.3,"BOS",1958,1969],"Bill Sharman":[17.8,3.9,3.0,49.7,"BOS",1951,1961],"Dennis Rodman":[7.3,13.1,1.8,54.6,"DET, CHI, SAS, LAL, DAL",1987,2000],"Ben Wallace":[5.7,9.6,1.3,47.4,"DET, CHI, WSB, ORL, CLE",1997,2012],"Rudy Gobert":[12.5,11.7,1.4,67.2,"UTA, MIN",2014,2026],"Tony Parker":[15.5,2.7,5.6,54.6,"SAS, CHO",2002,2019],"Manu Ginóbili":[13.3,3.5,3.8,58.2,"SAS",2003,2018],"Amar'e Stoudemire":[18.9,7.8,1.2,59.7,"PHO, NYK, MIA, DAL",2003,2016],"Chauncey Billups":[15.2,2.9,5.4,58.0,"DET, DEN, MIN, LAC, BOS, NYK, TOR",1998,2014],"Grant Hill":[16.7,6.0,4.1,55.1,"DET, PHO, ORL, LAC",1995,2013],"Blake Griffin":[19.0,8.0,4.0,55.9,"LAC, DET, BRK, BOS",2011,2023],"Chris Webber":[20.7,9.8,4.2,51.3,"SAC, WSB, GSW, PHI, DET",1994,2008],"Tim Hardaway":[17.7,3.3,8.2,53.0,"MIA, GSW, DAL, DEN, IND",1990,2003],"Tom Heinsohn":[18.6,8.8,2.0,46.0,"BOS",1957,1965],"Hal Greer":[19.2,5.0,4.0,50.6,"PHI",1959,1973],"Draymond Green":[8.7,6.8,5.6,54.1,"GSW",2013,2026],"Klay Thompson":[18.6,3.4,2.2,57.1,"GSW, DAL",2012,2026],"Chris Bosh":[19.2,8.5,2.0,57.1,"TOR, MIA",2004,2016],"Karl-Anthony Towns":[22.8,11.1,3.1,62.4,"MIN, NYK",2016,2026],"Donovan Mitchell":[25.1,4.3,4.8,57.5,"CLE, UTA",2018,2026],"Tiny Archibald":[18.8,2.3,7.4,54.3,"KCK, BOS, NYN, MIL",1971,1984],"Nate Thurmond":[15.0,15.0,2.7,47.0,"GSW, CHI, CLE",1964,1977],"Lenny Wilkens":[16.5,4.7,6.7,51.1,"STL, SEA, CLE, POR",1961,1975],"Dave DeBusschere":[16.1,11.0,2.9,47.2,"DET, NYK",1963,1974],"Dave Bing":[20.3,3.8,6.0,50.2,"DET, WSB, BOS",1967,1978],"Billy Cunningham":[20.8,10.1,4.0,50.3,"PHI",1966,1976],"Alex English":[21.5,5.5,3.6,55.0,"DEN, IND, MIL, DAL",1977,1991],"Bernard King":[22.5,5.8,3.3,56.1,"NYK, GSW, WSB, NJN, UTA",1978,1993],"Earl Monroe":[18.8,3.0,3.9,51.7,"NYK, BAL",1968,1980],"Mark Price":[15.2,2.6,6.7,58.6,"CLE, GSW, ORL, WSB",1987,1998],"Chris Mullin":[18.2,4.1,3.5,59.4,"GSW, IND",1986,2001],"Mitch Richmond":[21.0,3.9,3.5,55.7,"SAC, GSW, WAS, LAL",1989,2002],"Bob Lanier":[20.1,10.1,3.1,55.9,"DET, MIL",1971,1984],"Kevin Love":[15.8,9.8,2.3,57.1,"CLE, MIN, MIA",2009,2026],"Joe Dumars":[16.1,2.2,4.5,55.4,"DET",1986,1999],"Alonzo Mourning":[17.1,8.5,1.1,58.3,"MIA, CHH, NJN",1993,2008],"Pete Maravich":[24.2,4.2,5.4,50.0,"ATL, UTA, BOS",1971,1980],"Vern Mikkelsen":[14.4,9.4,2.2,47.8,"MNL",1950,1959],"Ed Macauley":[17.5,7.5,3.2,52.2,"BOS, STL, STB",1950,1959],"Kevin Johnson":[17.9,3.3,9.1,58.5,"PHO, CLE",1988,2000],"LaMarcus Aldridge":[19.1,8.1,1.9,54.4,"POR, SAS, BRK",2007,2022],"Dennis Johnson":[14.1,3.9,5.0,51.1,"BOS, SEA, PHO",1977,1990],"Al Horford":[12.7,7.7,3.2,57.3,"BOS, ATL, PHI, GSW, OKC",2008,2026],"Bailey Howell":[18.7,9.9,2.0,54.4,"DET, BOS, BAL, PHI",1960,1971],"Slater Martin":[9.8,3.4,4.2,43.6,"MNL, STL, NYK",1950,1960],"Bobby Jones":[11.5,5.5,2.4,60.4,"PHI, DEN",1977,1986],"Chet Walker":[18.2,7.1,2.1,54.0,"CHI, PHI",1963,1975],"Robert Horry":[7.0,4.8,2.1,52.0,"LAL, SAS, HOU, PHO",1993,2008],"Marc Gasol":[14.0,7.4,3.4,55.7,"MEM, TOR, LAL",2009,2021],"Maurice Cheeks":[11.1,2.8,6.7,57.2,"PHI, NYK, SAS, ATL, NJN",1979,1993],"Horace Grant":[11.2,8.1,2.2,54.0,"CHI, ORL, LAL, SEA",1988,2004],"Shawn Marion":[15.2,8.7,1.9,54.2,"PHO, DAL, MIA, TOR, CLE",2000,2015],"Andre Iguodala":[11.3,4.9,4.2,55.3,"PHI, GSW, DEN, MIA",2005,2023],"Kyle Lowry":[13.8,4.2,6.0,56.9,"TOR, HOU, MIA, MEM, PHI",2007,2026],"Paul Westphal":[15.6,1.9,4.4,55.8,"PHO, BOS, NYK, SEA",1973,1984],"Cliff Hagan":[18.0,6.9,3.0,50.7,"STL",1957,1966],"Michael Cooper":[8.9,3.2,4.2,54.4,"LAL",1979,1990],"Larry Foust":[13.7,9.8,1.7,48.5,"FTW, MNL, STL",1951,1962],"Jim Pollard":[13.2,7.8,3.2,40.8,"MNL",1949,1955],"Harry Gallatin":[13.0,11.9,1.8,49.7,"NYK, DET",1949,1958],"Marques Johnson":[20.1,7.0,3.6,55.6,"MIL, LAC, GSW",1978,1990],"Jalen Brunson":[19.2,3.2,5.3,58.9,"NYK, DAL",2019,2026],"Bobby Wanzer":[12.2,4.5,3.2,48.9,"ROC",1949,1957],"Clyde Lovellette":[17.0,9.5,1.6,49.1,"MNL, STL, CIN, BOS",1954,1964],"Jo Jo White":[17.2,4.0,4.9,48.1,"BOS, GSW, KCK",1970,1981],"Bob Dandridge":[18.5,6.8,3.4,52.4,"MIL, WSB",1970,1982],"Jack Sikma":[15.6,9.8,3.2,54.0,"SEA, MIL",1978,1991],"Frank Ramsey":[13.4,5.5,1.8,47.9,"BOS",1955,1964],"Don Nelson":[10.3,4.9,1.4,54.4,"BOS, LAL, CHZ",1963,1976],"Tom Sanders":[9.6,6.3,1.1,48.2,"BOS",1961,1973],"Rajon Rondo":[9.8,4.5,7.9,50.1,"BOS, SAC, NOP, LAL, CHI, LAC, CLE, DAL, ATL",2007,2022],"Bob Davies":[14.3,2.9,4.9,45.6,"ROC",1949,1955],"Rasheed Wallace":[14.4,6.7,1.8,53.6,"POR, DET, BOS, WSB, NYK, ATL",1996,2013],"George Yardley":[19.2,8.9,1.7,49.9,"FTW, SYR",1954,1960],"Eddie Jones":[14.8,4.0,2.9,55.4,"MIA, LAL, CHH, MEM, DAL",1995,2008],"Anfernee Hardaway":[15.2,4.5,5.0,53.5,"ORL, PHO, NYK, MIA",1994,2008],"Larry Nance":[17.1,8.0,2.6,58.6,"CLE, PHO",1982,1994],"Shawn Kemp":[14.6,8.4,1.6,55.5,"SEA, CLE, POR, ORL",1990,2003],"Gus Williams":[17.1,2.7,5.6,50.5,"SEA, WSB, GSW, ATL",1976,1987],"Victor Wembanyama":[23.4,11.0,3.5,59.4,"SAS",2024,2026],"DeMar DeRozan":[21.1,4.3,4.1,55.8,"TOR, CHI, SAS, SAC",2010,2026],"Paul Silas":[9.4,9.9,2.1,48.9,"BOS, PHO, ATL, SEA, DEN",1965,1980],"Walt Bellamy":[20.1,13.7,2.4,55.4,"BAL, NYK, ATL, DET, NOJ",1962,1975],"Jrue Holiday":[15.9,4.2,6.2,54.7,"NOP, MIL, PHI, BOS, POR",2010,2026],"Richie Guerin":[17.2,5.0,5.0,49.2,"NYK, ATL",1957,1970],"Alvin Robertson":[14.0,5.2,5.0,52.7,"SAS, MIL, TOR, DET",1985,1996],"Bill Laimbeer":[12.9,9.7,2.0,55.2,"DET, CLE",1981,1994],"Artis Gilmore":[17.1,10.1,2.0,64.3,"CHI, SAS, BOS",1977,1988],"Jaylen Brown":[20.0,5.5,2.9,57.1,"BOS",2017,2026],"Walter Davis":[18.9,3.0,3.8,55.8,"PHO, DEN, POR",1978,1992],"Jack Twyman":[19.2,6.6,2.3,50.2,"CIN",1956,1966],"Larry Costello":[12.2,3.8,4.6,51.7,"SYR, PHW",1955,1968],"Pascal Siakam":[18.5,6.6,3.6,57.5,"TOR, IND",2017,2026],"Ron Harper":[13.8,4.3,3.9,51.1,"CHI, CLE, LAC, LAL",1987,2001],"K.C. Jones":[7.4,3.5,4.3,43.5,"BOS",1959,1967],"Terry Porter":[12.2,3.0,5.6,57.6,"POR, SAS, MIN, MIA",1986,2002],"DeAndre Jordan":[8.5,9.7,0.9,64.4,"LAC, BRK, DAL, DEN, NYK, LAL, NOP, PHI",2009,2026],"Lou Hudson":[20.2,4.4,2.7,53.2,"STL, LAL",1967,1979],"Jeff Hornacek":[14.5,3.4,4.9,58.2,"UTA, PHO, PHI",1987,2000],"Gail Goodrich":[18.6,3.2,4.7,51.4,"LAL, PHO, NOJ",1966,1979],"Sam Cassell":[15.7,3.2,6.0,54.4,"MIL, MIN, LAC, NJN, HOU, PHO, DAL, BOS",1994,2008],"Joakim Noah":[8.8,9.0,2.8,54.0,"CHI, NYK, MEM, LAC",2008,2020],"Carl Braun":[13.5,3.4,3.7,45.2,"NYK, BOS",1948,1962],"Tyrese Haliburton":[17.5,3.7,8.8,60.6,"IND, SAC",2021,2025],"Andrei Kirilenko":[11.8,5.5,2.7,57.1,"UTA, MIN, BRK",2002,2015],"Deron Williams":[16.3,3.1,8.1,55.2,"UTA, BRK, DAL, CLE",2006,2017],"Arnie Risen":[12.0,9.7,1.7,45.6,"ROC, BOS",1949,1958],"Domantas Sabonis":[16.1,10.7,4.9,61.5,"SAC, IND, OKC",2017,2026],"Peja Stojaković":[17.0,4.7,1.8,57.7,"SAC, NOH, IND, DAL, TOR",1999,2011],"Jermaine O'Neal":[13.2,7.2,1.4,51.7,"IND, MIA, POR, GSW, PHO, BOS, TOR",1997,2014],"Bam Adebayo":[16.2,9.0,3.6,58.6,"MIA",2018,2026],"Brad Daugherty":[19.0,9.5,3.7,59.0,"CLE",1987,1994],"Jamaal Wilkes":[17.7,6.2,2.5,53.3,"LAL, GSW, LAC",1975,1986],"Detlef Schrempf":[13.9,6.2,3.4,58.6,"SEA, IND, DAL, POR",1986,2001],"Gilbert Arenas":[20.7,3.9,5.3,54.7,"WAS, GSW, MEM, ORL",2002,2012],"Paul Millsap":[13.4,7.1,2.2,55.9,"UTA, ATL, DEN, BRK, PHI",2007,2022],"Joe Johnson":[16.0,4.0,3.9,53.0,"ATL, BRK, PHO, UTA, BOS, MIA, HOU",2002,2022],"David West":[13.6,6.4,2.2,54.4,"NOH, IND, GSW, SAS",2004,2018],"Metta World Peace":[13.2,4.5,2.7,50.8,"IND, LAL, SAC, CHI, HOU, NYK",2000,2017],"Toni Kukoč":[11.6,4.2,3.7,53.2,"CHI, MIL, PHI, ATL",1994,2006],"Andy Phillip":[9.1,4.4,5.4,43.0,"FTW, CHS, PHW, BOS",1948,1958],"Devin Booker":[24.6,4.0,5.3,58.1,"PHO",2016,2026],"Mookie Blaylock":[13.5,4.1,6.7,48.8,"ATL, GSW, NJN",1990,2002],"Cedric Maxwell":[12.5,6.3,2.2,62.9,"BOS, LAC, HOU",1978,1988],"Dan Majerle":[11.4,4.5,2.9,53.8,"PHO, MIA, CLE",1989,2002],"Gus Johnson":[17.1,12.7,2.7,47.6,"BAL, PHO",1964,1973],"Mike Conley":[13.6,2.9,5.5,55.6,"MEM, MIN, UTA",2008,2026],"Elton Brand":[15.9,8.5,2.1,54.8,"LAC, PHI, CHI, ATL, DAL",2000,2016],"Dick McGuire":[8.0,4.2,5.7,45.5,"NYK, DET",1950,1960],"David Thompson":[22.1,3.8,3.2,56.6,"DEN, SEA",1977,1984],"Glen Rice":[18.3,4.4,2.1,55.4,"MIA, CHH, LAL, NYK, HOU, LAC",1990,2004],"Derrick Rose":[17.4,3.2,5.2,52.7,"CHI, NYK, DET, MIN, MEM, CLE",2009,2024],"Mark Aguirre":[20.0,5.0,3.1,54.2,"DAL, DET, LAC",1982,1994],"John Wall":[18.7,4.2,8.9,51.7,"WAS, HOU, LAC",2011,2023],"Spencer Haywood":[19.2,9.3,1.8,51.7,"SEA, NYK, WSB, LAL, NOJ",1971,1983],"Tyson Chandler":[8.2,9.0,0.8,62.6,"NYK, NOK, CHI, DAL, PHO, CHA, LAL, HOU",2002,2020],"Kemba Walker":[19.3,3.8,5.3,53.9,"CHA, BOS, NYK, DAL",2012,2023],"Joe Fulks":[16.4,5.3,1.2,37.4,"PHW",1947,1954],"Anthony Edwards":[24.6,5.2,4.1,57.4,"MIN",2021,2026],"Marcus Camby":[9.5,9.8,1.9,50.3,"DEN, NYK, LAC, POR, TOR, HOU",1997,2013],"Max Zaslofsky":[14.8,2.8,2.0,41.5,"CHS, NYK, FTW, BLB, MLH",1947,1956],"Buck Williams":[12.8,10.0,1.3,58.7,"NJN, POR, NYK",1982,1998],"Fat Lever":[13.9,6.0,6.2,49.6,"DEN, POR, DAL",1983,1994],"Rashard Lewis":[14.9,5.2,1.7,56.3,"SEA, ORL, MIA, WAS",1999,2014],"Tom Gola":[11.3,8.0,4.2,49.1,"SFW, NYK",1956,1966],"Baron Davis":[16.1,3.8,7.2,50.2,"GSW, CHH, NOH, LAC, CLE, NYK",2000,2012],"Danny Green":[8.7,3.4,1.5,56.8,"SAS, PHI, TOR, LAL, CLE, MEM",2010,2024],"DeMarcus Cousins":[19.6,10.2,3.0,53.9,"SAC, NOP, GSW, MIL, DEN, HOU, LAC",2011,2022],"Ben Simmons":[13.1,7.4,7.2,57.6,"PHI, BRK, LAC",2018,2025],"Chet Holmgren":[16.5,8.3,2.1,63.4,"OKC",2024,2026],"Vlade Divac":[11.8,8.2,3.1,54.3,"LAL, SAC, CHH",1990,2005],"Evan Mobley":[16.7,9.0,3.0,59.8,"CLE",2022,2026],"Lamar Odom":[13.3,8.4,3.7,53.4,"LAL, LAC, MIA, DAL",2000,2013],"Terry Cummings":[16.4,7.3,1.9,52.0,"MIL, SAS, SDC, GSW, SEA, PHI, NYK",1983,2000],"Trae Young":[25.1,3.4,9.8,58.0,"ATL, WAS",2019,2026],"Rudy LaRusso":[15.6,9.4,2.1,50.4,"LAL, SFW",1960,1969],"Brook Lopez":[15.4,5.9,1.5,57.7,"NJN, MIL, LAL, LAC",2009,2026],"Derek Fisher":[8.3,2.1,3.0,51.4,"LAL, OKC, GSW, UTA, DAL",1997,2014],"A.C. Green":[9.6,7.4,1.1,55.7,"LAL, PHO, DAL, MIA",1986,2001],"Bob Love":[17.6,5.9,1.4,48.5,"CHI, CIN, NYN, SEA, MIL",1967,1977],"Shane Battier":[8.6,4.2,1.8,55.9,"MEM, HOU, MIA",2002,2014],"Brent Barry":[9.3,3.0,3.2,60.7,"SEA, SAS, LAC, HOU, CHI, MIA",1996,2009],"Dick Barnett":[15.8,2.9,2.8,50.8,"NYK, LAL, SYR",1960,1974],"Larry Siegfried":[10.8,2.8,3.5,48.8,"BOS, SDR, ATL",1964,1972],"Terrell Brandon":[13.8,3.0,6.1,51.9,"CLE, MIN, MIL",1992,2002],"Jason Terry":[13.4,2.3,3.8,55.4,"DAL, ATL, HOU, BOS, MIL, BRK",2000,2018],"Michael Finley":[15.7,4.4,2.9,52.7,"DAL, SAS, PHO, BOS",1996,2010],"Mark Jackson":[9.6,3.8,8.0,52.2,"NYK, IND, LAC, TOR, DEN, UTA, HOU",1988,2004],"Norm Van Lier":[11.8,4.8,7.0,47.6,"CHI, CIN, MIL",1970,1979],"Doc Rivers":[10.9,3.0,5.7,53.4,"ATL, NYK, SAS, LAC",1984,1996],"Maurice Lucas":[14.4,8.8,2.3,51.9,"POR, PHO, NYK, NJN, LAL, SEA",1977,1988],"Stephon Marbury":[19.3,3.0,7.6,52.8,"NYK, PHO, NJN, MIN, BOS",1997,2009]};
+
+// ==================== TEAM LOGO MAKER ====================
+const LOGO_COLORS = ['#e63946','#f77f00','#fcbf49','#ffe66d','#2a9d8f','#06d6a0','#2b9348','#4cc9f0','#1d4ed8','#1b2a6b','#7b2cbf','#f72585','#ffffff','#111827','#8d99ae','#8b5e34'];
+const LOGO_SHAPES = {
+    circle:  { name: 'Circle',  svg: c => `<circle cx="50" cy="50" r="46" ${c}/>` },
+    shield:  { name: 'Shield',  svg: c => `<path d="M50 4 L90 17 V50 C90 74 72 90 50 97 C28 90 10 74 10 50 V17 Z" ${c}/>` },
+    hexagon: { name: 'Hexagon', svg: c => `<polygon points="50,4 90,27 90,73 50,96 10,73 10,27" ${c}/>` },
+    diamond: { name: 'Diamond', svg: c => `<polygon points="50,3 97,50 50,97 3,50" ${c}/>` },
+    square:  { name: 'Square',  svg: c => `<rect x="8" y="8" width="84" height="84" rx="18" ${c}/>` },
+    octagon: { name: 'Octagon', svg: c => `<polygon points="31,5 69,5 95,31 95,69 69,95 31,95 5,69 5,31" ${c}/>` }
+};
+const LOGO_PATTERNS = { solid: 'Solid', band: 'Band', split: 'Split', stripes: 'Stripes', chevron: 'Chevron' };
+const LOGO_ICONS = {
+    ball:     { name: 'Ball',     svg: c => `<circle cx="50" cy="50" r="19" fill="${c}"/><path d="M31 50H69M50 31V69M36 36C44 44 44 56 36 64M64 36C56 44 56 56 64 64" stroke="rgba(0,0,0,.45)" stroke-width="2.4" fill="none"/>` },
+    star:     { name: 'Star',     svg: c => `<polygon points="50,24 57,41 76,42 61,54 66,72 50,62 34,72 39,54 24,42 43,41" fill="${c}"/>` },
+    bolt:     { name: 'Bolt',     svg: c => `<polygon points="56,22 36,54 49,54 43,78 66,44 52,44" fill="${c}"/>` },
+    crown:    { name: 'Crown',    svg: c => `<polygon points="25,66 25,36 39,50 50,30 61,50 75,36 75,66" fill="${c}"/><rect x="25" y="68" width="50" height="6" rx="2" fill="${c}"/>` },
+    flame:    { name: 'Flame',    svg: c => `<path d="M50 20 C56 34 70 40 68 58 C66 72 58 78 50 78 C42 78 33 72 33 60 C33 50 40 46 42 38 C46 42 47 46 48 48 C52 40 50 30 50 20Z" fill="${c}"/>` },
+    mountain: { name: 'Peak',     svg: c => `<polygon points="22,72 41,38 52,56 60,45 78,72" fill="${c}"/>` },
+    wave:     { name: 'Wave',     svg: c => `<path d="M22 46 C30 36 38 36 46 46 C54 56 62 56 70 46 L78 40 V54 C70 62 62 66 54 58 C46 50 38 50 30 60 L22 66Z" fill="${c}"/>` },
+    paw:      { name: 'Paw',      svg: c => `<ellipse cx="50" cy="60" rx="14" ry="11" fill="${c}"/><circle cx="33" cy="45" r="6" fill="${c}"/><circle cx="45" cy="36" r="6" fill="${c}"/><circle cx="57" cy="36" r="6" fill="${c}"/><circle cx="68" cy="45" r="6" fill="${c}"/>` },
+    arrow:    { name: 'Arrow',    svg: c => `<polygon points="50,22 74,50 58,50 58,76 42,76 42,50 26,50" fill="${c}"/>` },
+    sun:      { name: 'Sun',      svg: c => `<circle cx="50" cy="50" r="13" fill="${c}"/>` + [0,45,90,135,180,225,270,315].map(a => `<rect x="48" y="24" width="4" height="11" rx="2" fill="${c}" transform="rotate(${a} 50 50)"/>`).join('') },
+    gem:      { name: 'Gem',      svg: c => `<polygon points="32,36 68,36 78,48 50,78 22,48" fill="${c}"/><path d="M22 48H78M42 36L38 48L50 78L62 48L58 36" stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none"/>` },
+    letter:   { name: 'Initial',  svg: (c, l) => `<text x="50" y="66" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="52" fill="${c}">${(l || 'A').toString().slice(0,1).toUpperCase().replace(/[<>&"]/g, '')}</text>` }
+};
+const LOGO_PRESETS = [
+    { shape: 'shield',  pattern: 'band',    icon: 'star',  c1: '#1b2a6b', c2: '#fcbf49', c3: '#ffffff' },
+    { shape: 'circle',  pattern: 'split',   icon: 'ball',  c1: '#e63946', c2: '#111827', c3: '#ffffff' },
+    { shape: 'hexagon', pattern: 'stripes', icon: 'bolt',  c1: '#7b2cbf', c2: '#fcbf49', c3: '#ffffff' },
+    { shape: 'diamond', pattern: 'solid',   icon: 'crown', c1: '#2a9d8f', c2: '#ffffff', c3: '#fcbf49' },
+    { shape: 'octagon', pattern: 'chevron', icon: 'flame', c1: '#f77f00', c2: '#111827', c3: '#ffffff' },
+    { shape: 'square',  pattern: 'band',    icon: 'wave',  c1: '#1d4ed8', c2: '#4cc9f0', c3: '#ffffff' }
+];
+let _logoUid = 0;
+function normLogo(l) {
+    const p = LOGO_PRESETS[0];
+    l = l || {};
+    return {
+        shape: LOGO_SHAPES[l.shape] ? l.shape : p.shape,
+        pattern: LOGO_PATTERNS[l.pattern] ? l.pattern : p.pattern,
+        icon: LOGO_ICONS[l.icon] ? l.icon : p.icon,
+        c1: /^#[0-9a-f]{6}$/i.test(l.c1) ? l.c1 : p.c1,
+        c2: /^#[0-9a-f]{6}$/i.test(l.c2) ? l.c2 : p.c2,
+        c3: /^#[0-9a-f]{6}$/i.test(l.c3) ? l.c3 : p.c3,
+        initial: (l.initial || '').toString().slice(0, 1)
+    };
+}
+function defaultLogo(i) { return Object.assign({}, LOGO_PRESETS[(i || 0) % LOGO_PRESETS.length]); }
+function logoSVG(logo, size, initialFallback) {
+    const L = normLogo(logo);
+    const id = 'lg' + (++_logoUid);
+    const shape = LOGO_SHAPES[L.shape].svg;
+    let pat = '';
+    if (L.pattern === 'band') pat = `<rect x="-10" y="38" width="120" height="24" fill="${L.c2}" opacity=".95"/>`;
+    else if (L.pattern === 'split') pat = `<rect x="50" y="-10" width="70" height="120" fill="${L.c2}" opacity=".95"/>`;
+    else if (L.pattern === 'stripes') pat = [18, 42, 66].map(x => `<rect x="${x}" y="-10" width="12" height="120" fill="${L.c2}" opacity=".9"/>`).join('');
+    else if (L.pattern === 'chevron') pat = `<polygon points="-10,58 50,22 110,58 110,80 50,44 -10,80" fill="${L.c2}" opacity=".95"/>`;
+    const icon = LOGO_ICONS[L.icon].svg(L.c3, L.initial || initialFallback);
+    const outline = 'fill="none" stroke="' + L.c2 + '" stroke-width="5"';
+    return `<svg class="team-logo" width="${size || 40}" height="${size || 40}" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><clipPath id="${id}">${shape('')}</clipPath></defs>
+        ${shape('fill="' + L.c1 + '"')}
+        <g clip-path="url(#${id})">${pat}</g>
+        ${shape(outline)}
+        <g style="filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))">${icon}</g>
+    </svg>`;
+}
+
+// ---- saved logo for this browser ----
+function getMyLogo() {
+    try {
+        const raw = localStorage.getItem('sf_logo');
+        if (raw) return normLogo(JSON.parse(raw));
+    } catch (e) {}
+    const l = defaultLogo(Math.floor(Math.random() * LOGO_PRESETS.length));
+    try { localStorage.setItem('sf_logo', JSON.stringify(l)); } catch (e) {}
+    return l;
+}
+function refreshLogoPreview() {
+    const el = document.getElementById('logoPreviewBtn');
+    if (!el) return;
+    const nm = (document.getElementById('playerName') || {}).value || '';
+    el.innerHTML = logoSVG(getMyLogo(), 54, nm.trim().charAt(0) || 'A');
+}
+
+// ---- picker ----
+let _logoDraft = null;
+function openLogoPicker() {
+    _logoDraft = normLogo(getMyLogo());
+    const nm = (document.getElementById('playerName') || {}).value || '';
+    _logoDraft.initial = _logoDraft.initial || nm.trim().charAt(0);
+    renderLogoPicker();
+    showModal('Team Logo');
+}
+function logoDraftSet(k, v) { _logoDraft[k] = v; try { playSound('click'); } catch (e) {} renderLogoPicker(); }
+function logoRandomize() {
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const c1 = pick(LOGO_COLORS);
+    let c2 = pick(LOGO_COLORS); while (c2 === c1) c2 = pick(LOGO_COLORS);
+    let c3 = pick(['#ffffff', '#111827', '#ffe66d', '#fcbf49']); if (c3 === c1) c3 = '#ffffff';
+    _logoDraft = Object.assign(_logoDraft, { shape: pick(Object.keys(LOGO_SHAPES)), pattern: pick(Object.keys(LOGO_PATTERNS)), icon: pick(Object.keys(LOGO_ICONS)), c1, c2, c3 });
+    try { playSound('click'); } catch (e) {}
+    renderLogoPicker();
+}
+function logoSave() {
+    try { localStorage.setItem('sf_logo', JSON.stringify(_logoDraft)); } catch (e) {}
+    refreshLogoPreview();
+    closeModal();
+}
+function renderLogoPicker() {
+    const D = _logoDraft;
+    const init = D.initial || 'A';
+    const chips = (key, map, rendered) => Object.keys(map).map(k => `
+        <button class="lg-chip ${D[key] === k ? 'on' : ''}" onclick="logoDraftSet('${key}','${k}')" title="${rendered ? map[k].name : map[k]}">${rendered(k)}</button>`).join('');
+    const swatches = key => LOGO_COLORS.map(c => `<button class="lg-sw ${D[key].toLowerCase() === c ? 'on' : ''}" style="background:${c}" onclick="logoDraftSet('${key}','${c}')" aria-label="${c}"></button>`).join('');
+    document.getElementById('modalBody').innerHTML = `
+        <div class="lg-wrap">
+            <div class="lg-preview">
+                <div class="lg-big">${logoSVG(D, 150, init)}</div>
+                <div class="lg-row-sm">${logoSVG(D, 38, init)}${logoSVG(D, 26, init)}${logoSVG(D, 18, init)}</div>
+                <button class="lg-btn alt" onclick="logoRandomize()">🎲 Randomize</button>
+            </div>
+            <div class="lg-opts">
+                <div class="lg-h">Shape</div>
+                <div class="lg-grid">${chips('shape', LOGO_SHAPES, k => logoSVG({ shape: k, pattern: 'solid', icon: 'letter', c1: D.c1, c2: D.c2, c3: D.c3, initial: ' ' }, 34))}</div>
+                <div class="lg-h">Pattern</div>
+                <div class="lg-grid">${chips('pattern', LOGO_PATTERNS, k => logoSVG({ shape: D.shape, pattern: k, icon: 'letter', c1: D.c1, c2: D.c2, c3: D.c3, initial: ' ' }, 34))}</div>
+                <div class="lg-h">Symbol</div>
+                <div class="lg-grid">${chips('icon', LOGO_ICONS, k => logoSVG({ shape: 'circle', pattern: 'solid', icon: k, c1: '#2b2f55', c2: '#2b2f55', c3: '#ffd24a', initial: init }, 34))}</div>
+                ${D.icon === 'letter' ? `<div class="lg-h">Initial</div><input class="lg-init" maxlength="1" value="${init.replace(/[^\w]/g, '')}" oninput="_logoDraft.initial=this.value.slice(0,1);renderLogoPickerKeepFocus()">` : ''}
+                <div class="lg-h">Primary color</div><div class="lg-swatches">${swatches('c1')}</div>
+                <div class="lg-h">Secondary color</div><div class="lg-swatches">${swatches('c2')}</div>
+                <div class="lg-h">Symbol color</div><div class="lg-swatches">${swatches('c3')}</div>
+            </div>
+        </div>
+        <div class="lg-save-wrap"><button class="lg-btn" onclick="logoSave()">Save Logo</button></div>`;
+}
+function renderLogoPickerKeepFocus() {
+    renderLogoPicker();
+    const i = document.querySelector('.lg-init');
+    if (i) { i.focus(); i.setSelectionRange(1, 1); }
+}
+function playerLogoHTML(p, size) {
+    if (!p) return '';
+    const L = p.logo || defaultLogo(p.id || 0);
+    return logoSVG(L, size || 28, (p.name || 'A').replace(/^[^A-Za-z0-9]+/, '').charAt(0));
+}
+
+// ==================== GAME SIMULATION ENGINE (deterministic) ====================
+function _xmur3(s) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return function () { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; }; }
+function _mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function seededRng(str) { return _mulberry32(_xmur3(String(str))()); }
+
+const SIM_ERA3 = [0, 0, 0.01, 0.03, 0.07, 0.16, 0.30, 0.40];
+const SIM_POS3 = { PG: 1.15, SG: 1.2, SF: 1.0, PF: 0.7, C: 0.2 };
+const SIM_BLK = { PG: 0.4, SG: 0.4, SF: 0.7, PF: 1.3, C: 2.0 };
+const SIM_FOUL = { PG: 0.8, SG: 0.9, SF: 1.0, PF: 1.2, C: 1.3 };
+const SIM_STATKEYS = ['pts', 'fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta', 'reb', 'ast', 'stl', 'blk', 'tov', 'pf'];
+
+function _clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+
+// Build one side of the simulation from a finished player lineup (plus the cards left in hand as bench).
+function simStatLine(card) {
+    const st = PLAYER_STATS[card.name] || [12, 4, 2, 52];
+    const eras = card.era.split(',').map(x => parseInt(x, 10));
+    return { st, eraAvg: eras.reduce((a, b) => a + b, 0) / eras.length };
+}
+function buildSimTeam(player, idx) {
+    const base = POSITIONS.map(pos => { const c = player.lineup[pos]; return c ? c.ovr - calculatePositionPenalty(c, pos) : 0; });
+    const teamOvr = calculateTeamOVR(player);
+    const bonusShare = (teamOvr - base.reduce((a, b) => a + b, 0)) / 5;
+    const logo = player.logo || defaultLogo(idx);
+    const slots = POSITIONS.map((pos, i) => {
+        const card = player.lineup[pos];
+        if (!card) return null;
+        const { st, eraAvg } = simStatLine(card);
+        const e = base[i] + bonusShare * 0.6;
+        const f = 0.45 + 0.55 * _clamp((e - 70) / 29, 0, 1);
+        const p3 = _clamp(SIM_ERA3[Math.round(eraAvg)] * SIM_POS3[pos] * (pos === 'C' && eraAvg >= 6 ? 2.2 : 1), 0, 0.55);
+        return { slot: pos, name: card.name, card, jersey: JERSEY_NUM[card.name] || '0', e, f, ovr: card.ovr, ppg: st[0], rpg: st[1], apg: st[2], ts: st[3] / 100, p3, bench: false };
+    }).filter(Boolean);
+    const starterShare = slots.map(p => 0.70 + 0.10 * _clamp((p.e - 70) / 29, 0, 1));
+    const benchCards = (player.hand || []).filter(c => c && c.rank !== 999 && PLAYER_STATS[c.name]).sort((a, b) => b.ovr - a.ovr).slice(0, 5);
+    let benchPlayers = [];
+    if (benchCards.length) {
+        const benchTotal = 5 - starterShare.reduce((a, b) => a + b, 0);
+        const wts = benchCards.map(c => Math.pow(1.06, c.ovr - 75));
+        const wsumB = wts.reduce((a, b) => a + b, 0);
+        let assigned = 0;
+        benchPlayers = benchCards.map((card, k) => {
+            const share = Math.min(0.27, benchTotal * wts[k] / wsumB);   // at most ~13 minutes
+            assigned += share;
+            const { st, eraAvg } = simStatLine(card);
+            const pos = card.positions[0];
+            const e = card.ovr - 2;
+            const f = 0.45 + 0.55 * _clamp((e - 70) / 29, 0, 1);
+            const p3 = _clamp(SIM_ERA3[Math.round(eraAvg)] * SIM_POS3[pos] * (pos === 'C' && eraAvg >= 6 ? 2.2 : 1), 0, 0.55);
+            return { slot: pos, name: card.name, card, jersey: JERSEY_NUM[card.name] || '0', e, f, ovr: card.ovr, ppg: st[0], rpg: st[1], apg: st[2], ts: st[3] / 100, p3, bench: true, minShare: share };
+        });
+        const scale = (5 - assigned) / starterShare.reduce((a, b) => a + b, 0);   // starters absorb any minutes the bench can't
+        slots.forEach((p, i) => p.minShare = starterShare[i] * scale);
+        slots.forEach(p => p.use = p.minShare);
+        benchPlayers.forEach(p => p.use = p.minShare);
+    } else {
+        const wsum = k => slots.reduce((a, s) => a + s[k] * s.f, 0);
+        slots.forEach((p, i) => { p.minShare = starterShare[i]; p.use = 1; });
+        const bs = 5 - starterShare.reduce((a, b) => a + b, 0);
+        benchPlayers = [{ slot: 'BN', name: 'Bench', card: null, jersey: 'BN', e: 72, f: 0.5, ovr: null, ppg: wsum('ppg') * 0.22 / 0.5, rpg: wsum('rpg') * 0.13 / 0.5, apg: wsum('apg') * 0.12 / 0.5, ts: 0.53, p3: 0.12, bench: true, minShare: bs, use: 1 }];
+    }
+    const all = slots.concat(benchPlayers);
+    return { id: player.id, name: player.name, logo, players: all, nStart: slots.length, teamOvr, offE: slots.reduce((a, s) => a + s.e, 0) / slots.length };
+}
+
+function _pick(rng, items, wf) {
+    let tot = 0; const w = items.map(x => { const v = Math.max(0.0001, wf(x)); tot += v; return v; });
+    let r = rng() * tot;
+    for (let i = 0; i < items.length; i++) { r -= w[i]; if (r <= 0) return i; }
+    return items.length - 1;
+}
+
+function simulateGame(teams, seed) {
+    const rng = seededRng(seed);
+    const T = teams;
+    const events = [];
+    const score = [0, 0];
+    const qScore = [[], []];
+    const QLEN = 720, OTLEN = 300;
+    let q = 1, lastQScore = [0, 0];
+    let offIdx = 0;
+    const nm = (t, i) => T[t].players[i].card ? lastNameOf(T[t].players[i].name) : 'The bench';
+
+    function inc(list, t, i, k, v) { list.push([t, i, k, v === undefined ? 1 : v]); }
+
+    function ftSeries(o, shooter, n, incs, texts) {
+        const s = T[o].players[shooter];
+        const pFT = _clamp(0.50 + (s.ts - 0.50) * 1.4 - (s.slot === 'C' ? 0.06 : 0) + (s.slot === 'PG' || s.slot === 'SG' ? 0.04 : 0), 0.45, 0.92);
+        let made = 0, last = false;
+        for (let k = 0; k < n; k++) {
+            const m = rng() < pFT; inc(incs, o, shooter, 'fta'); if (m) { inc(incs, o, shooter, 'ftm'); inc(incs, o, shooter, 'pts'); made++; score[o]++; }
+            last = m;
+        }
+        return { made, lastMissed: !last };
+    }
+    function reboundAfter(o, d, miss3, incs) {
+        const pOff = miss3 ? 0.30 : 0.26;
+        const offReb = rng() < pOff;
+        const team = offReb ? o : d;
+        const i = _pick(rng, T[team].players, p => p.rpg * p.f * p.use);
+        inc(incs, team, i, 'reb');
+        return { team, i, off: offReb };
+    }
+
+    function runPeriod(len, startOff) {
+        let clock = len; offIdx = startOff;
+        while (clock > 0.5) {
+            let o = offIdx, d = 1 - o;
+            let putback = false;
+            do {
+                putback = false;
+                const dur = Math.min(clock, 6 + rng() * 14);
+                const clockStart = clock;
+                clock = Math.max(0, clock - dur);
+                const O = T[o], D = T[d];
+                const incs = [];
+                const ev = { q, clockStart, clockEnd: clock, off: o, type: '', incs, text: '', shooter: -1, assist: -1, stealer: -1, blocker: -1, rebound: null, made: false, pts: 0, x: 0, y: 0, shotType: '' };
+                const diff = (D.offE - O.offE);
+                // turnover
+                const pTov = _clamp(0.125 + diff * 0.0015, 0.08, 0.18);
+                if (rng() < pTov) {
+                    const i = _pick(rng, O.players, p => (p.apg * 0.6 + p.ppg * 0.4) * p.f * p.use);
+                    inc(incs, o, i, 'tov');
+                    ev.type = 'tov'; ev.shooter = i;
+                    if (rng() < 0.55) { const s = _pick(rng, D.players, p => (p.apg + p.rpg * 0.3) * p.f * p.use); inc(incs, d, s, 'stl'); ev.stealer = s; ev.text = `${nm(d, s)} steals it from ${nm(o, i)}`; }
+                    else ev.text = `${nm(o, i)} turns it over`;
+                } else {
+                    const si = _pick(rng, O.players, p => Math.pow(p.ppg * p.f, 0.65) * p.use);
+                    const S = O.players[si];
+                    ev.shooter = si;
+                    const is3 = rng() < S.p3;
+                    ev.shotType = is3 ? '3' : '2';
+                    // shot location
+                    const ang = (rng() - 0.5) * Math.PI * 1.25;
+                    let dist;
+                    if (is3) dist = 23.75 + rng() * 2.5;
+                    else { const r = rng(); dist = r < 0.42 ? 0.8 + rng() * 4 : 5 + rng() * 16.5; if (S.slot === 'C' && r < 0.8) dist = 0.8 + rng() * 5; if (S.slot === 'PG' && r < 0.25) dist = 8 + rng() * 10; }
+                    ev.dist = dist;
+                    const hoopX = 88.75;
+                    let sx = hoopX - dist * Math.cos(ang), sy = 25 + dist * Math.sin(ang) * (is3 ? 1 : 0.9);
+                    sx = _clamp(sx, 50, 92); sy = _clamp(sy, 2, 48);
+                    ev.x = sx; ev.y = sy;   // offensive-right coordinates; view mirrors by direction
+                    const dAvg = D.offE;
+                    let pMake = is3 ? 0.355 + (S.ts - 0.56) * 0.5 : 0.52 + (S.ts - 0.56) * 0.9;
+                    if (!is3 && dist < 5) pMake += 0.10;
+                    if (!is3 && dist > 14) pMake -= 0.07;
+                    pMake += (S.e - dAvg) * 0.0032 + (S.bench ? -0.03 : 0);
+                    pMake = _clamp(pMake, is3 ? 0.22 : 0.34, is3 ? 0.46 : 0.70);
+                    const foul = rng() < (is3 ? 0.035 : 0.115);
+                    inc(incs, o, si, 'fga'); if (is3) inc(incs, o, si, 'tpa');
+                    const made = rng() < pMake;
+                    const fouler = foul ? _pick(rng, D.players, p => (SIM_FOUL[p.slot] || 0.5) * p.use) : -1;
+                    if (foul) inc(incs, d, fouler, 'pf');
+                    const verb = dist < 3 ? (S.slot === 'C' || S.slot === 'PF' ? 'dunks it' : 'finishes at the rim') : dist < 8 ? 'scores inside' : is3 ? 'knocks down a three' : dist < 15 ? 'hits the jumper' : 'hits the pull-up';
+                    if (made) {
+                        const pts = is3 ? 3 : 2;
+                        inc(incs, o, si, 'fgm'); if (is3) inc(incs, o, si, 'tpm'); inc(incs, o, si, 'pts', pts);
+                        score[o] += pts; ev.made = true; ev.pts = pts;
+                        const asst = rng() < (is3 ? 0.85 : dist < 5 ? 0.62 : 0.52);
+                        let a = -1;
+                        if (asst) { const cand = O.players.map((p, i) => ({ p, i })).filter(x => x.i !== si); const k = _pick(rng, cand, x => x.p.apg * x.p.f * x.p.use); a = cand[k].i; inc(incs, o, a, 'ast'); }
+                        ev.assist = a; ev.type = 'made';
+                        ev.text = `${nm(o, si)} ${verb}${a >= 0 ? ` (${nm(o, a)} assists)` : ''}`;
+                        if (foul) {
+                            const r = ftSeries(o, si, 1, incs);
+                            ev.pts += r.made; ev.fouled = true; ev.text += ` and is fouled by ${nm(d, fouler)}${r.made ? ', converts the free throw' : ', misses the free throw'}`;
+                            if (r.lastMissed) { const rb = reboundAfter(o, d, false, incs); ev.rebound = rb; if (rb.off) putback = true; }
+                        }
+                    } else if (foul) {
+                        const n = is3 ? 3 : 2;
+                        const r = ftSeries(o, si, n, incs);
+                        ev.type = 'ft'; ev.pts = r.made; ev.fouled = true;
+                        ev.text = `${nm(d, fouler)} fouls ${nm(o, si)}, ${r.made}/${n} from the line`;
+                        if (r.lastMissed) { const rb = reboundAfter(o, d, false, incs); ev.rebound = rb; if (rb.off) putback = true; }
+                    } else {
+                        ev.type = 'miss';
+                        const blk = !is3 && dist < 14 && rng() < 0.085;
+                        if (blk) { const b = _pick(rng, D.players, p => (SIM_BLK[p.slot] || 0.5) * p.f * p.use); inc(incs, d, b, 'blk'); ev.blocker = b; ev.text = `${nm(d, b)} blocks ${nm(o, si)}`; }
+                        else ev.text = `${nm(o, si)} misses ${is3 ? 'the three' : dist < 8 ? 'in the paint' : 'the jumper'}`;
+                        const rb = reboundAfter(o, d, is3, incs); ev.rebound = rb;
+                        ev.text += rb.off ? `, ${nm(o, rb.i)} grabs the offensive board` : `, ${nm(d, rb.i)} rebounds`;
+                        if (rb.off) putback = true;
+                    }
+                }
+                ev.score = [score[0], score[1]];
+                events.push(ev);
+                if (!putback) offIdx = 1 - offIdx;
+                if (clock <= 0.5) break;
+            } while (putback);
+        }
+    }
+
+    for (let p = 1; p <= 4; p++) {
+        q = p;
+        runPeriod(QLEN, (p === 1 || p === 4) ? 0 : 1);
+        qScore[0].push(score[0] - lastQScore[0]); qScore[1].push(score[1] - lastQScore[1]);
+        lastQScore = [score[0], score[1]];
+    }
+    let ot = 0;
+    while (score[0] === score[1] && ot < 6) {
+        ot++; q = 4 + ot;
+        runPeriod(OTLEN, ot % 2 ? 1 : 0);
+        qScore[0].push(score[0] - lastQScore[0]); qScore[1].push(score[1] - lastQScore[1]);
+        lastQScore = [score[0], score[1]];
+    }
+    if (score[0] === score[1]) { score[rng() < 0.5 ? 0 : 1] += 1; events[events.length - 1].score = [score[0], score[1]]; qScore[score[0] > score[1] ? 0 : 1][qScore[0].length - 1]++; }
+
+    const mins = T.map(t => t.players.map(p => p.minShare));
+    return { events, final: [score[0], score[1]], quarters: qScore, periods: qScore[0].length, mins, seed };
+}
+
+function emptyBox(t) { return t.players.map(() => { const o = {}; SIM_STATKEYS.forEach(k => o[k] = 0); return o; }); }
+function applyIncs(box, incs) { incs.forEach(([t, i, k, v]) => { box[t][i][k] += v; }); }
+function gameScore(b) { return b.pts + 0.4 * b.fgm - 0.7 * b.fga - 0.4 * (b.fta - b.ftm) + 0.5 * b.reb + 0.7 * b.ast + b.stl + 0.7 * b.blk - 0.4 * b.pf - b.tov; }
+function simSeedFor(players) {
+    return (onlineGame.enabled ? (onlineGame.roomCode || '') : 'local') + '|' + players.map(p => POSITIONS.map(pos => p.lineup[pos] ? p.lineup[pos].name : '-').join(',')).join('|');
+}
+
+// ==================== SIMULATION VIEW ====================
+const SimUI = { token: 0, speed: 1, teams: null, res: null, box: null, idx: 0, skip: false, running: false };
+const _sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function canSimulate() { return gameState && gameState.players && gameState.players.length === 2 && gameState.players.every(p => POSITIONS.some(pos => p.lineup[pos])); }
+
+function simColors(teams) {
+    const c = t => { const L = normLogo(t.logo); return [L.c1, L.c2]; };
+    const dist = (a, b) => { const x = n => [1, 3, 5].map(i => parseInt(n.substr(i, 2), 16)); const A = x(a), B = x(b); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
+    let a = c(teams[0]), b = c(teams[1]);
+    let col = [{ fill: a[0], ring: a[1] }, { fill: b[0], ring: b[1] }];
+    if (dist(a[0], b[0]) < 110) col[1] = { fill: b[1], ring: b[0] };
+    if (dist(col[0].fill, col[1].fill) < 110) col[1] = { fill: '#e5e7eb', ring: '#111827' };
+    const lum = h => { const n = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)); return 0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2]; };
+    col.forEach(x => x.text = lum(x.fill) > 150 ? '#111827' : '#ffffff');
+    return col;
+}
+
+function logoAt(logo, x, y, size, ini) { return logoSVG(logo, size, ini).replace('<svg class="team-logo"', `<svg x="${x}" y="${y}" class="team-logo"`); }
+
+function courtSVG(teams) {
+    const hoopL = 5.25, hoopR = 88.75;
+    const arc = (hx, dir) => { const r = 23.75, yTop = 25 - Math.sqrt(r * r - 22 * 22), x0 = hx + dir * 0, cornerX = dir > 0 ? 0 : 94; return ''; };
+    const line = 'stroke="#fff" stroke-opacity=".85" stroke-width=".3" fill="none"';
+    const half = (flip) => {
+        const f = x => flip ? 94 - x : x;
+        const key = `<rect x="${flip ? 94 - 19 : 0}" y="17" width="19" height="16" fill="#b8421f" fill-opacity=".55" ${line}/>`;
+        const ft = `<path d="M${f(19)} 19 A6 6 0 0 ${flip ? 0 : 1} ${f(19)} 31" ${line}/><path d="M${f(19)} 19 A6 6 0 0 ${flip ? 1 : 0} ${f(19)} 31" ${line} stroke-dasharray=".8 .8"/>`;
+        const hx = f(5.25);
+        const three = `<path d="M${f(0)} 3 H${f(14)} A23.75 23.75 0 0 ${flip ? 0 : 1} ${f(14)} 47 H${f(0)}" ${line}/>`;
+        const rim = `<circle cx="${hx}" cy="25" r=".75" stroke="#ff7a1a" stroke-width=".28" fill="none"/><line x1="${f(4)}" y1="22" x2="${f(4)}" y2="28" stroke="#fff" stroke-width=".3"/>`;
+        const ra = `<path d="M${hx} 21 A4 4 0 0 ${flip ? 0 : 1} ${hx} 29" ${line} transform="translate(${flip ? -0.5 : 0.5} 0)"/>`;
+        return key + ft + three + rim + ra;
+    };
+    return `<svg id="simCourt" viewBox="0 0 94 50" preserveAspectRatio="xMidYMid meet" class="sim-court-svg">
+        <defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a05b"/><stop offset="1" stop-color="#c78a45"/></linearGradient>
+        <pattern id="planks" width="4" height="50" patternUnits="userSpaceOnUse"><rect width="4" height="50" fill="url(#wood)"/><rect width=".12" height="50" fill="#000" opacity=".12"/></pattern></defs>
+        <rect width="94" height="50" fill="url(#planks)"/>
+        <rect x=".15" y=".15" width="93.7" height="49.7" fill="none" stroke="#fff" stroke-width=".35"/>
+        <line x1="47" y1="0" x2="47" y2="50" stroke="#fff" stroke-width=".3" stroke-opacity=".85"/>
+        <circle cx="47" cy="25" r="6" ${'stroke="#fff" stroke-opacity=".85" stroke-width=".3" fill="none"'}/>
+        <g opacity=".5">${logoAt(teams[0].logo, 33, 18, 14, teams[0].name.charAt(0))}${logoAt(teams[1].logo, 47, 18, 14, teams[1].name.charAt(0))}</g>
+        ${half(false)}${half(true)}
+        <g id="simMarks"></g>
+        <g id="simDots"></g>
+        <g id="simBall" style="transform:translate(47px,25px)"><circle r="1.15" fill="#f08a24" stroke="#5a2b00" stroke-width=".2"/><path d="M-1.1 0H1.1M0 -1.1V1.1" stroke="#5a2b00" stroke-width=".15"/></g>
+        <text id="simPop" x="47" y="14" text-anchor="middle" class="sim-pop"></text>
+    </svg>`;
+}
+
+function tableHTML(t, ti) {
+    const head = ['PLAYER', 'OVR', 'MIN', 'PTS', 'REB', 'AST', 'STL', 'BLK', 'TO', 'PF', 'FG', '3P', 'FT'];
+    return `<div class="sim-box" id="simBox${ti}">
+        <div class="sim-box-h"><span class="sim-box-logo">${logoSVG(t.logo, 26, t.name.charAt(0))}</span><b>${t.name}</b><span class="sim-box-tot" id="simTot${ti}"></span></div>
+        <div class="sim-box-scroll"><table><thead><tr>${head.map((h, i) => `<th class="${i ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody id="simTb${ti}"></tbody><tfoot id="simTf${ti}"></tfoot></table></div></div>`;
+}
+
+// red / yellow / green shading for box score cells. Counting stats are judged against pace so far.
+function statCls(kind, v, progress, att) {
+    const pr = Math.max(progress, 0.0001);
+    if (progress < 0.08) return '';
+    const proj = v / pr;   // projected full-game total
+    const T = { pts: [10, 20], reb: [4, 8], ast: [2, 6], stl: [1, 2.5], blk: [0.8, 2] }[kind];
+    if (T) { if ((kind === 'stl' || kind === 'blk') && v === 0) return ''; return proj >= T[1] ? 'sg' : proj >= T[0] ? 'sy' : 'sr'; }
+    if (kind === 'tov') return proj >= 4 ? 'sr' : proj >= 2.5 ? 'sy' : 'sg';
+    if (kind === 'pf') return v >= 5 ? 'sr' : v >= 4 ? 'sy' : '';
+    if (kind === 'fg') return att < 4 ? '' : v >= 0.5 ? 'sg' : v >= 0.4 ? 'sy' : 'sr';
+    if (kind === 'tp') return att < 3 ? '' : v >= 0.38 ? 'sg' : v >= 0.3 ? 'sy' : 'sr';
+    if (kind === 'ft') return att < 2 ? '' : v >= 0.8 ? 'sg' : v >= 0.65 ? 'sy' : 'sr';
+    return '';
+}
+function renderBox(ti, progress, hotIdx) {
+    const t = SimUI.teams[ti], b = SimUI.box[ti], mins = SimUI.res.mins[ti];
+    const totalMin = SimUI.res.periods <= 4 ? 48 : 48 + (SimUI.res.periods - 4) * 5;
+    const row = (p, i) => {
+        const x = b[i];
+        const m = totalMin * mins[i] * progress;
+        // bench players have fewer minutes, so judge them on a smaller pace
+        const pr = Math.max(progress * Math.min(1, mins[i] / 0.7) * (p.bench ? 1 : 1), 0.0001);
+        const c = (k, v) => statCls(k, v, pr, 0);
+        const pct = (k, mk, at) => statCls(k, at ? mk / at : 0, progress, at);
+        return `<tr class="${hotIdx === i ? 'hot' : ''}${p.bench ? ' bn' : ''}"><td class="pl">${p.card ? `<span class="pos">${p.slot}</span>${lastNameOf(p.name)}` : '<i>Bench</i>'}</td>
+            <td class="n ovr">${p.ovr === null ? '' : p.ovr}</td><td class="n">${Math.round(m)}</td>
+            <td class="n b ${c('pts', x.pts)}">${x.pts}</td><td class="n ${c('reb', x.reb)}">${x.reb}</td><td class="n ${c('ast', x.ast)}">${x.ast}</td><td class="n ${c('stl', x.stl)}">${x.stl}</td><td class="n ${c('blk', x.blk)}">${x.blk}</td><td class="n ${c('tov', x.tov)}">${x.tov}</td><td class="n ${c('pf', x.pf)}">${x.pf}</td>
+            <td class="n ${pct('fg', x.fgm, x.fga)}">${x.fgm}-${x.fga}</td><td class="n ${pct('tp', x.tpm, x.tpa)}">${x.tpm}-${x.tpa}</td><td class="n ${pct('ft', x.ftm, x.fta)}">${x.ftm}-${x.fta}</td></tr>`;
+    };
+    const rows = t.players.map(row);
+    rows.splice(t.nStart, 0, `<tr class="bn-h"><td colspan="13">BENCH</td></tr>`);
+    const tot = {}; SIM_STATKEYS.forEach(k => tot[k] = b.reduce((a, r) => a + r[k], 0));
+    document.getElementById('simTb' + ti).innerHTML = rows.join('');
+    document.getElementById('simTf' + ti).innerHTML = `<tr><td class="pl">TEAM</td><td class="n ovr">${t.teamOvr}</td><td class="n"></td><td class="n b">${tot.pts}</td><td class="n">${tot.reb}</td><td class="n">${tot.ast}</td><td class="n">${tot.stl}</td><td class="n">${tot.blk}</td><td class="n">${tot.tov}</td><td class="n">${tot.pf}</td><td class="n">${tot.fgm}-${tot.fga}</td><td class="n">${tot.tpm}-${tot.tpa}</td><td class="n">${tot.ftm}-${tot.fta}</td></tr>`;
+    document.getElementById('simTot' + ti).textContent = `FG ${tot.fga ? Math.round(tot.fgm / tot.fga * 100) : 0}%`;
+}
+
+function openSimulation() {
+    if (!canSimulate()) return;
+    closeModal();
+    SimUI.token++;
+    const players = gameState.players;
+    SimUI.teams = players.map((p, i) => buildSimTeam(p, i));
+    const seed = simSeedFor(players);
+    SimUI.res = simulateGame(SimUI.teams, seed);
+    SimUI.box = [emptyBox(SimUI.teams[0]), emptyBox(SimUI.teams[1])];
+    SimUI.idx = 0; SimUI.skip = false; SimUI.shots = [];
+    SimUI.colors = simColors(SimUI.teams);
+    let ov = document.getElementById('simOverlay');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'simOverlay'; document.body.appendChild(ov); }
+    const T = SimUI.teams;
+    ov.className = 'sim-overlay show';
+    ov.innerHTML = `
+        <div class="sim-shell">
+            <div class="sim-topbar">
+                <div class="sim-title">🏀 Game Simulation</div>
+                <div class="sim-controls">
+                    <span class="sim-lbl">Speed</span>
+                    ${[0.5, 1, 2, 5, 10].map(s => `<button class="sim-sp spd ${SimUI.speed === s ? 'on' : ''}" onclick="simSetSpeed(${s})">${s}x</button>`).join('')}
+                    <button class="sim-sp" id="simSkipBtn" onclick="simSkip()">⏭ Skip to end</button>
+                    <button class="sim-sp close" onclick="closeSimulation()">✕ Close</button>
+                </div>
+            </div>
+            <div class="sim-stage">
+                <div class="scorebug">
+                    <div class="sb-team">${logoSVG(T[0].logo, 44, T[0].name.charAt(0))}<div class="sb-name">${T[0].name}<small id="sbFoul0"></small></div></div>
+                    <div class="sb-score" id="sbA">0</div>
+                    <div class="sb-mid"><div class="sb-q" id="sbQ">Q1</div><div class="sb-clock" id="sbClock">12:00</div></div>
+                    <div class="sb-score" id="sbB">0</div>
+                    <div class="sb-team r"><div class="sb-name">${T[1].name}<small id="sbFoul1"></small></div>${logoSVG(T[1].logo, 44, T[1].name.charAt(0))}</div>
+                </div>
+                <div class="sim-court-wrap">${courtSVG(T)}<div class="sim-flash" id="simFlash"></div></div>
+                <div class="sim-ticker"><div class="tk-main" id="tkMain">Tip-off!</div><div class="tk-prev" id="tkPrev"></div></div>
+            </div>
+            <div class="sim-boxes">${tableHTML(T[0], 0)}${tableHTML(T[1], 1)}</div>
+            <div id="simFinal"></div>
+        </div>`;
+    document.body.classList.add('sim-open');
+    setupDots();
+    renderBox(0, 0); renderBox(1, 0);
+    simRun(SimUI.token);
+}
+
+function closeSimulation() {
+    SimUI.token++;
+    const ov = document.getElementById('simOverlay'); if (ov) { ov.classList.remove('show'); ov.innerHTML = ''; }
+    document.body.classList.remove('sim-open');
+}
+function simSetSpeed(s) { SimUI.speed = s; document.querySelectorAll('.sim-sp.spd').forEach(b => b.classList.toggle('on', b.textContent === s + 'x')); }
+function simSkip() { SimUI.skip = true; }
+
+// ---- court geometry ----
+const SIM_SPOTS = { PG: [27, 25], SG: [31, 10], SF: [31, 40], PF: [17, 18], C: [15, 32], BN: [24, 25] };  // relative to a basket on the left; mirrored for the right
+function spot(slot, attackRight) { const s = SIM_SPOTS[slot] || SIM_SPOTS.BN; return attackRight ? [94 - s[0] + 0, s[1]] : [s[0], s[1]]; }
+
+function setupDots() {
+    const g = document.getElementById('simDots'); let html = '';
+    SimUI.teams.forEach((t, ti) => t.players.slice(0, 5).forEach((p, i) => {
+        const c = SimUI.colors[ti];
+        html += `<g class="sim-dot" id="dot${ti}_${i}" style="transform:translate(47px,25px)"><circle r="2.35" fill="${c.fill}" stroke="${c.ring}" stroke-width=".55"/><text y=".95" text-anchor="middle" font-size="2.5" font-weight="800" fill="${c.text}" class="dot-num">${p.jersey}</text></g>`;
+    }));
+    g.innerHTML = html;
+    SimUI.dotLabel = {};
+    SimUI.teams.forEach((t, ti) => t.players.slice(0, 5).forEach((p, i) => SimUI.dotLabel[ti + '_' + i] = String(p.jersey)));
+    placeFormation(0, 0, true, 0);
+}
+function attackRightFor(off, q) { const firstHalf = q <= 2 || q > 4; return (off === 0) === firstHalf ? true : false; }
+
+function dotIdx(ti, pi) { const p = SimUI.teams[ti].players[pi]; if (pi < SimUI.teams[ti].nStart) return pi; if (!p.card) return 2; const k = POSITIONS.indexOf(p.card.positions[0]); return k < 0 ? 2 : k; }
+function dot(ti, i) { return document.getElementById('dot' + ti + '_' + i); }
+function moveDot(ti, i, x, y) { const d = dot(ti, i); if (d) d.style.transform = `translate(${x}px,${y}px)`; }
+function moveBall(x, y, ms) { const b = document.getElementById('simBall'); b.style.transition = ms ? `transform ${ms}ms ease-out` : 'none'; b.style.transform = `translate(${x}px,${y}px)`; }
+function setDotTransition(ms) { document.querySelectorAll('.sim-dot').forEach(d => d.style.transition = ms ? `transform ${ms}ms cubic-bezier(.3,.7,.3,1)` : 'none'); }
+
+function placeFormation(off, q, instant, ms) {
+    const ar = attackRightFor(off, q);
+    setDotTransition(instant ? 0 : (ms || 500));
+    for (let ti = 0; ti < 2; ti++) {
+        SimUI.teams[ti].players.slice(0, 5).forEach((p, i) => {
+            const isOff = ti === off;
+            let [x, y] = spot(p.slot, ar);
+            if (!isOff) { const k = ar ? 1 : -1; x += k * 4.2; y = 25 + (y - 25) * 0.86; }
+            else { y += ((i * 7) % 3 - 1) * 0.6; }
+            moveDot(ti, i, x, y);
+        });
+    }
+}
+
+function setLabel(ti, i, lab) { const d = dot(ti, i); if (d) d.querySelector('text').textContent = lab; }
+function flashText(txt, cls) { const f = document.getElementById('simFlash'); if (!f) return; f.className = 'sim-flash ' + (cls || ''); f.textContent = txt; void f.offsetWidth; f.classList.add('go'); }
+
+function fmtClock(sec) { sec = Math.max(0, sec); const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return `${m}:${String(s).padStart(2, '0')}`; }
+function qLabel(q) { return q <= 4 ? 'Q' + q : (q === 5 ? 'OT' : 'OT' + (q - 4)); }
+function periodLen(q) { return q <= 4 ? 720 : 300; }
+
+function updateScorebug(ev, clock, scoreArr) {
+    const set = (id, v) => { const e = document.getElementById(id); if (e && e.textContent !== String(v)) { e.textContent = v; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } };
+    set('sbA', scoreArr[0]); set('sbB', scoreArr[1]);
+    document.getElementById('sbQ').textContent = qLabel(ev.q);
+    document.getElementById('sbClock').textContent = fmtClock(clock);
+    ['sbA', 'sbB'].forEach((id, i) => document.getElementById(id).parentElement && document.getElementById(id).classList.toggle('lead', scoreArr[i] > scoreArr[1 - i]));
+}
+function foulsText(q) {
+    // team fouls this period are not tracked; show total PF instead
+    SimUI.teams.forEach((t, ti) => { const e = document.getElementById('sbFoul' + ti); if (e) e.textContent = `${SimUI.box[ti].reduce((a, r) => a + r.pf, 0)} fouls`; });
+}
+
+function pushTicker(txt, scoring) {
+    const m = document.getElementById('tkMain'), p = document.getElementById('tkPrev'); if (!m) return;
+    if (m.dataset.t) { const d = document.createElement('div'); d.textContent = m.dataset.t; p.insertBefore(d, p.firstChild); while (p.children.length > 3) p.removeChild(p.lastChild); }
+    m.textContent = txt; m.dataset.t = txt; m.classList.toggle('score', !!scoring);
+}
+
+function addMark(ev, attackRight) {
+    const g = document.getElementById('simMarks'); if (!g) return;
+    const x = attackRight ? ev.x : 94 - ev.x, y = ev.y;
+    const made = ev.made;
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    el.setAttribute('transform', `translate(${x} ${y})`);
+    el.setAttribute('class', 'mark ' + (made ? 'mk' : 'ms'));
+    el.innerHTML = made ? `<circle r=".95" fill="none" stroke="#7CFC8A" stroke-width=".45"/>` : `<path d="M-.8 -.8L.8 .8M.8 -.8L-.8 .8" stroke="#ff5a5a" stroke-width=".4" stroke-linecap="round"/>`;
+    g.appendChild(el);
+}
+
+function applyEventState(ev) {
+    applyIncs(SimUI.box, ev.incs);
+}
+
+async function animateEvent(ev, token) {
+    const sp = SimUI.speed * 2;
+    const T = SimUI.teams, o = ev.off;
+    const ar = attackRightFor(o, ev.q);
+    const hoop = ar ? [88.75, 25] : [5.25, 25];
+    // clock tween
+    const clockFrom = ev.clockStart, clockTo = ev.clockEnd;
+    const totalMs = 1100 / sp;
+    const t0 = performance.now();
+    const prev = ev.score.slice(); if (ev.made || ev.pts) { prev[o] -= ev.pts; }
+    const clk = () => { if (token !== SimUI.token || SimUI.skip) return; const k = Math.min(1, (performance.now() - t0) / totalMs); updateScorebug(ev, clockFrom + (clockTo - clockFrom) * k, prev); if (k < 1) requestAnimationFrame(clk); };
+    clk();
+    // 1. set formation
+    placeFormation(o, ev.q, false, 420 / sp);
+    const handler = T[o].players.findIndex(p => p.slot === 'PG');
+    const pgPos = spot('PG', ar);
+    moveBall(pgPos[0] + 1.6, pgPos[1], 0);
+    await _sleep(430 / sp); if (token !== SimUI.token || SimUI.skip) return;
+    const actor = ev.shooter, actP = T[o].players[actor];
+    const label = actor >= T[o].nStart ? String(actP.jersey) : null;
+    if (label) setLabel(o, dotIdx(o, actor), label);
+    const actIdx = dotIdx(o, actor);
+    // pass
+    if (ev.assist >= 0 && ev.assist !== undefined) {
+        const aIdx = dotIdx(o, ev.assist);
+        const ap = spot(T[o].players[aIdx].slot, ar);
+        moveBall(ap[0], ap[1], 230 / sp);
+        await _sleep(240 / sp); if (token !== SimUI.token || SimUI.skip) return;
+    }
+    if (ev.type === 'tov') {
+        const d = ev.stealer >= 0 ? dotIdx(1 - o, ev.stealer) : -1;
+        if (d >= 0) { const [dx, dy] = spot(T[1 - o].players[d].slot, ar); moveBall(dx + (ar ? 3 : -3), dy, 260 / sp); flashText('STEAL', 'steal'); }
+        else flashText('TURNOVER', 'steal');
+        await _sleep(450 / sp);
+    } else {
+        // shooter steps to the spot
+        const sx = ar ? ev.x : 94 - ev.x, sy = ev.y;
+        setDotTransition(300 / sp);
+        moveDot(o, actIdx, sx, sy);
+        moveBall(sx, sy - 1.5, 300 / sp);
+        await _sleep(320 / sp); if (token !== SimUI.token || SimUI.skip) return;
+        // shot flight
+        if (ev.type !== 'ft') {
+            const fl = 520 / sp, s0 = performance.now(), bx = sx, by = sy - 1.5;
+            const ex = hoop[0] + (ev.made ? 0 : (Math.random() - 0.5) * 2.2), ey = hoop[1] + (ev.made ? 0 : (Math.random() - 0.5) * 2.2);
+            const b = document.getElementById('simBall'); b.style.transition = 'none';
+            await new Promise(res => {
+                const step = () => {
+                    if (token !== SimUI.token || SimUI.skip) return res();
+                    const k = Math.min(1, (performance.now() - s0) / fl);
+                    const x = bx + (ex - bx) * k, y = by + (ey - by) * k - Math.sin(k * Math.PI) * (6 + Math.hypot(ex - bx, ey - by) * 0.2);
+                    b.style.transform = `translate(${x}px,${y}px)`;
+                    if (k < 1) requestAnimationFrame(step); else res();
+                };
+                step();
+            });
+            if (token !== SimUI.token || SimUI.skip) return;
+        } else await _sleep(300 / sp);
+        if (ev.blocker >= 0) flashText('BLOCKED!', 'block');
+        else if (ev.made && ev.shotType === '3') flashText('THREE!', 'three');
+        else if (ev.made && ev.dist < 3 && /dunk/.test(ev.text)) flashText('DUNK!', 'dunk');
+        else if (ev.made) flashText('+' + ev.pts, 'make');
+        else if (ev.type === 'ft') flashText(ev.pts + ' FT', 'ft');
+        else flashText('MISS', 'miss');
+        addMark(ev, ar);
+        if (ev.rebound) {
+            const rbIdx = dotIdx(ev.rebound.team, ev.rebound.i);
+            const [rx, ry] = spot(T[ev.rebound.team].players[rbIdx].slot, ar);
+            const rbX = hoop[0] + (ar ? -5 : 5), rbY = 25 + (ry - 25) * 0.35;
+            setDotTransition(250 / sp);
+            moveBall(rbX, rbY, 250 / sp);
+        } else if (ev.made) moveBall(hoop[0], hoop[1] + 4, 200 / sp);
+        await _sleep(260 / sp);
+    }
+    if (label) setLabel(o, actIdx, SimUI.dotLabel[o + '_' + actIdx]);
+    if (token !== SimUI.token || SimUI.skip) return;
+    updateScorebug(ev, clockTo, ev.score);
+    applyEventState(ev);
+    pushTicker(`${qLabel(ev.q)} ${fmtClock(clockTo)}  ${ev.text}`, ev.made || ev.pts > 0);
+    renderBox(o, simProgress(ev), ev.shooter);
+    renderBox(1 - o, simProgress(ev), -1);
+    foulsText();
+    if (ev.made && ev.shotType === '3') playSoundSafe('success'); else if (ev.made) playSoundSafe('click');
+    await _sleep(260 / sp);
+}
+function playSoundSafe(n) { try { playSound(n); } catch (e) {} }
+
+function simProgress(ev) {
+    const done = ev.q <= 4 ? (ev.q - 1) * 720 + (720 - ev.clockEnd) : 2880 + (ev.q - 5) * 300 + (300 - ev.clockEnd);
+    const total = SimUI.res.periods <= 4 ? 2880 : 2880 + (SimUI.res.periods - 4) * 300;
+    return done / total;
+}
+
+async function simRun(token) {
+    const ev = SimUI.res.events;
+    let lastQ = 1;
+    while (SimUI.idx < ev.length) {
+        if (token !== SimUI.token) return;
+        if (SimUI.skip) break;
+        const e = ev[SimUI.idx];
+        if (e.q !== lastQ) {
+            lastQ = e.q;
+            const prev = ev[SimUI.idx - 1];
+            await simQuarterBreak(prev, token); if (token !== SimUI.token) return; if (SimUI.skip) break;
+            document.getElementById('simMarks') && 0;
+        }
+        await animateEvent(e, token);
+        if (token !== SimUI.token) return;
+        if (SimUI.skip) break;
+        SimUI.idx++;
+    }
+    if (token !== SimUI.token) return;
+    if (SimUI.skip) {   // fast-forward remaining events
+        for (let i = SimUI.idx; i < ev.length; i++) { const e = ev[i]; applyEventState(e); if (e.type !== 'tov') addMark(e, attackRightFor(e.off, e.q)); }
+        const last = ev[ev.length - 1];
+        updateScorebug(last, 0, last.score); placeFormation(last.off, last.q, true);
+        pushTicker('Final buzzer!', false);
+        renderBox(0, 1); renderBox(1, 1); foulsText();
+    } else { renderBox(0, 1); renderBox(1, 1); }
+    simShowFinal();
+}
+
+async function simQuarterBreak(prev, token) {
+    const q = prev.q;
+    flashText(`END OF ${qLabel(q)}  ${prev.score[0]} - ${prev.score[1]}`, 'qend');
+    pushTicker(`End of ${qLabel(q)}: ${SimUI.teams[0].name} ${prev.score[0]}, ${SimUI.teams[1].name} ${prev.score[1]}`, false);
+    updateScorebug(prev, 0, prev.score);
+    await _sleep(1300 / (SimUI.speed * 2));
+}
+
+function simShowFinal() {
+    const T = SimUI.teams, R = SimUI.res, f = R.final;
+    const w = f[0] > f[1] ? 0 : 1;
+    // player of the game
+    let best = null;
+    T.forEach((t, ti) => t.players.forEach((p, i) => { if (!p.card) return; const b = SimUI.box[ti][i]; const gs = gameScore(b) + (ti === w ? 1.5 : 0); if (!best || gs > best.gs) best = { ti, i, p, b, gs }; }));
+    const qh = Array.from({ length: R.periods }, (_, k) => `<th>${qLabel(k + 1)}</th>`).join('');
+    const row = ti => `<tr><td class="pl"><span class="ls-logo">${logoSVG(T[ti].logo, 22, T[ti].name.charAt(0))}</span>${T[ti].name}</td>${R.quarters[ti].map(x => `<td>${x}</td>`).join('')}<td class="b">${f[ti]}</td></tr>`;
+    const line = `${best.b.pts} PTS, ${best.b.reb} REB, ${best.b.ast} AST` + (best.b.stl ? `, ${best.b.stl} STL` : '') + (best.b.blk ? `, ${best.b.blk} BLK` : '');
+    const el = document.getElementById('simFinal'); if (!el) return;
+    el.innerHTML = `<div class="sim-final">
+        <div class="sf-banner"><span class="sf-tag">FINAL${R.periods > 4 ? (R.periods > 5 ? ' / ' + (R.periods - 4) + 'OT' : ' / OT') : ''}</span>
+            <div class="sf-win">${logoSVG(T[w].logo, 64, T[w].name.charAt(0))}<div><div class="sf-wn">${T[w].name} win</div><div class="sf-sc">${f[w]} - ${f[1 - w]}</div></div></div></div>
+        <div class="sf-grid">
+            <div class="sf-card"><div class="sf-h">Line score</div><table class="sf-ls"><thead><tr><th></th>${qh}<th>T</th></tr></thead><tbody>${row(0)}${row(1)}</tbody></table></div>
+            <div class="sf-card potg"><div class="sf-h">Player of the game</div>
+                <div class="potg-in">${best.p.card ? miniCardHTML(best.p.card) : ''}<div><div class="potg-n">${best.p.name}</div><div class="potg-t">${logoSVG(T[best.ti].logo, 18, T[best.ti].name.charAt(0))} ${T[best.ti].name}</div><div class="potg-l">${line}</div><div class="potg-s">${best.b.fgm}-${best.b.fga} FG, ${best.b.tpm}-${best.b.tpa} 3PT</div></div></div></div>
+        </div>
+        <div class="sf-btns"><button class="sim-sp" onclick="openSimulation()">↻ Replay</button><button class="sim-sp close" onclick="closeSimulation()">Close</button></div>
+    </div>`;
+    document.getElementById('simSkipBtn') && (document.getElementById('simSkipBtn').style.display = 'none');
+    try { launchConfetti(); } catch (e) {}
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ==================== DAILY CHALLENGES ====================
+const TEAM_NAMES = { BOS: 'Celtics', LAL: 'Lakers', NYK: 'Knicks', DAL: 'Mavericks', LAC: 'Clippers', PHI: '76ers', PHO: 'Suns', HOU: 'Rockets', GSW: 'Warriors', MIL: 'Bucks', CLE: 'Cavaliers', MIA: 'Heat', CHI: 'Bulls', SAS: 'Spurs', ATL: 'Hawks', DET: 'Pistons', DEN: 'Nuggets', SEA: 'SuperSonics', POR: 'Trail Blazers', TOR: 'Raptors', UTA: 'Jazz', IND: 'Pacers', ORL: 'Magic', BRK: 'Nets', MIN: 'Timberwolves', NJN: 'New Jersey Nets', WSB: 'Washington Bullets', SAC: 'Kings', MEM: 'Grizzlies', OKC: 'Thunder', WAS: 'Wizards', STL: 'St. Louis Hawks' };
+const Daily = { view: 'hub', save: null, today: null, g: null, c: null, l: null };
+
+function dailyKey() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function dailyLoad() { try { return JSON.parse(localStorage.getItem('sf_daily')) || { days: {} }; } catch (e) { return { days: {} }; } }
+function dailyPersist() { try { localStorage.setItem('sf_daily', JSON.stringify(Daily.save)); } catch (e) {} }
+function dayRec() { const d = Daily.save.days; if (!d[Daily.today]) d[Daily.today] = {}; return d[Daily.today]; }
+function plainName(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ''); }
+function dailyStreak() {
+    const days = Daily.save.days; let n = 0; const d = new Date();
+    const key = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    const done = k => days[k] && ['guess', 'conn', 'lineup'].some(t => days[k][t] && days[k][t].done);
+    if (!done(key(d))) d.setDate(d.getDate() - 1);
+    while (done(key(d))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+}
+function dailyDayNumber() { const start = new Date(2026, 11, 28); const now = new Date(); return Math.max(1, Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000) + 1); }
+
+function openDaily() {
+    Daily.save = dailyLoad(); Daily.today = dailyKey();
+    let ov = document.getElementById('dailyOverlay');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'dailyOverlay'; document.body.appendChild(ov); }
+    ov.className = 'sim-overlay daily-overlay show';
+    document.body.classList.add('sim-open');
+    dailyHub();
+}
+function closeDaily() { const ov = document.getElementById('dailyOverlay'); if (ov) { ov.classList.remove('show'); ov.innerHTML = ''; } document.body.classList.remove('sim-open'); }
+function dailyShell(title, inner, back) {
+    document.getElementById('dailyOverlay').innerHTML = `<div class="sim-shell daily-shell">
+        <div class="sim-topbar"><div class="sim-title">${back ? `<button class="sim-sp" onclick="dailyHub()" style="margin-right:10px">← Back</button>` : ''}📅 ${title}</div>
+        <div id="dcToast" class="dc-toast"></div><div class="sim-controls"><span class="dc-streak">🔥 ${dailyStreak()} day streak</span><button class="sim-sp close" onclick="closeDaily()">✕ Close</button></div></div>${inner}</div>`;
+    document.getElementById('dailyOverlay').scrollTop = 0;
+}
+
+function dailyHub() {
+    const r = dayRec();
+    const card = (id, ico, name, desc, rec, fn) => {
+        const st = rec && rec.done ? (rec.won === false ? '<span class="dc-badge lost">Missed</span>' : '<span class="dc-badge won">Complete ✓</span>') : rec && (rec.guesses || rec.mistakes || rec.sel) ? '<span class="dc-badge prog">In progress</span>' : '<span class="dc-badge">New</span>';
+        return `<button class="dc-card" onclick="${fn}"><div class="dc-ico">${ico}</div><div class="dc-body"><div class="dc-name">${name}</div><div class="dc-desc">${desc}</div></div>${st}</button>`;
+    };
+    const d = new Date();
+    dailyShell('Daily Challenge', `
+        <div class="dc-hero"><div class="dc-date">${d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div><div class="dc-no">Challenge #${dailyDayNumber()}</div><div class="dc-sub">New puzzles every day. Everyone gets the same ones.</div></div>
+        <div class="dc-list">
+            ${card('guess', '🕵️', 'Who Am I?', 'Guess the mystery player from their OVR, teams and eras. Wrong guesses unlock more hints.', r.guess, 'startGuess()')}
+            ${card('conn', '🧩', 'Connections', 'Sort 16 players into 4 hidden groups. Four mistakes and you are out.', r.conn, 'startConn()')}
+            ${card('lineup', '📋', 'Daily Lineup', 'Build the best Starting Five from 10 cards. Position penalties apply.', r.lineup, 'startLineup()')}
+        </div>`);
+}
+
+// ------------------------------------------------------------------ WHO AM I
+const GUESS_MAX = 6;
+function startGuess() {
+    const rec = dayRec();
+    const rng = seededRng('guess|' + Daily.today);
+    const idx = _pick(rng, CARDS, c => Math.pow(1.12, c.ovr - 75));
+    const target = CARDS[idx];
+    if (!rec.guess) rec.guess = { guesses: [], done: false, won: false };
+    Daily.g = { target, rec: rec.guess };
+    guessRender();
+}
+function teamChip(t, state) {
+    const info = TEAMS[t];
+    const lg = info ? `<img src="https://a.espncdn.com/i/teamlogos/nba/500/${info.logo}.png" alt="" onerror="this.style.display='none'">` : '';
+    return `<span class="dc-team ${state || ''}">${lg}${t}</span>`;
+}
+function guessRender() {
+    const G = Daily.g, t = G.target, st = PLAYER_STATS[t.name], rec = G.rec;
+    const wrong = rec.guesses.filter(n => n !== t.name).length;
+    const teams = st[4].split(', ');
+    const myTeams = new Set(); const myEras = new Set();
+    const rows = rec.guesses.map(n => {
+        const c = CARDS.find(x => x.name === n), s = PLAYER_STATS[n];
+        const diff = c.ovr - t.ovr;
+        const ovrCls = diff === 0 ? 'ok' : Math.abs(diff) <= 3 ? 'near' : 'no';
+        const gt = s[4].split(', ');
+        const shared = gt.filter(x => teams.includes(x));
+        gt.forEach(x => { if (teams.includes(x)) myTeams.add(x); });
+        const ge = c.era.split(', '), te = t.era.split(', ');
+        ge.forEach(e => { if (te.includes(e)) myEras.add(e); });
+        const eraShared = ge.filter(e => te.includes(e)).length;
+        const eraCls = ge.join() === te.join() ? 'ok' : eraShared ? 'near' : 'no';
+        const posCls = c.positions[0] === t.positions[0] ? 'ok' : 'no';
+        return `<div class="gs-row ${n === t.name ? 'win' : ''}"><div class="gs-name">${n}</div>
+            <span class="gs-pill ${ovrCls}">OVR ${c.ovr} ${diff === 0 ? '✓' : diff > 0 ? '▼' : '▲'}</span>
+            <span class="gs-pill ${shared.length === teams.length && gt.length === teams.length ? 'ok' : shared.length ? 'near' : 'no'}">Teams ${shared.length}/${teams.length}</span>
+            <span class="gs-pill ${eraCls}">Era ${c.era}</span><span class="gs-pill ${posCls}">${c.positions[0]}</span></div>`;
+    }).join('');
+    const reveal = k => rec.done || wrong >= k;
+    const hints = [
+        ['Position', reveal(1) ? t.positions.join(' / ') : null],
+        ['Career', reveal(2) ? `${st[5]} – ${st[6]}` : null],
+        ['Jersey', reveal(3) ? '#' + (JERSEY_NUM[t.name] || '?') : null],
+        ['Averages', reveal(4) ? `${st[0]} PTS · ${st[1]} REB · ${st[2]} AST` : null],
+        ['Initials', reveal(5) ? t.name.split(' ').map(w => w[0]).join('. ') + '.' : null]
+    ];
+    const left = GUESS_MAX - rec.guesses.length;
+    const inputBlock = rec.done ? '' : `<div class="gs-input"><input id="gsInput" placeholder="Type a player name…" autocomplete="off" oninput="guessSuggest()" onkeydown="guessKey(event)"><div id="gsSug" class="gs-sug"></div></div>`;
+    let end = '';
+    if (rec.done) {
+        end = `<div class="dc-end ${rec.won ? 'won' : 'lost'}"><div class="dc-end-t">${rec.won ? `You got it in ${rec.guesses.length}/${GUESS_MAX}!` : 'Not this time'}</div>
+            <div class="dc-end-row">${miniCardHTML(t)}<div><div class="potg-n">${t.name}</div><div class="potg-l">${st[0]} PPG · ${st[1]} RPG · ${st[2]} APG</div><div class="potg-s">${st[4]} · ${st[5]}–${st[6]}</div>
+            <button class="sim-sp on" style="margin-top:10px" onclick="shareGuess()">📋 Share result</button></div></div></div>`;
+    }
+    dailyShell('Who Am I?', `<div class="dc-wrap">
+        <div class="gs-clues">
+            <div class="gs-clue"><div class="gs-k">OVR</div><div class="gs-v big tier-${getTier(t.ovr)}-txt">${t.ovr}</div></div>
+            <div class="gs-clue wide"><div class="gs-k">Teams</div><div class="gs-v">${teams.map(x => teamChip(x, myTeams.has(x) ? 'hit' : '')).join('')}</div></div>
+            <div class="gs-clue"><div class="gs-k">Era${t.era.includes(',') ? 's' : ''}</div><div class="gs-v big">${t.era}</div></div>
+        </div>
+        <div class="gs-hints">${hints.map(([k, v]) => `<div class="gs-hint ${v ? 'on' : ''}"><span>${k}</span><b>${v || '🔒 after ' + (hints.findIndex(h => h[0] === k) + 1) + ' wrong'}</b></div>`).join('')}</div>
+        <div class="gs-count">${rec.done ? '' : `${left} guess${left === 1 ? '' : 'es'} left`}</div>
+        ${inputBlock}
+        <div class="gs-rows">${rows}</div>
+        ${end}
+    </div>`, true);
+    const inp = document.getElementById('gsInput'); if (inp) inp.focus();
+}
+function guessSuggest() {
+    const v = plainName(document.getElementById('gsInput').value.trim());
+    const box = document.getElementById('gsSug'); if (!v) { box.innerHTML = ''; return; }
+    const used = new Set(Daily.g.rec.guesses);
+    const m = CARDS.filter(c => !used.has(c.name) && plainName(c.name).includes(v)).sort((a, b) => (plainName(a.name).startsWith(v) ? 0 : 1) - (plainName(b.name).startsWith(v) ? 0 : 1) || b.ovr - a.ovr).slice(0, 7);
+    box.innerHTML = m.map(c => `<button onmousedown="guessPick('${c.name.replace(/'/g, "\\'")}')"><span>${c.name}</span></button>`).join('');
+}
+function guessKey(e) {
+    if (e.key === 'Enter') { const first = document.querySelector('#gsSug button'); if (first) first.dispatchEvent(new MouseEvent('mousedown')); }
+}
+function guessPick(name) {
+    const G = Daily.g, rec = G.rec; if (rec.done || rec.guesses.includes(name)) return;
+    rec.guesses.push(name);
+    if (name === G.target.name) { rec.done = true; rec.won = true; try { launchConfetti(); playSoundSafe('success'); } catch (e) {} }
+    else if (rec.guesses.length >= GUESS_MAX) { rec.done = true; rec.won = false; }
+    dailyPersist(); guessRender();
+}
+function shareText(txt) {
+    const done = () => { const b = document.getElementById('dcToast'); if (b) { b.textContent = 'Copied to clipboard'; b.classList.add('show'); setTimeout(() => b.classList.remove('show'), 1600); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => window.prompt('Copy your result:', txt));
+    else window.prompt('Copy your result:', txt);
+}
+function shareGuess() {
+    const rec = Daily.g.rec, t = Daily.g.target;
+    const sq = rec.guesses.map(n => { const c = CARDS.find(x => x.name === n); return n === t.name ? '🟩' : Math.abs(c.ovr - t.ovr) <= 3 ? '🟨' : '⬛'; }).join('');
+    shareText(`Starting Five Daily #${dailyDayNumber()} Who Am I? ${rec.won ? rec.guesses.length : 'X'}/${GUESS_MAX}\n${sq}`);
+}
+
+// ------------------------------------------------------------------ CONNECTIONS
+const CONN_COLORS = ['#f4d03f', '#6bbf59', '#4a90e2', '#a259d9'];
+const CONN_EMOJI = ['🟨', '🟩', '🟦', '🟪'];
+function connPool() {
+    const names = CARDS.filter(c => c.ovr >= 80).map(c => c.name);   // stars only, so the groups are easy to recognise
+    const info = n => { const c = CARDS.find(x => x.name === n), s = PLAYER_STATS[n]; return { c, s, teams: s[4].split(', '), last: lastNameOf(n) }; };
+    const I = {}; names.forEach(n => I[n] = info(n));
+    const cats = [[], [], [], []];   // difficulty tiers 0..3
+    const add = (tier, title, fn) => { const m = names.filter(n => fn(I[n], n)); if (m.length >= 4) cats[tier].push({ title, test: fn, tier }); };
+    const teamCount = {}; names.forEach(n => I[n].teams.forEach(t => teamCount[t] = (teamCount[t] || 0) + 1));
+    Object.keys(TEAM_NAMES).forEach(t => { if (teamCount[t] >= 8) add(0, `${TEAM_NAMES[t]} legends`, p => p.c.primary === t); });
+    POSITIONS.forEach(pos => add(0, { PG: 'Point guards', SG: 'Shooting guards', SF: 'Small forwards', PF: 'Power forwards', C: 'Centers' }[pos], p => p.c.positions[0] === pos));
+    [['amethyst', 'Amethyst cards (OVR 92+)'], ['ruby', 'Ruby cards (OVR 87-91)'], ['emerald', 'Emerald cards (OVR 83-86)'], ['diamond', 'Diamond cards (OVR 80-82)']].forEach(([tr, t]) => add(1, t, p => getTier(p.c.ovr) === tr));
+    for (let e = 0; e <= 7; e++) add(1, `Played only in Era ${e}`, p => p.c.era === String(e));
+    add(2, 'Averaged 25+ career PPG', p => p.s[0] >= 25);
+    add(2, 'Averaged 10+ career RPG', p => p.s[1] >= 10);
+    add(2, 'Averaged 7+ career APG', p => p.s[2] >= 7);
+    add(3, 'Played for 5+ teams', p => p.teams.length >= 5);
+    add(3, 'Careers spanning 18+ years', p => p.s[6] - p.s[5] >= 17);
+    return { cats, names, I };
+}
+function buildConnections(dateStr) {
+    const { cats, names, I } = connPool();
+    for (let attempt = 0; attempt < 400; attempt++) {
+        const rng = seededRng('conn|' + dateStr + '|' + attempt);
+        const chosen = [];
+        const tiers = [0, 1, 2, 3];
+        let ok = true;
+        for (const t of tiers) { if (!cats[t].length) { ok = false; break; } chosen.push(cats[t][Math.floor(rng() * cats[t].length)]); }
+        if (!ok) continue;
+        const groups = [];
+        const used = new Set();
+        for (let i = 0; i < 4; i++) {
+            const others = chosen.filter((_, j) => j !== i);
+            const cand = names.filter(n => chosen[i].test(I[n], n) && !others.some(o => o.test(I[n], n)) && !used.has(n));
+            if (cand.length < 4) { ok = false; break; }
+            const picked = [];
+            const pool = cand.slice();
+            while (picked.length < 4) picked.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
+            picked.forEach(n => used.add(n));
+            groups.push({ title: chosen[i].title, tier: chosen[i].tier, names: picked });
+        }
+        if (ok) return groups;
+    }
+    return null;
+}
+function startConn() {
+    const rec = dayRec();
+    const groups = buildConnections(Daily.today);
+    if (!groups) { dailyShell('Connections', '<div class="dc-wrap"><p>Could not build today\'s puzzle.</p></div>', true); return; }
+    if (!rec.conn) {
+        const rng = seededRng('connshuf|' + Daily.today);
+        const all = groups.flatMap(g => g.names);
+        for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+        rec.conn = { order: all, solved: [], mistakes: 0, hist: [], done: false, won: false, sel: [] };
+    }
+    Daily.c = { groups, rec: rec.conn };
+    connRender();
+}
+function connRender() {
+    const { groups, rec } = Daily.c;
+    const solvedTiers = rec.solved;
+    const remaining = rec.order.filter(n => !solvedTiers.some(t => groups.find(g => g.tier === t).names.includes(n)));
+    const solvedHTML = solvedTiers.map(t => { const g = groups.find(x => x.tier === t); return `<div class="cn-group" style="background:${CONN_COLORS[t]}"><div class="cn-gt">${g.title}</div><div class="cn-gn">${g.names.join(', ')}</div></div>`; }).join('');
+    const unsolvedReveal = rec.done && !rec.won ? groups.filter(g => !solvedTiers.includes(g.tier)).map(g => `<div class="cn-group" style="background:${CONN_COLORS[g.tier]};opacity:.85"><div class="cn-gt">${g.title}</div><div class="cn-gn">${g.names.join(', ')}</div></div>`).join('') : '';
+    const tiles = rec.done ? '' : `<div class="cn-grid">${remaining.map(n => `<button class="cn-tile ${rec.sel.includes(n) ? 'sel' : ''}" onclick="connToggle('${n.replace(/'/g, "\\'")}')">${n}</button>`).join('')}</div>`;
+    const dots = Array.from({ length: 4 }, (_, i) => `<span class="cn-dot ${i < rec.mistakes ? 'used' : ''}"></span>`).join('');
+    const ctrl = rec.done ? `<div class="dc-end ${rec.won ? 'won' : 'lost'}"><div class="dc-end-t">${rec.won ? (rec.mistakes === 0 ? 'Perfect! No mistakes.' : 'Solved!') : 'Out of mistakes'}</div><button class="sim-sp on" onclick="shareConn()">📋 Share result</button></div>`
+        : `<div class="cn-mist">Mistakes left: ${dots}</div><div class="cn-btns"><button class="sim-sp" onclick="connShuffle()">Shuffle</button><button class="sim-sp" onclick="connClear()">Deselect all</button><button class="sim-sp on" ${rec.sel.length === 4 ? '' : 'disabled'} onclick="connSubmit()">Submit</button></div>`;
+    dailyShell('Connections', `<div class="dc-wrap cn-wrap"><div class="gs-count">Create four groups of four. Groups can be a team, a position, a card tier, an era, a stat line or a jersey number.</div>
+        ${solvedHTML}${unsolvedReveal}${tiles}<div class="cn-msg" id="cnMsg"></div>${ctrl}</div>`, true);
+}
+function connMsg(t) { const m = document.getElementById('cnMsg'); if (m) { m.textContent = t; m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); } }
+function connToggle(n) {
+    const rec = Daily.c.rec; if (rec.done) return;
+    const i = rec.sel.indexOf(n);
+    if (i >= 0) rec.sel.splice(i, 1); else if (rec.sel.length < 4) rec.sel.push(n);
+    dailyPersist(); connRender();
+}
+function connClear() { Daily.c.rec.sel = []; dailyPersist(); connRender(); }
+function connShuffle() {
+    const rec = Daily.c.rec;
+    for (let i = rec.order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rec.order[i], rec.order[j]] = [rec.order[j], rec.order[i]]; }
+    dailyPersist(); connRender();
+}
+function connSubmit() {
+    const { groups, rec } = Daily.c; if (rec.sel.length !== 4 || rec.done) return;
+    const sel = rec.sel.slice();
+    rec.hist.push(sel.map(n => groups.find(g => g.names.includes(n)).tier));
+    const hit = groups.find(g => !rec.solved.includes(g.tier) && sel.every(n => g.names.includes(n)));
+    if (hit) {
+        rec.solved.push(hit.tier); rec.sel = [];
+        playSoundSafe('lock-in');
+        if (rec.solved.length === 4) { rec.done = true; rec.won = true; try { launchConfetti(); } catch (e) {} }
+        dailyPersist(); connRender();
+        connMsg(rec.done ? '' : `${hit.title}!`);
+    } else {
+        const near = groups.some(g => !rec.solved.includes(g.tier) && sel.filter(n => g.names.includes(n)).length === 3);
+        rec.mistakes++;
+        playSoundSafe('burn');
+        if (rec.mistakes >= 4) { rec.done = true; rec.won = false; rec.sel = []; }
+        dailyPersist(); connRender();
+        connMsg(rec.done ? '' : near ? 'One away!' : 'Not a group');
+    }
+}
+function shareConn() {
+    const rec = Daily.c.rec;
+    const sq = rec.hist.map(row => row.map(t => CONN_EMOJI[t]).join('')).join('\n');
+    shareText(`Starting Five Daily #${dailyDayNumber()} Connections\n${sq}`);
+}
+
+// ------------------------------------------------------------------ DAILY LINEUP
+function buildLineupPool(dateStr) {
+    for (let a = 0; a < 200; a++) {
+        const rng = seededRng('lineup|' + dateStr + '|' + a);
+        const pool = []; const used = new Set();
+        while (pool.length < 10) { const i = _pick(rng, CARDS, c => used.has(c.name) ? 0 : Math.pow(1.08, c.ovr - 75)); used.add(CARDS[i].name); pool.push(CARDS[i]); }
+        if (POSITIONS.every(pos => pool.filter(c => c.positions.includes(pos)).length >= 2)) return pool;
+    }
+    return CARDS.slice(0, 10);
+}
+function lineupScore(cards) { const lineup = {}; POSITIONS.forEach((pos, i) => lineup[pos] = cards[i]); return calculateTeamOVR({ lineup }); }
+function lineupBest(pool) {
+    let best = -1, bestSet = null;
+    const rec = (i, chosen, used) => {
+        if (i === 5) { const s = lineupScore(chosen); if (s > best) { best = s; bestSet = chosen.slice(); } return; }
+        for (let k = 0; k < pool.length; k++) { if (used & (1 << k)) continue; chosen.push(pool[k]); rec(i + 1, chosen, used | (1 << k)); chosen.pop(); }
+    };
+    rec(0, [], 0);
+    return { best, set: bestSet };
+}
+function startLineup() {
+    const rec = dayRec();
+    const pool = buildLineupPool(Daily.today);
+    if (!rec.lineup) rec.lineup = { slots: [null, null, null, null, null], done: false, won: true };
+    Daily.l = { pool, rec: rec.lineup, pick: null, opt: lineupBest(pool) };
+    lineupRender();
+}
+function lineupRender() {
+    const L = Daily.l, rec = L.rec;
+    const placed = new Set(rec.slots.filter(Boolean));
+    const cardBtn = c => `<div role="button" class="ln-card ${L.pick === c.name ? 'pick' : ''} ${placed.has(c.name) ? 'used' : ''}" onclick="lineupPick('${c.name.replace(/'/g, "\\'")}')">${miniCardHTML(c)}</div>`;
+    const slot = (pos, i) => { const n = rec.slots[i]; const c = n && CARDS.find(x => x.name === n); const pen = c ? calculatePositionPenalty(c, pos) : 0;
+        return `<div class="ln-slot ${c ? 'full' : ''}" onclick="lineupSlot(${i})"><div class="ln-pos">${pos}</div>${c ? miniCardHTML(c) + (pen ? `<div class="ln-pen">-${pen} out of position</div>` : '') : '<div class="ln-empty">Tap to place</div>'}</div>`; };
+    const full = rec.slots.every(Boolean);
+    const cards = rec.slots.map(n => n && CARDS.find(x => x.name === n));
+    const cur = full ? lineupScore(cards) : null;
+    let end = '';
+    if (rec.done) {
+        const pct = Math.round(rec.score / L.opt.best * 100);
+        end = `<div class="dc-end ${rec.score >= L.opt.best ? 'won' : ''}"><div class="dc-end-t">${rec.score >= L.opt.best ? 'Perfect lineup!' : `Team OVR ${rec.score}`}</div>
+            <div class="potg-l">Best possible: ${L.opt.best} (${pct}%)</div>
+            <div class="ln-best">${POSITIONS.map((p, i) => `<span><b>${p}</b> ${L.opt.set[i].name}</span>`).join('')}</div>
+            <button class="sim-sp on" style="margin-top:10px" onclick="shareLineup()">📋 Share result</button></div>`;
+    }
+    dailyShell('Daily Lineup', `<div class="dc-wrap ln-wrap"><div class="gs-count">Tap a card, then tap a slot. Cards played out of position lose OVR, and team and era bonuses count.</div>
+        <div class="ln-slots">${POSITIONS.map(slot).join('')}</div>
+        <div class="ln-bar">${full ? `<span>Team OVR <b>${cur}</b></span>` : '<span>Fill all five slots</span>'}<button class="sim-sp on" ${full && !rec.done ? '' : 'disabled'} onclick="lineupSubmit()">Lock in lineup</button></div>
+        ${end}<div class="ln-pool">${L.pool.map(cardBtn).join('')}</div></div>`, true);
+}
+function lineupPick(n) {
+    const L = Daily.l; if (L.rec.done) return;
+    if (L.rec.slots.includes(n)) { L.rec.slots[L.rec.slots.indexOf(n)] = null; L.pick = null; }
+    else L.pick = L.pick === n ? null : n;
+    dailyPersist(); lineupRender();
+}
+function lineupSlot(i) {
+    const L = Daily.l; if (L.rec.done) return;
+    if (L.pick) { L.rec.slots[i] = L.pick; L.pick = null; playSoundSafe('lock-in'); }
+    else L.rec.slots[i] = null;
+    dailyPersist(); lineupRender();
+}
+function lineupSubmit() {
+    const L = Daily.l, rec = L.rec; if (!rec.slots.every(Boolean)) return;
+    rec.score = lineupScore(rec.slots.map(n => CARDS.find(c => c.name === n)));
+    rec.done = true; rec.won = rec.score >= L.opt.best * 0.95;
+    if (rec.score >= L.opt.best) { try { launchConfetti(); } catch (e) {} }
+    dailyPersist(); lineupRender();
+}
+function shareLineup() {
+    const L = Daily.l, rec = L.rec; const pct = Math.round(rec.score / L.opt.best * 100);
+    const bars = Math.round(pct / 10);
+    shareText(`Starting Five Daily #${dailyDayNumber()} Lineup\nTeam OVR ${rec.score} / ${L.opt.best}\n${'🟧'.repeat(bars)}${'⬛'.repeat(10 - bars)} ${pct}%`);
+}
+
+
+document.addEventListener("DOMContentLoaded",()=>{try{refreshLogoPreview()}catch(e){}});
+if(document.readyState!=="loading"){try{refreshLogoPreview()}catch(e){}}
+</script>
 
     <!-- Firebase CDN (Uncomment these when setting up online multiplayer) -->
     <!--
