@@ -2168,22 +2168,36 @@
                 const players = snapshot.val();
                 if (!players) return;
                 
-                // Check if any game player has disconnected
-                const playerIds = Object.keys(players);
-                const disconnectedPlayers = [];
+                onlineGame.lastPlayers = players;
+                // Ignore this check if we ourselves are not listed (that means WE are the one offline)
+                const myFid = onlineGame.playerMapping[onlineGame.gamePlayerId];
+                if (!myFid || !players[myFid]) return;
                 
+                onlineGame.announcedGone = onlineGame.announcedGone || {};
+                const goneIndexes = [];
                 gameState.players.forEach((player, index) => {
                     const firebaseId = onlineGame.playerMapping[index];
                     if (firebaseId && !players[firebaseId]) {
-                        disconnectedPlayers.push(player.name);
+                        goneIndexes.push(index);
+                        if (!onlineGame.announcedGone[index]) {
+                            onlineGame.announcedGone[index] = true;
+                            addActivityLog({ type: 'system', alwaysText: `${player.name} disconnected` });
+                        }
                     }
                 });
                 
-                if (disconnectedPlayers.length > 0) {
-                    disconnectedPlayers.forEach(name => {
-                        addActivityLog({ type: 'system', alwaysText: `${name} disconnected` });
+                // The covering player hands control of anyone who left to the AI (shared through Firebase)
+                if (goneIndexes.length > 0 && (gameState.phase === 'captainSelection' || gameState.phase === 'playing') && amProxy()) {
+                    const updates = {};
+                    goneIndexes.forEach(i => {
+                        if (!isAIControlled(i)) updates[`aiControlled/${i}`] = true;
                     });
+                    if (Object.keys(updates).length) {
+                        goneIndexes.forEach(i => { onlineGame.aiControlled = onlineGame.aiControlled || {}; onlineGame.aiControlled[i] = true; });
+                        syncToFirebase(updates);
+                    }
                 }
+                setTimeout(scheduleProxyAI, 800);
             });
         }
         
@@ -2423,13 +2437,156 @@
                     }
                 }
                 
+                // AI takeover state (players who disconnected)
+                if (syncedState.aiControlled) {
+                    onlineGame.aiControlled = onlineGame.aiControlled || {};
+                    onlineGame.announcedAI = onlineGame.announcedAI || {};
+                    Object.keys(syncedState.aiControlled).forEach(k => {
+                        const i = parseInt(k);
+                        if (!syncedState.aiControlled[k]) return;
+                        onlineGame.aiControlled[i] = true;
+                        const p = gameState.players[i];
+                        if (p) {
+                            p.aiControlled = true;
+                            if (!onlineGame.announcedAI[i]) {
+                                onlineGame.announcedAI[i] = true;
+                                addActivityLog({ type: 'system', alwaysText: `AI is now playing for ${p.name}` });
+                            }
+                        }
+                    });
+                }
+                
                 updateDisplay();
                 updateBurnPile();
+                setTimeout(scheduleProxyAI, 300);
             } finally {
                 onlineGame.processingSync = false;
             }
         }
         
+        // ---- AI takeover for disconnected players (online) ----
+        // One remaining player's browser (the lowest-numbered one still connected) plays for anyone who left.
+        function isAIControlled(i) { return !!(onlineGame.aiControlled && onlineGame.aiControlled[i]); }
+        function proxyIndex() {
+            const present = onlineGame.lastPlayers;
+            if (!present || !onlineGame.playerMapping) return -1;
+            for (let i = 0; i < gameState.players.length; i++) {
+                const fid = onlineGame.playerMapping[i];
+                if (fid && present[fid] && !isAIControlled(i)) return i;
+            }
+            return -1;
+        }
+        function amProxy() { return onlineGame.enabled && onlineGame.gamePlayerId !== undefined && proxyIndex() === onlineGame.gamePlayerId; }
+        // True if this browser may make moves for the given player (itself, or a disconnected player it is covering)
+        function iControl(id) {
+            if (!onlineGame.enabled) return true;
+            if (onlineGame.cover && onlineGame.cover[id] > Date.now()) return true;
+            return id === onlineGame.gamePlayerId || (isAIControlled(id) && amProxy());
+        }
+
+        // Backstop for players who are still connected but not acting (sleeping phone, frozen tab):
+        // if nothing has happened for longer than their timer, another player's browser plays the move.
+        function stallWatch() {
+            if (!onlineGame.enabled || onlineGame.gamePlayerId === undefined) return;
+            const ss = onlineGame.syncedState;
+            if (!ss || !onlineGame.lastPlayers) return;
+            if (gameState.phase !== 'playing' && gameState.phase !== 'captainSelection') return;
+            const me = onlineGame.gamePlayerId;
+            const myFid = onlineGame.playerMapping && onlineGame.playerMapping[me];
+            if (!myFid || !onlineGame.lastPlayers[myFid]) return;
+            const present = i => { const f = onlineGame.playerMapping[i]; return !!(f && onlineGame.lastPlayers[f]); };
+            const now = Date.now();
+            const key = String(ss.lastActionTime || 0) + '|' + gameState.phase;
+            if (!onlineGame.stall || onlineGame.stall.key !== key) { onlineGame.stall = { key, since: now }; return; }
+            const idle = (now - onlineGame.stall.since) / 1000;
+            onlineGame.cover = onlineGame.cover || {};
+
+            if (gameState.phase === 'captainSelection') {
+                if (idle < 32) return;
+                const unplaced = gameState.players.filter(p => !(ss.captains && ss.captains[p.id]) && !isAIControlled(p.id));
+                const watchers = gameState.players.filter(p => present(p.id) && !isAIControlled(p.id) && ss.captains && ss.captains[p.id]);
+                if (!unplaced.length || !watchers.length || watchers[0].id !== me) return;
+                onlineGame.stall.since = now;
+                unplaced.forEach(p => proxyPlaceCaptain(p.id, true));
+                return;
+            }
+
+            const burn = gameState.waitingForBurn;
+            const active = (burn !== null && burn !== undefined) ? burn : gameState.currentPlayerIndex;
+            if (active === me || isAIControlled(active)) return;
+            const limit = ((burn !== null && burn !== undefined) ? 20 : 60) + 10;
+            if (idle < limit) return;
+            const watchers = gameState.players.filter(p => p.id !== active && present(p.id) && !isAIControlled(p.id));
+            if (!watchers.length || watchers[0].id !== me) return;
+            onlineGame.stall.since = now;
+            onlineGame.cover[active] = now + 40000;
+            addActivityLog({ actorId: active, type: 'system', publicText: `{ACTOR_POSS} time expired \u2014 AI took over the turn` });
+            if (burn !== null && burn !== undefined) aiBurnCard(gameState.players[active]);
+            else aiTakeTurn(gameState.players[active]);
+        }
+        setInterval(stallWatch, 2000);
+
+        function scheduleProxyAI() {
+            if (!onlineGame.enabled || !amProxy()) return;
+            const ss = onlineGame.syncedState;
+            if (!ss || gameState.phase === 'final') return;
+            onlineGame.proxyBusy = onlineGame.proxyBusy || {};
+
+            if (gameState.phase === 'captainSelection') {
+                gameState.players.forEach(p => {
+                    if (isAIControlled(p.id) && !(ss.captains && ss.captains[p.id]) && !onlineGame.proxyBusy['cap' + p.id]) {
+                        onlineGame.proxyBusy['cap' + p.id] = true;
+                        setTimeout(() => proxyPlaceCaptain(p.id), 1500);
+                        setTimeout(() => { onlineGame.proxyBusy['cap' + p.id] = false; }, 8000);
+                    }
+                });
+                return;
+            }
+            if (gameState.phase !== 'playing') return;
+
+            const cur = gameState.currentPlayerIndex;
+            const burn = gameState.waitingForBurn;
+            const turnKey = 'turn:' + gameState.turnNumber + ':' + cur;
+
+            if (burn !== null && burn !== undefined && isAIControlled(burn)) {
+                if (burn === cur && onlineGame.proxyTurnKey === turnKey) return; // the turn routine is already handling this burn
+                const key = 'burn:' + burn + ':' + (ss.deckIndex || 0) + ':' + ((ss.hands && ss.hands[burn]) ? ss.hands[burn].length : 0);
+                if (onlineGame.proxyBurnKey === key) return;
+                onlineGame.proxyBurnKey = key;
+                setTimeout(() => {
+                    if (gameState.waitingForBurn === burn && gameState.phase === 'playing') aiBurnCard(gameState.players[burn]);
+                }, 1500);
+                setTimeout(() => { if (onlineGame.proxyBurnKey === key) { onlineGame.proxyBurnKey = null; scheduleProxyAI(); } }, 12000);
+                return;
+            }
+            onlineGame.proxyBurnKey = null;
+
+            if ((burn === null || burn === undefined) && isAIControlled(cur)) {
+                if (onlineGame.proxyTurnKey === turnKey) return;
+                onlineGame.proxyTurnKey = turnKey;
+                aiTakeTurn(gameState.players[cur]);
+                // Safety net: if the turn is still stuck on the same player after a while, run it again
+                setTimeout(() => {
+                    if (onlineGame.proxyTurnKey === turnKey && 'turn:' + gameState.turnNumber + ':' + gameState.currentPlayerIndex === turnKey && gameState.phase === 'playing') {
+                        onlineGame.proxyTurnKey = null;
+                        scheduleProxyAI();
+                    }
+                }, 25000);
+            }
+        }
+
+        function proxyPlaceCaptain(i, force) {
+            const ss = onlineGame.syncedState;
+            if ((!force && !amProxy()) || !ss || gameState.phase !== 'captainSelection') return;
+            if (ss.captains && ss.captains[i]) return;
+            const hand = ((ss.hands && ss.hands[i]) || []).map(r => CARDS.find(c => c.rank === r)).filter(Boolean);
+            if (!hand.length) return;
+            const best = hand.reduce((a, c) => c.ovr > a.ovr ? c : a);
+            const valid = POSITIONS.filter(pos => canPlaceCardAtPosition(best, pos));
+            const pos = valid.find(p => best.positions.includes(p)) || valid[0];
+            if (pos) syncCaptainToFirebase(i, best, pos);
+        }
+
         function syncToFirebase(updates) {
             if (!database || !onlineGame.roomCode || !onlineGame.enabled) return;
             
@@ -3584,7 +3741,7 @@
             
             playerDiv.innerHTML = `
                 <div class="player-header">
-                    <div class="player-name" style="${isYou ? 'color: #ffa500; text-shadow: 0 0 10px rgba(255,165,0,0.5);' : ''}">${player.name}</div>
+                    <div class="player-name" style="${isYou ? 'color: #ffa500; text-shadow: 0 0 10px rgba(255,165,0,0.5);' : ''}">${player.name}${player.aiControlled ? ' \u{1F916}' : ''}</div>
                     <div class="team-ovr">
                         ${showTeamOVR ? `<span class="ovr-num">${teamOVR}</span> OVR` : '??? OVR'}
                         ${showTeamOVR && goatBonus > 0 ? `<span style="color: #00ff00; font-size: 0.8em; margin-left: 5px;">🐐+${goatBonus}</span>` : ''}
@@ -3795,7 +3952,7 @@
                 // In local mode: playerId must match current player
                 
                 const isMyTurn = onlineGame.enabled ? 
-                    (playerId === onlineGame.gamePlayerId && gameState.currentPlayerIndex === onlineGame.gamePlayerId) :
+                    (iControl(playerId) && gameState.currentPlayerIndex === playerId) :
                     (playerId === gameState.currentPlayerIndex);
                 
                 if (!isMyTurn) {
@@ -3822,7 +3979,7 @@
                     if (onlineGame.enabled) {
                         // In online mode, ONLY the current player modifies Firebase
                         // Do NOT modify local state - let Firebase sync handle it
-                        if (playerId === onlineGame.gamePlayerId) {
+                        if (iControl(playerId)) {
                             playSound('lock-in');
                             const currentSyncedState = onlineGame.syncedState;
                             
@@ -4125,7 +4282,7 @@
             if (onlineGame.enabled) {
                 // In online mode, ONLY the burning player modifies Firebase
                 // Do NOT modify local state - let Firebase sync handle it
-                if (playerId === onlineGame.gamePlayerId) {
+                if (iControl(playerId)) {
                     const currentSyncedState = onlineGame.syncedState;
                     const playerHand = currentSyncedState.hands[playerId] || [];
                     const burnPile = currentSyncedState.burnPile || [];
@@ -4983,7 +5140,7 @@
                 if (gameState.waitingForBurn !== null) {
                     const burningPlayer = gameState.players[gameState.waitingForBurn];
                     // Disable buttons if burner is AI OR if in online mode and not the burning player
-                    const isAI = burningPlayer.isAI;
+                    const isAI = burningPlayer.isAI || burningPlayer.aiControlled;
                     const isNotMyTurn = onlineGame.enabled && gameState.waitingForBurn !== onlineGame.gamePlayerId;
                     const buttonDisabled = !gameState.selectedCard || isAI || isNotMyTurn;
                     
@@ -4994,7 +5151,7 @@
                     `;
                 } else {
                     // Disable buttons if current player is AI OR if in online mode and not your turn
-                    const isAI = currentPlayer.isAI;
+                    const isAI = currentPlayer.isAI || currentPlayer.aiControlled;
                     const isNotMyTurn = onlineGame.enabled && gameState.currentPlayerIndex !== onlineGame.gamePlayerId;
                     const buttonsDisabled = isAI || isNotMyTurn;
                     
@@ -5105,7 +5262,7 @@
                 if (onlineGame.enabled) {
                     // In online mode, ONLY the current player modifies Firebase
                     // Do NOT modify local state - let Firebase sync handle it
-                    if (gameState.currentPlayerIndex === onlineGame.gamePlayerId) {
+                    if (iControl(gameState.currentPlayerIndex)) {
                         // Calculate new hands from current Firebase state
                         const currentSyncedState = onlineGame.syncedState;
                         const targetHand = (currentSyncedState.hands[gameState.targetPlayer] || []);
@@ -5132,7 +5289,7 @@
                         
                         // Add private log with colored OVR
                         const cardColor = getCardColor(cardToGive.ovr);
-                        addActivityLog({ type: 'private', viewerTexts: { [onlineGame.gamePlayerId]: `You received <span style="color: ${cardColor};">${cardToGive.name} (${cardToGive.ovr})</span> from ${targetPlayer.name}` } });
+                        addActivityLog({ type: 'private', viewerTexts: { [gameState.currentPlayerIndex]: `You received <span style="color: ${cardColor};">${cardToGive.name} (${cardToGive.ovr})</span> from ${targetPlayer.name}` } });
                     }
                     
                     closeModal();
@@ -5180,11 +5337,13 @@
             } else {
                 // No matching cards - no burn needed
                 const noCardsMessage = `${targetPlayer.name} has no ${pos} cards!`;
+                // Tell the asker in their Activity Log (private to them)
+                addActivityLog({ type: 'private', viewerTexts: { [gameState.currentPlayerIndex]: `You asked ${targetPlayer.name} for a ${pos}, but they didn't have one` } });
                 
                 if (onlineGame.enabled) {
                     // In online mode, only modify Firebase
                     // NO CARD DRAWN when player has no matching cards
-                    if (gameState.currentPlayerIndex === onlineGame.gamePlayerId) {
+                    if (iControl(gameState.currentPlayerIndex)) {
                         const updates = {};
                         updates.hasAsked = true;
                         syncToFirebase(updates);
@@ -5837,6 +5996,7 @@
             
             turnTimer.maxTime = seconds;
             turnTimer.timeLeft = seconds;
+            turnTimer.deadline = Date.now() + seconds * 1000; // wall-clock based, so background tabs can't fall behind
             turnTimer.isActive = true;
             
             const timerDisplay = document.getElementById('turnTimerDisplay');
@@ -5848,15 +6008,19 @@
             
             updateTimerDisplay();
             
-            turnTimer.interval = setInterval(() => {
-                turnTimer.timeLeft--;
-                updateTimerDisplay();
-                
-                if (turnTimer.timeLeft <= 0) {
-                    handleTimerExpired();
-                }
-            }, 1000);
+            turnTimer.interval = setInterval(tickTurnTimer, 1000);
         }
+
+        function tickTurnTimer() {
+            if (!turnTimer.isActive) return;
+            turnTimer.timeLeft = Math.max(0, Math.ceil((turnTimer.deadline - Date.now()) / 1000));
+            updateTimerDisplay();
+            if (turnTimer.timeLeft <= 0) {
+                handleTimerExpired();
+            }
+        }
+        // Catch up immediately when a hidden tab or a sleeping phone comes back
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) tickTurnTimer(); });
         
         function stopTurnTimer() {
             if (turnTimer.interval) {
@@ -5916,11 +6080,26 @@
                     addActivityLog({ type: 'system', viewerTexts: { [currentPlayer.id]: '⏰ Your time expired! Auto-placing captain...' } });
                 }
                 
+                // Already placed (e.g. covered by another player while this tab was asleep)?
+                if (onlineGame.enabled && onlineGame.syncedState && onlineGame.syncedState.captains && currentPlayer && onlineGame.syncedState.captains[currentPlayer.id]) return;
+                
+                // No captain chosen yet: pick the highest-rated card in hand
+                if (currentPlayer && !currentPlayer.captain && currentPlayer.hand.length > 0) {
+                    const best = currentPlayer.hand.reduce((a, c) => c.ovr > a.ovr ? c : a);
+                    currentPlayer.captain = best;
+                    currentPlayer.hand = currentPlayer.hand.filter(c => c !== best);
+                    gameState.selectedCard = null;
+                    gameState.selectedCardPlayer = undefined;
+                }
+                
                 if (currentPlayer && currentPlayer.captain && !currentPlayer.captainHidden) {
                     // Find best position for captain (one they can play)
-                    const validPositions = POSITIONS.filter(pos => 
+                    let validPositions = POSITIONS.filter(pos => 
                         currentPlayer.captain.positions.includes(pos) && !currentPlayer.lineup[pos]
                     );
+                    if (validPositions.length === 0) {
+                        validPositions = POSITIONS.filter(pos => !currentPlayer.lineup[pos] && canPlaceCardAtPosition(currentPlayer.captain, pos));
+                    }
                     
                     if (validPositions.length > 0) {
                         // Place at first valid position
@@ -5941,9 +6120,8 @@
                 // Auto-burn first card in hand
                 const player = gameState.players[gameState.waitingForBurn];
                 if (player && player.hand.length > 0) {
-                    const cardToBurn = player.hand[0];
                     setTimeout(() => {
-                        burnCard(gameState.waitingForBurn, cardToBurn);
+                        if (gameState.waitingForBurn === player.id && player.hand.length > 0) aiBurnCard(player);
                     }, 1000);
                 }
             } else {
