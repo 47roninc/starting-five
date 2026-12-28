@@ -1701,6 +1701,18 @@ body.sim-open{overflow:hidden}
 .sim-box td.ovr{color:#aab3de}.sim-box tr.bn td{opacity:.92}.sim-box tr.bn-h td{padding:3px 7px;font-size:.68em;letter-spacing:.16em;color:#8f98c9;background:rgba(255,255,255,.04)}
 .sim-box th{padding:6px 5px}.sim-box td{padding:6px 5px}.sim-box table{font-size:.82em}
 
+/* tournament */
+.tb-seeds{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px}.tb-sl{font-size:.75em;letter-spacing:.12em;text-transform:uppercase;color:#ffd24a;margin-right:6px}
+.tb-sd{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.08);font-size:.85em}.tb-sd b{color:#ffd24a}
+.tb-grid{display:grid;gap:22px;align-items:center;margin:10px 0 18px}.tb-col{display:flex;flex-direction:column;gap:22px;justify-content:space-around;height:100%}
+.tb-rh{text-align:center;font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.12em;font-size:1.3em;color:#ffd24a}
+.tb-game{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}.tb-game.next{border-color:#ffd24a;box-shadow:0 0 18px rgba(255,210,74,.35)}
+.tb-slot{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:rgba(0,0,0,.28);font-weight:700}.tb-slot.win{background:rgba(46,125,50,.45)}.tb-slot.lose{opacity:.55}.tb-slot.tbd{color:#8f98c9;font-weight:500;font-style:italic}
+.tb-seed{width:20px;height:20px;border-radius:50%;background:#ffd24a;color:#1a1a2e;font-size:.75em;display:flex;align-items:center;justify-content:center;flex:none}.tb-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb-sc{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.5em}
+.tb-bye{font-size:.62em;background:#ffd24a;color:#1a1a2e;border-radius:6px;padding:2px 6px;letter-spacing:.08em}.tb-wait{text-align:center;color:#8f98c9;font-size:.85em;padding:6px}
+.tb-champ{display:flex;align-items:center;justify-content:center;gap:18px;padding:20px;border-radius:16px;background:linear-gradient(135deg,rgba(255,210,74,.25),rgba(255,255,255,.04));border:1px solid #ffd24a;animation:fin .6s}.tb-ch-t{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;color:#ffd24a;font-size:1.4em}.tb-ch-n{font-size:2em;font-weight:800}
+@media(max-width:800px){.tb-grid{grid-template-columns:1fr!important}}
+
 /* ===== Daily challenges ===== */
 .daily-shell{max-width:860px}
 .dc-streak{font-weight:700;color:#ffb347;margin-right:6px}
@@ -1744,6 +1756,8 @@ body.sim-open{overflow:hidden}
 .ln-card{padding:0;margin:0;box-shadow:none;background:none}
 @media(max-width:700px){.ln-card,.ln-card .fcard,.ln-slot .fcard{width:104px;max-width:104px;font-size:11px}}
 
+.ln-card,.ln-card *,.ln-slot,.ln-slot *{cursor:pointer!important}
+
     </style>
 </head>
 <body>
@@ -1771,6 +1785,9 @@ body.sim-open{overflow:hidden}
                         <button onclick="selectMode('online')" style="width: 100%; max-width: 350px; height: 90px; font-size: 1.6em; margin: 20px auto; display: block; background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%); border: none; border-radius: 15px; color: white; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
                             🌐 Online
                         </button>
+                        <button onclick="openDaily()" style="width: 100%; max-width: 350px; height: 90px; font-size: 1.6em; margin: 20px auto; display: block; background: #FF9A1F; border: none; border-radius: 15px; color: white; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                            📅 Daily Challenge
+                        </button>
                     </div>
                     
                     <!-- Right: Info buttons -->
@@ -1779,10 +1796,7 @@ body.sim-open{overflow:hidden}
                         <button onclick="showInstructions()" style="width: 100%; padding: 15px 20px; margin: 10px 0; background: #32CD32; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: bold;">
                             <span style="font-size: 1.3em;">📋</span> Instructions
                         </button>
-                        <button onclick="openDaily()" style="width: 100%; padding: 15px 20px; margin: 10px 0; background: #FF9A1F; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: bold;">
-                            <span style="font-size: 1.3em;">📅</span> Daily Challenge
-                        </button>
-                        <button onclick="showCardIndex()" style="width: 100%; padding: 15px 20px; margin: 10px 0; background: #4169E1; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: bold;">
+<button onclick="showCardIndex()" style="width: 100%; padding: 15px 20px; margin: 10px 0; background: #4169E1; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: bold;">
                             <span style="font-size: 1.3em;">📖</span> Card Index
                         </button>
                         <button onclick="showSettings()" style="width: 100%; padding: 15px 20px; margin: 10px 0; background: #FF6347; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: bold;">
@@ -5418,7 +5432,7 @@ body.sim-open{overflow:hidden}
                     controlsDiv.innerHTML = `
                         <h4 style="margin: 0 0 10px 0; color: #ffd700;">Final Standings</h4>
                         ${buildStandingsHTML(scores, true)}
-                        ${canSimulate() ? '<button class="sim-btn-final" onclick="openSimulation()">🏀 Simulate Game</button>' : ''}
+                        ${simButtonHTML()}
                     `;
                 } else {
                     controlsDiv.innerHTML = '';
@@ -5838,7 +5852,7 @@ body.sim-open{overflow:hidden}
                 ${onlineGame.enabled && onlineGame.roomCode ? 
                     `<button onclick="returnToRoom()" style="width: 100%; padding: 15px; font-size: 1.2em; margin-top: 10px; background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%); border: none; border-radius: 8px; color: white; cursor: pointer; font-weight: bold;">🔄 Return to Room</button>` 
                     : ''}
-                ${canSimulate() ? `<button class="sim-btn-final" onclick="openSimulation()">🏀 Simulate Game</button>` : ''}
+                ${simButtonHTML()}
                 <button onclick="location.reload()" style="width: 100%; padding: 15px; font-size: 1.2em; margin-top: 10px;">🎮 New Game</button>
             `;
             showModal('🏆 Final Results');
@@ -6765,6 +6779,7 @@ const SIM_ERA3 = [0, 0, 0.01, 0.03, 0.07, 0.16, 0.30, 0.40];
 const SIM_POS3 = { PG: 1.15, SG: 1.2, SF: 1.0, PF: 0.7, C: 0.2 };
 const SIM_BLK = { PG: 0.4, SG: 0.4, SF: 0.7, PF: 1.3, C: 2.0 };
 const SIM_FOUL = { PG: 0.8, SG: 0.9, SF: 1.0, PF: 1.2, C: 1.3 };
+const SIM_EDGE = 0.0018;
 const SIM_STATKEYS = ['pts', 'fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta', 'reb', 'ast', 'stl', 'blk', 'tov', 'pf'];
 
 function _clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
@@ -6789,32 +6804,32 @@ function buildSimTeam(player, idx) {
         const p3 = _clamp(SIM_ERA3[Math.round(eraAvg)] * SIM_POS3[pos] * (pos === 'C' && eraAvg >= 6 ? 2.2 : 1), 0, 0.55);
         return { slot: pos, name: card.name, card, jersey: JERSEY_NUM[card.name] || '0', e, f, ovr: card.ovr, ppg: st[0], rpg: st[1], apg: st[2], ts: st[3] / 100, p3, bench: false };
     }).filter(Boolean);
-    const starterShare = slots.map(p => 0.70 + 0.10 * _clamp((p.e - 70) / 29, 0, 1));
     const benchCards = (player.hand || []).filter(c => c && c.rank !== 999 && PLAYER_STATS[c.name]).sort((a, b) => b.ovr - a.ovr).slice(0, 5);
+    // Minutes come from OVR: starters 36-42, bench 6-18. If the ideal total is not 240, shift everyone evenly (inside those limits).
+    const ideal = slots.map(p => 36 + 6 * _clamp((p.e - 76) / 22, 0, 1)).concat(benchCards.map(c => 6 + 12 * _clamp((c.ovr - 72) / 20, 0, 1)));
+    const lo = slots.map(() => 36).concat(benchCards.map(() => 6)), hi = slots.map(() => 42).concat(benchCards.map(() => 18));
+    let mins;
+    if (benchCards.length) {
+        let a = -40, b = 40;
+        for (let k = 0; k < 40; k++) { const d = (a + b) / 2; const tot = ideal.reduce((t, m, i) => t + _clamp(m + d, lo[i], hi[i]), 0); if (tot > 240) b = d; else a = d; }
+        mins = ideal.map((m, i) => _clamp(m + (a + b) / 2, lo[i], hi[i]));
+    } else mins = ideal.slice();
     let benchPlayers = [];
     if (benchCards.length) {
-        const benchTotal = 5 - starterShare.reduce((a, b) => a + b, 0);
-        const wts = benchCards.map(c => Math.pow(1.06, c.ovr - 75));
-        const wsumB = wts.reduce((a, b) => a + b, 0);
-        let assigned = 0;
         benchPlayers = benchCards.map((card, k) => {
-            const share = Math.min(0.27, benchTotal * wts[k] / wsumB);   // at most ~13 minutes
-            assigned += share;
             const { st, eraAvg } = simStatLine(card);
             const pos = card.positions[0];
             const e = card.ovr - 2;
             const f = 0.45 + 0.55 * _clamp((e - 70) / 29, 0, 1);
             const p3 = _clamp(SIM_ERA3[Math.round(eraAvg)] * SIM_POS3[pos] * (pos === 'C' && eraAvg >= 6 ? 2.2 : 1), 0, 0.55);
-            return { slot: pos, name: card.name, card, jersey: JERSEY_NUM[card.name] || '0', e, f, ovr: card.ovr, ppg: st[0], rpg: st[1], apg: st[2], ts: st[3] / 100, p3, bench: true, minShare: share };
+            return { slot: pos, name: card.name, card, jersey: JERSEY_NUM[card.name] || '0', e, f, ovr: card.ovr, ppg: st[0], rpg: st[1], apg: st[2], ts: st[3] / 100, p3, bench: true, minShare: mins[slots.length + k] / 48 };
         });
-        const scale = (5 - assigned) / starterShare.reduce((a, b) => a + b, 0);   // starters absorb any minutes the bench can't
-        slots.forEach((p, i) => p.minShare = starterShare[i] * scale);
-        slots.forEach(p => p.use = p.minShare);
+        slots.forEach((p, i) => { p.minShare = mins[i] / 48; p.use = p.minShare; });
         benchPlayers.forEach(p => p.use = p.minShare);
     } else {
         const wsum = k => slots.reduce((a, s) => a + s[k] * s.f, 0);
-        slots.forEach((p, i) => { p.minShare = starterShare[i]; p.use = 1; });
-        const bs = 5 - starterShare.reduce((a, b) => a + b, 0);
+        slots.forEach((p, i) => { p.minShare = mins[i] / 48; p.use = 1; });
+        const bs = 5 - slots.reduce((a, p) => a + p.minShare, 0);
         benchPlayers = [{ slot: 'BN', name: 'Bench', card: null, jersey: 'BN', e: 72, f: 0.5, ovr: null, ppg: wsum('ppg') * 0.22 / 0.5, rpg: wsum('rpg') * 0.13 / 0.5, apg: wsum('apg') * 0.12 / 0.5, ts: 0.53, p3: 0.12, bench: true, minShare: bs, use: 1 }];
     }
     const all = slots.concat(benchPlayers);
@@ -6874,6 +6889,7 @@ function simulateGame(teams, seed) {
                 const incs = [];
                 const ev = { q, clockStart, clockEnd: clock, off: o, type: '', incs, text: '', shooter: -1, assist: -1, stealer: -1, blocker: -1, rebound: null, made: false, pts: 0, x: 0, y: 0, shotType: '' };
                 const diff = (D.offE - O.offE);
+                const edge = (O.teamOvr - D.teamOvr) * SIM_EDGE;
                 // turnover
                 const pTov = _clamp(0.125 + diff * 0.0015, 0.08, 0.18);
                 if (rng() < pTov) {
@@ -6902,7 +6918,7 @@ function simulateGame(teams, seed) {
                     let pMake = is3 ? 0.355 + (S.ts - 0.56) * 0.5 : 0.52 + (S.ts - 0.56) * 0.9;
                     if (!is3 && dist < 5) pMake += 0.10;
                     if (!is3 && dist > 14) pMake -= 0.07;
-                    pMake += (S.e - dAvg) * 0.0032 + (S.bench ? -0.03 : 0);
+                    pMake += (S.e - dAvg) * 0.0032 + edge + (S.bench ? -0.03 : 0);
                     pMake = _clamp(pMake, is3 ? 0.22 : 0.34, is3 ? 0.46 : 0.70);
                     const foul = rng() < (is3 ? 0.035 : 0.115);
                     inc(incs, o, si, 'fga'); if (is3) inc(incs, o, si, 'tpa');
@@ -6978,7 +6994,8 @@ function simSeedFor(players) {
 const SimUI = { token: 0, speed: 1, teams: null, res: null, box: null, idx: 0, skip: false, running: false };
 const _sleep = ms => new Promise(r => setTimeout(r, ms));
 
-function canSimulate() { return gameState && gameState.players && gameState.players.length === 2 && gameState.players.every(p => POSITIONS.some(pos => p.lineup[pos])); }
+function canSimulate() { return gameState && gameState.players && gameState.players.length >= 2 && gameState.players.every(p => POSITIONS.some(pos => p.lineup[pos])); }
+function simButtonHTML() { return canSimulate() ? (gameState.players.length === 2 ? '<button class="sim-btn-final" onclick="startTournament()">🏀 Simulate Game</button>' : '<button class="sim-btn-final" onclick="startTournament()">🏆 Simulate Tournament</button>') : ''; }
 
 function simColors(teams) {
     const c = t => { const L = normLogo(t.logo); return [L.c1, L.c2]; };
@@ -7068,13 +7085,17 @@ function renderBox(ti, progress, hotIdx) {
     document.getElementById('simTot' + ti).textContent = `FG ${tot.fga ? Math.round(tot.fgm / tot.fga * 100) : 0}%`;
 }
 
-function openSimulation() {
+function simReplay() { const c = SimUI.cur; openSimulation(c.a, c.b, c); }
+function openSimulation(a, b, opts) {
     if (!canSimulate()) return;
+    if (typeof a !== 'number') { a = 0; b = 1; opts = null; }
+    opts = opts || {};
+    SimUI.cur = { a, b, seed: opts.seed || simSeedFor(gameState.players), label: opts.label || 'Game Simulation', onDone: opts.onDone, tournament: !!opts.tournament, last: !!opts.last };
     closeModal();
     SimUI.token++;
     const players = gameState.players;
-    SimUI.teams = players.map((p, i) => buildSimTeam(p, i));
-    const seed = simSeedFor(players);
+    SimUI.teams = [a, b].map(i => buildSimTeam(players[i], i));
+    const seed = SimUI.cur.seed;
     SimUI.res = simulateGame(SimUI.teams, seed);
     SimUI.box = [emptyBox(SimUI.teams[0]), emptyBox(SimUI.teams[1])];
     SimUI.idx = 0; SimUI.skip = false; SimUI.shots = [];
@@ -7086,7 +7107,7 @@ function openSimulation() {
     ov.innerHTML = `
         <div class="sim-shell">
             <div class="sim-topbar">
-                <div class="sim-title">🏀 Game Simulation</div>
+                <div class="sim-title">🏀 ${SimUI.cur.label}</div>
                 <div class="sim-controls">
                     <span class="sim-lbl">Speed</span>
                     ${[0.5, 1, 2, 5, 10].map(s => `<button class="sim-sp spd ${SimUI.speed === s ? 'on' : ''}" onclick="simSetSpeed(${s})">${s}x</button>`).join('')}
@@ -7347,12 +7368,99 @@ function simShowFinal() {
             <div class="sf-card potg"><div class="sf-h">Player of the game</div>
                 <div class="potg-in">${best.p.card ? miniCardHTML(best.p.card) : ''}<div><div class="potg-n">${best.p.name}</div><div class="potg-t">${logoSVG(T[best.ti].logo, 18, T[best.ti].name.charAt(0))} ${T[best.ti].name}</div><div class="potg-l">${line}</div><div class="potg-s">${best.b.fgm}-${best.b.fga} FG, ${best.b.tpm}-${best.b.tpa} 3PT</div></div></div></div>
         </div>
-        <div class="sf-btns"><button class="sim-sp" onclick="openSimulation()">↻ Replay</button><button class="sim-sp close" onclick="closeSimulation()">Close</button></div>
+        <div class="sf-btns"><button class="sim-sp" onclick="simReplay()">↻ Replay</button>${SimUI.cur.tournament ? '<button class="sim-sp on" onclick="simBackToBracket()">Back to bracket →</button>' : '<button class="sim-sp close" onclick="closeSimulation()">Close</button>'}</div>
     </div>`;
     document.getElementById('simSkipBtn') && (document.getElementById('simSkipBtn').style.display = 'none');
-    try { launchConfetti(); } catch (e) {}
+    if (!SimUI.cur.tournament || SimUI.cur.last) { try { launchConfetti(); } catch (e) {} }
+    if (SimUI.cur.onDone) { SimUI.cur.onDone(); SimUI.cur.onDone = null; }
     el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+
+// ==================== TOURNAMENT ====================
+const Tourn = { games: null, seeds: null, revealed: {}, built: false };
+function tournamentPlan(n) {
+    const S = k => ({ seed: k }), W = id => ({ win: id });
+    if (n === 2) return [{ id: 'F', round: 2, name: 'Final', a: S(0), b: S(1) }];
+    if (n === 3) return [{ id: 'S1', round: 1, name: 'Semifinal', a: S(1), b: S(2) }, { id: 'F', round: 2, name: 'Final', a: S(0), b: W('S1') }];
+    if (n === 4) return [{ id: 'S1', round: 1, name: 'Semifinal', a: S(0), b: S(3) }, { id: 'S2', round: 1, name: 'Semifinal', a: S(1), b: S(2) }, { id: 'F', round: 2, name: 'Final', a: W('S1'), b: W('S2') }];
+    if (n === 5) return [{ id: 'Q1', round: 0, name: 'Quarterfinal', a: S(3), b: S(4) }, { id: 'S1', round: 1, name: 'Semifinal', a: S(0), b: W('Q1') }, { id: 'S2', round: 1, name: 'Semifinal', a: S(1), b: S(2) }, { id: 'F', round: 2, name: 'Final', a: W('S1'), b: W('S2') }];
+    return [{ id: 'Q1', round: 0, name: 'Quarterfinal', a: S(2), b: S(5) }, { id: 'Q2', round: 0, name: 'Quarterfinal', a: S(3), b: S(4) }, { id: 'S1', round: 1, name: 'Semifinal', a: S(0), b: W('Q2') }, { id: 'S2', round: 1, name: 'Semifinal', a: S(1), b: W('Q1') }, { id: 'F', round: 2, name: 'Final', a: W('S1'), b: W('S2') }];
+}
+function tournamentBuild() {
+    const players = gameState.players;
+    const scores = computeFinalScores();
+    const seeds = scores.map(s => s.playerId);   // best Team OVR first
+    const games = tournamentPlan(players.length);
+    const base = simSeedFor(players);
+    const byId = {};
+    games.forEach(g => {
+        const res = x => x.seed !== undefined ? seeds[x.seed] : byId[x.win].winner;
+        g.A = res(g.a); g.B = res(g.b);
+        g.seedOpts = { seed: base + '|' + g.id + '|' + g.A + 'v' + g.B };
+        const T = [buildSimTeam(players[g.A], g.A), buildSimTeam(players[g.B], g.B)];
+        g.res = simulateGame(T, g.seedOpts.seed);
+        g.winner = g.res.final[0] > g.res.final[1] ? g.A : g.B;
+        byId[g.id] = g;
+    });
+    Tourn.games = games; Tourn.seeds = seeds; Tourn.byId = byId; Tourn.revealed = {}; Tourn.n = players.length;
+    Tourn.champion = byId.F.winner;
+}
+function startTournament() {
+    if (!canSimulate()) return;
+    if (gameState.players.length === 2) { openSimulation(0, 1, { seed: simSeedFor(gameState.players), label: 'Game Simulation' }); return; }
+    closeModal();
+    if (!Tourn.games || Tourn.n !== gameState.players.length || Tourn.base !== simSeedFor(gameState.players)) { tournamentBuild(); Tourn.base = simSeedFor(gameState.players); }
+    showBracket();
+}
+function tournPart(x) {   // resolved participant of a slot, or null
+    if (x.seed !== undefined) return Tourn.seeds[x.seed];
+    const g = Tourn.byId[x.win]; return Tourn.revealed[g.id] ? g.winner : null;
+}
+function tournSlotHTML(x, g, which) {
+    const p = tournPart(x), players = gameState.players;
+    const done = Tourn.revealed[g.id];
+    if (p === null) { const src = Tourn.byId[x.win]; return `<div class="tb-slot tbd"><span class="tb-tbd">Winner of ${src.name === 'Quarterfinal' ? 'QF' : 'SF'}${src.id.slice(1)}</span></div>`; }
+    const sc = done ? g.res.final[which] : '';
+    const win = done && g.winner === p;
+    const seedNo = Tourn.seeds.indexOf(p) + 1;
+    const bye = x.seed !== undefined && g.round > Math.min(...Tourn.games.map(q => q.round));
+    return `<div class="tb-slot ${win ? 'win' : done ? 'lose' : ''}"><span class="tb-seed">${seedNo}</span>${playerLogoHTML(players[p], 26)}<span class="tb-name">${players[p].name}</span>${bye ? '<span class="tb-bye">BYE</span>' : ''}<span class="tb-sc">${sc}</span></div>`;
+}
+function showBracket() {
+    SimUI.token++;
+    const sim = document.getElementById('simOverlay'); if (sim) { sim.classList.remove('show'); sim.innerHTML = ''; }
+    let ov = document.getElementById('tournOverlay');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'tournOverlay'; document.body.appendChild(ov); }
+    ov.className = 'sim-overlay show';
+    document.body.classList.add('sim-open');
+    const rounds = [...new Set(Tourn.games.map(g => g.round))].sort();
+    const players = gameState.players;
+    let nextId = null;
+    for (const g of Tourn.games) { if (!Tourn.revealed[g.id] && tournPart(g.a) !== null && tournPart(g.b) !== null) { nextId = g.id; break; } }
+    const allDone = !!Tourn.revealed.F;
+    const cols = rounds.map(r => {
+        const gs = Tourn.games.filter(g => g.round === r);
+        return `<div class="tb-col"><div class="tb-rh">${gs[0].name}${gs.length > 1 ? 's' : ''}</div>${gs.map(g => `
+            <div class="tb-game ${g.id === nextId ? 'next' : ''}">${tournSlotHTML(g.a, g, 0)}${tournSlotHTML(g.b, g, 1)}
+            ${Tourn.revealed[g.id] ? `<button class="sim-sp" onclick="tournWatch('${g.id}')">↻ Rewatch</button>` : (tournPart(g.a) !== null && tournPart(g.b) !== null ? `<button class="sim-sp on" onclick="tournWatch('${g.id}')">▶ Watch game</button>` : '<div class="tb-wait">Waiting…</div>')}</div>`).join('')}</div>`;
+    }).join('');
+    const champ = allDone ? `<div class="tb-champ">${playerLogoHTML(players[Tourn.champion], 70)}<div><div class="tb-ch-t">CHAMPION</div><div class="tb-ch-n">${players[Tourn.champion].name}</div></div></div>` : '';
+    const seedList = Tourn.seeds.map((p, i) => `<span class="tb-sd"><b>${i + 1}</b>${playerLogoHTML(players[p], 18)}${players[p].name}</span>`).join('');
+    ov.innerHTML = `<div class="sim-shell"><div class="sim-topbar"><div class="sim-title">🏆 Tournament</div>
+        <div class="sim-controls">${allDone ? '' : '<button class="sim-sp" onclick="tournRevealAll()">⏭ Sim all games</button>'}<button class="sim-sp close" onclick="closeBracket()">✕ Close</button></div></div>
+        <div class="tb-seeds"><span class="tb-sl">Seeds (by Team OVR)</span>${seedList}</div>
+        <div class="tb-grid" style="grid-template-columns:repeat(${rounds.length},minmax(220px,1fr))">${cols}</div>${champ}</div>`;
+    if (allDone && !Tourn.cheered) { Tourn.cheered = true; try { launchConfetti(); } catch (e) {} }
+}
+function closeBracket() { const ov = document.getElementById('tournOverlay'); if (ov) { ov.classList.remove('show'); ov.innerHTML = ''; } document.body.classList.remove('sim-open'); }
+function tournWatch(id) {
+    const g = Tourn.byId[id];
+    closeBracket();
+    document.body.classList.add('sim-open');
+    openSimulation(g.A, g.B, { seed: g.seedOpts.seed, label: g.name === 'Final' ? 'Final' : g.name + (Tourn.games.filter(q => q.round === g.round).length > 1 ? ' ' + g.id.slice(1) : ''), tournament: true, last: id === 'F', onDone: () => { Tourn.revealed[id] = true; } });
+}
+function simBackToBracket() { showBracket(); }
+function tournRevealAll() { Tourn.games.forEach(g => Tourn.revealed[g.id] = true); Tourn.cheered = false; showBracket(); }
 
 // ==================== DAILY CHALLENGES ====================
 const TEAM_NAMES = { BOS: 'Celtics', LAL: 'Lakers', NYK: 'Knicks', DAL: 'Mavericks', LAC: 'Clippers', PHI: '76ers', PHO: 'Suns', HOU: 'Rockets', GSW: 'Warriors', MIL: 'Bucks', CLE: 'Cavaliers', MIA: 'Heat', CHI: 'Bulls', SAS: 'Spurs', ATL: 'Hawks', DET: 'Pistons', DEN: 'Nuggets', SEA: 'SuperSonics', POR: 'Trail Blazers', TOR: 'Raptors', UTA: 'Jazz', IND: 'Pacers', ORL: 'Magic', BRK: 'Nets', MIN: 'Timberwolves', NJN: 'New Jersey Nets', WSB: 'Washington Bullets', SAC: 'Kings', MEM: 'Grizzlies', OKC: 'Thunder', WAS: 'Wizards', STL: 'St. Louis Hawks' };
@@ -7618,7 +7726,7 @@ function buildLineupPool(dateStr) {
         const rng = seededRng('lineup|' + dateStr + '|' + a);
         const pool = []; const used = new Set();
         while (pool.length < 10) { const i = _pick(rng, CARDS, c => used.has(c.name) ? 0 : Math.pow(1.08, c.ovr - 75)); used.add(CARDS[i].name); pool.push(CARDS[i]); }
-        if (POSITIONS.every(pos => pool.filter(c => c.positions.includes(pos)).length >= 2)) return pool;
+        if (POSITIONS.every(pos => pool.filter(c => c.positions.includes(pos)).length >= 2) && lineupBest(pool).set) return pool;
     }
     return CARDS.slice(0, 10);
 }
@@ -7626,8 +7734,8 @@ function lineupScore(cards) { const lineup = {}; POSITIONS.forEach((pos, i) => l
 function lineupBest(pool) {
     let best = -1, bestSet = null;
     const rec = (i, chosen, used) => {
-        if (i === 5) { const s = lineupScore(chosen); if (s > best) { best = s; bestSet = chosen.slice(); } return; }
-        for (let k = 0; k < pool.length; k++) { if (used & (1 << k)) continue; chosen.push(pool[k]); rec(i + 1, chosen, used | (1 << k)); chosen.pop(); }
+        if (i === 5) { if (!chosen.every((c, k) => canPlaceCardAtPosition(c, POSITIONS[k]))) return; const s = lineupScore(chosen); if (s > best) { best = s; bestSet = chosen.slice(); } return; }
+        for (let k = 0; k < pool.length; k++) { if (used & (1 << k)) continue; if (!canPlaceCardAtPosition(pool[k], POSITIONS[i])) continue; chosen.push(pool[k]); rec(i + 1, chosen, used | (1 << k)); chosen.pop(); }
     };
     rec(0, [], 0);
     return { best, set: bestSet };
@@ -7657,7 +7765,7 @@ function lineupRender() {
             <button class="sim-sp on" style="margin-top:10px" onclick="shareLineup()">📋 Share result</button></div>`;
     }
     dailyShell('Daily Lineup', `<div class="dc-wrap ln-wrap"><div class="gs-count">Tap a card, then tap a slot. Cards played out of position lose OVR, and team and era bonuses count.</div>
-        <div class="ln-slots">${POSITIONS.map(slot).join('')}</div>
+        <div class="cn-msg" style="color:#ff8a8a">${L.msg || ''}</div><div class="ln-slots">${POSITIONS.map(slot).join('')}</div>
         <div class="ln-bar">${full ? `<span>Team OVR <b>${cur}</b></span>` : '<span>Fill all five slots</span>'}<button class="sim-sp on" ${full && !rec.done ? '' : 'disabled'} onclick="lineupSubmit()">Lock in lineup</button></div>
         ${end}<div class="ln-pool">${L.pool.map(cardBtn).join('')}</div></div>`, true);
 }
@@ -7669,7 +7777,11 @@ function lineupPick(n) {
 }
 function lineupSlot(i) {
     const L = Daily.l; if (L.rec.done) return;
-    if (L.pick) { L.rec.slots[i] = L.pick; L.pick = null; playSoundSafe('lock-in'); }
+    if (L.pick) {
+        const c = CARDS.find(x => x.name === L.pick);
+        if (!canPlaceCardAtPosition(c, POSITIONS[i])) { L.msg = `${c.name} can't play ${POSITIONS[i]}`; lineupRender(); return; }
+        L.msg = ''; L.rec.slots[i] = L.pick; L.pick = null; playSoundSafe('lock-in');
+    }
     else L.rec.slots[i] = null;
     dailyPersist(); lineupRender();
 }
