@@ -1724,6 +1724,8 @@ body.sim-open{overflow:hidden}
 .sim-dot.actor circle{stroke:#fff;stroke-width:.9;filter:drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 2px rgba(255,255,255,.8))}
 .sim-dot.actor .dot-name{font-size:2.3px;fill:#ffd24a}
 
+.sim-flash.sideL{left:25%}.sim-flash.sideR{left:75%}
+
 /* ===== Daily challenges ===== */
 .daily-shell{max-width:860px}
 .dc-streak{font-weight:700;color:#ffb347;margin-right:6px}
@@ -1796,7 +1798,7 @@ body.sim-open{overflow:hidden}
                         <button onclick="selectMode('online')" style="width: 100%; max-width: 350px; height: 90px; font-size: 1.6em; margin: 20px auto; display: block; background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%); border: none; border-radius: 15px; color: white; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
                             🌐 Online
                         </button>
-                        <button onclick="openDaily()" style="width: 100%; max-width: 350px; height: 90px; font-size: 1.6em; margin: 20px auto; display: block; background: #FF9A1F; border: none; border-radius: 15px; color: white; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        <button onclick="openDaily()" style="width: 100%; max-width: 350px; height: 90px; font-size: 1.6em; margin: 20px auto; display: block; background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%); border: none; border-radius: 15px; color: white; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
                             📅 Daily Challenge
                         </button>
                     </div>
@@ -7271,7 +7273,7 @@ function placeFormation(off, q, instant, ms) {
 }
 
 function setLabel(ti, i, lab) { const d = dot(ti, i); if (d) d.querySelector('text').textContent = lab; }
-function flashText(txt, cls) { const f = document.getElementById('simFlash'); if (!f) return; f.className = 'sim-flash ' + (cls || ''); f.textContent = txt; void f.offsetWidth; f.classList.add('go'); }
+function flashText(txt, cls, side) { const f = document.getElementById('simFlash'); if (!f) return; f.className = 'sim-flash ' + (cls || '') + (side === 0 ? ' sideL' : side === 1 ? ' sideR' : ''); f.textContent = txt; void f.offsetWidth; f.classList.add('go'); }
 
 function fmtClock(sec) { sec = Math.max(0, sec); const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return `${m}:${String(s).padStart(2, '0')}`; }
 function qLabel(q) { return q <= 4 ? 'Q' + q : (q === 5 ? 'OT' : 'OT' + (q - 4)); }
@@ -7345,8 +7347,8 @@ async function animateEvent(ev, token) {
     }
     if (ev.type === 'tov') {
         const d = ev.stealer >= 0 ? dotIdx(1 - o, ev.stealer) : -1;
-        if (d >= 0) { const [dx, dy] = spot(POSITIONS[d], ar); moveBall(dx + (ar ? 3 : -3), dy, 260 / sp); flashText('STEAL', 'steal'); }
-        else flashText('TURNOVER', 'steal');
+        if (d >= 0) { const [dx, dy] = spot(POSITIONS[d], ar); moveBall(dx + (ar ? 3 : -3), dy, 260 / sp); flashText('STEAL', 'steal', 1 - o); }
+        else flashText('TURNOVER', 'steal', o);
         await _sleep(450 / sp);
     } else {
         // shooter steps to the spot
@@ -7372,12 +7374,12 @@ async function animateEvent(ev, token) {
             });
             if (token !== SimUI.token || SimUI.skip) return;
         } else await _sleep(300 / sp);
-        if (ev.blocker >= 0) flashText('BLOCKED!', 'block');
-        else if (ev.made && ev.shotType === '3') flashText('THREE!', 'three');
-        else if (ev.made && ev.dist < 3 && /dunk/.test(ev.text)) flashText('DUNK!', 'dunk');
-        else if (ev.made) flashText('+' + ev.pts, 'make');
-        else if (ev.type === 'ft') flashText(ev.pts + ' FT', 'ft');
-        else flashText('MISS', 'miss');
+        if (ev.blocker >= 0) flashText('BLOCKED!', 'block', 1 - o);
+        else if (ev.made && ev.shotType === '3') flashText('THREE!', 'three', o);
+        else if (ev.made && ev.dist < 3 && /dunk/.test(ev.text)) flashText('DUNK!', 'dunk', o);
+        else if (ev.made) flashText('+' + ev.pts, 'make', o);
+        else if (ev.type === 'ft') flashText(ev.pts + ' FT', 'ft', o);
+        else flashText('MISS', 'miss', o);
         addMark(ev, ar);
         if (ev.rebound) {
             const rbIdx = dotIdx(ev.rebound.team, ev.rebound.i);
