@@ -1731,6 +1731,12 @@ body.sim-open{overflow:hidden}
 .tb-sc.lead{color:#ffd24a}
 .tb-code{margin-left:auto;font-size:.72em;color:#8f98c9;letter-spacing:.1em;text-transform:uppercase}
 
+.tb-mvp{margin-top:14px;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,210,74,.4);animation:fin .6s}
+.tb-mvp-h{font-size:.78em;letter-spacing:.14em;text-transform:uppercase;color:#ffd24a;margin-bottom:8px;text-align:center}
+.tb-mvp-in{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.tb-mvp-in .fcard.mini{flex:none}
+.tb-mvp-avg{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0;color:#cfd4f5}.tb-mvp-avg b{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.7em;color:#7CFC8A;margin-right:3px}
+.tb-mvp-in .fcard,.tb-mvp-in .fcard.mini{width:150px;max-width:150px;font-size:12px}
+
 /* ===== Daily challenges ===== */
 .daily-shell{max-width:860px}
 .dc-streak{font-weight:700;color:#ffb347;margin-right:6px}
@@ -7176,7 +7182,7 @@ function openSimulation(a, b, opts) {
             <div class="sim-topbar">
                 <div class="sim-title">🏀 ${SimUI.cur.label}</div>
                 <div class="sim-controls">
-                    <span class="sim-lbl">Speed</span>
+                    <button class="sim-sp on" id="simReplayTop" style="display:none" onclick="simReplay()">↻ Replay</button><span class="sim-lbl">Speed</span>
                     ${[0.5, 1, 2, 5, 10].map(s => `<button class="sim-sp spd ${SimUI.speed === s ? 'on' : ''}" onclick="simSetSpeed(${s})">${s}x</button>`).join('')}
                     <button class="sim-sp" id="simSkipBtn" onclick="simSkip()">⏭ Skip to end</button>
                     <button class="sim-sp close" onclick="closeSimulation()">✕ Close</button>
@@ -7472,6 +7478,7 @@ function simShowFinal() {
         <div class="sf-btns"><button class="sim-sp" onclick="simReplay()">↻ Replay</button>${SimUI.cur.tournament ? '<button class="sim-sp on" onclick="simBackToBracket()">Back to bracket →</button>' : '<button class="sim-sp close" onclick="closeSimulation()">Close</button>'}</div>
     </div>`;
     document.getElementById('simSkipBtn') && (document.getElementById('simSkipBtn').style.display = 'none');
+    { const rb = document.getElementById('simReplayTop'); if (rb) rb.style.display = ''; }
     if (!SimUI.cur.tournament || SimUI.cur.last) { try { launchConfetti(); } catch (e) {} }
     if (SimUI.cur.onDone) { SimUI.cur.onDone(); SimUI.cur.onDone = null; }
     el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -7528,6 +7535,29 @@ function tournSlotHTML(x, g, which) {
     const bye = x.seed !== undefined && g.round > Math.min(...Tourn.games.map(q => q.round));
     return `<div class="tb-slot ${win ? 'win' : done ? 'lose' : ''}"><span class="tb-seed">${seedNo}</span>${playerLogoHTML(players[p], 26)}<span class="tb-name">${players[p].name}</span>${bye ? '<span class="tb-bye">BYE</span>' : ''}<span class="tb-sc" data-g="${g.id}" data-i="${which}">${sc}</span></div>`;
 }
+// Best player on the champion across every game they played in this bracket (by average game score).
+function tournMVP() {
+    const champ = Tourn.champion, T = buildSimTeam(gameState.players[champ], champ);
+    const games = Tourn.games.filter(g => g.A === champ || g.B === champ);
+    const agg = T.players.map(() => ({ g: 0, gs: 0, tot: {} }));
+    games.forEach(g => {
+        const t = g.A === champ ? 0 : 1;
+        const box = [emptyBox(T), emptyBox(T)];
+        g.res.events.forEach(e => e.incs.forEach(([tt, i, k, v]) => { if (tt === t) box[0][i][k] += v; }));
+        const played = new Set(); g.res.events.forEach(e => e.on[t].forEach(i => played.add(i)));
+        played.forEach(i => { const a = agg[i]; a.g++; a.gs += gameScore(box[0][i]); SIM_STATKEYS.forEach(k => a.tot[k] = (a.tot[k] || 0) + box[0][i][k]); });
+    });
+    let best = -1, bv = -1e9;
+    T.players.forEach((p, i) => { if (!p.card || !agg[i].g) return; const v = agg[i].gs / agg[i].g; if (v > bv) { bv = v; best = i; } });
+    if (best < 0) return '';
+    const p = T.players[best], a = agg[best], n = a.g, f = k => (a.tot[k] / n).toFixed(1);
+    const pct = (m, at) => at ? Math.round(m / at * 100) + '%' : '-';
+    return `<div class="tb-mvp"><div class="tb-mvp-h">Champion's best player</div><div class="tb-mvp-in">${miniCardHTML(p.card)}<div>
+        <div class="potg-n">${p.name}</div>
+        <div class="tb-mvp-avg"><span><b>${f('pts')}</b> PTS</span><span><b>${f('reb')}</b> REB</span><span><b>${f('ast')}</b> AST</span><span><b>${f('stl')}</b> STL</span><span><b>${f('blk')}</b> BLK</span></div>
+        <div class="potg-s">${pct(a.tot.fgm, a.tot.fga)} FG · ${pct(a.tot.tpm, a.tot.tpa)} 3PT · ${pct(a.tot.ftm, a.tot.fta)} FT · per game over ${n} game${n === 1 ? '' : 's'}</div>
+        <div class="potg-s">Totals: ${a.tot.pts} PTS, ${a.tot.reb} REB, ${a.tot.ast} AST</div></div></div></div>`;
+}
 function showBracket() {
     SimUI.token++;
     const sim = document.getElementById('simOverlay'); if (sim) { sim.classList.remove('show'); sim.innerHTML = ''; }
@@ -7546,10 +7576,10 @@ function showBracket() {
             <div class="tb-game ${g.id === nextId ? 'next' : ''}">${tournSlotHTML(g.a, g, 0)}${tournSlotHTML(g.b, g, 1)}
             ${Tourn.live && Tourn.live.id === g.id ? `<div class="tb-live" data-g="${g.id}">${Tourn.live.label}</div>` : Tourn.revealed[g.id] ? `<button class="sim-sp" ${Tourn.simming ? 'disabled' : ''} onclick="tournWatch('${g.id}')">↻ Rewatch</button>` : (tournPart(g.a) !== null && tournPart(g.b) !== null ? `<div class="tb-btns"><button class="sim-sp on" ${Tourn.simming ? 'disabled' : ''} onclick="tournWatch('${g.id}')">▶ Watch</button><button class="sim-sp" ${Tourn.simming ? 'disabled' : ''} onclick="tournSim('${g.id}')">⚡ Sim</button></div>` : '<div class="tb-wait">Waiting…</div>')}</div>`).join('')}</div>`;
     }).join('');
-    const champ = allDone ? `<div class="tb-champ">${playerLogoHTML(players[Tourn.champion], 70)}<div><div class="tb-ch-t">CHAMPION</div><div class="tb-ch-n">${players[Tourn.champion].name}</div></div></div>` : '';
+    const champ = allDone ? `<div class="tb-champ">${playerLogoHTML(players[Tourn.champion], 70)}<div><div class="tb-ch-t">CHAMPION</div><div class="tb-ch-n">${players[Tourn.champion].name}</div></div></div>${tournMVP()}` : '';
     const seedList = Tourn.seeds.map((p, i) => `<span class="tb-sd"><b>${i + 1}</b>${playerLogoHTML(players[p], 18)}${players[p].name}</span>`).join('');
     ov.innerHTML = `<div class="sim-shell"><div class="sim-topbar"><div class="sim-title">🏆 Tournament</div>
-        <div class="sim-controls"><span class="sim-lbl">Sim speed</span>${[2, 1, 0.5, 0.25].map(v => `<button class="sim-sp spd ${Tourn.speed === v ? 'on' : ''}" onclick="tournSetSpeed(${v})">${v}x</button>`).join('')}${allDone ? '' : Tourn.simming ? '<button class="sim-sp on" onclick="tournFinishNow()">⏭ Finish instantly</button>' : '<button class="sim-sp on" onclick="tournSimAll()">⚡ Sim all games</button>'}<button class="sim-sp close" onclick="closeBracket()">✕ Close</button></div></div>
+        <div class="sim-controls">${allDone && !Tourn.simming ? '<button class="sim-sp on" onclick="tournReplay()">↻ Replay bracket</button>' : ''}<span class="sim-lbl">Sim speed</span>${[2, 1, 0.5, 0.25].map(v => `<button class="sim-sp spd ${Tourn.speed === v ? 'on' : ''}" onclick="tournSetSpeed(${v})">${v}x</button>`).join('')}${allDone ? '' : Tourn.simming ? '<button class="sim-sp on" onclick="tournFinishNow()">⏭ Finish instantly</button>' : '<button class="sim-sp on" onclick="tournSimAll()">⚡ Sim all games</button>'}<button class="sim-sp close" onclick="closeBracket()">✕ Close</button></div></div>
         <div class="tb-seeds"><span class="tb-sl">Seeds (by Team OVR)</span>${seedList}<span class="tb-code" title="Every player's code should match. If it does, everyone sees identical results.">Sim code ${simCode()}</span></div>
         <div class="tb-grid" style="grid-template-columns:repeat(${rounds.length},minmax(220px,1fr))">${cols}</div>${champ}</div>`;
     if (allDone && !Tourn.cheered) { Tourn.cheered = true; try { launchConfetti(); } catch (e) {} }
@@ -7564,6 +7594,7 @@ function tournWatch(id) {
 function simBackToBracket() { showBracket(); }
 function simCode() { const h = _xmur3(Tourn.base + '|' + Tourn.games.map(g => g.res.final.join('-')).join(','))(); return h.toString(36).toUpperCase().slice(0, 5).padStart(5, '0'); }
 function tournSetSpeed(v) { Tourn.speed = v; document.querySelectorAll('#tournOverlay .sim-sp.spd').forEach(b => b.classList.toggle('on', b.textContent === v + 'x')); }
+function tournReplay() { Tourn.revealed = {}; Tourn.cheered = false; Tourn.live = null; Tourn.simming = false; showBracket(); tournSimAll(); }
 function tournRevealAll() { Tourn.simToken = (Tourn.simToken || 0) + 1; Tourn.simming = false; Tourn.live = null; Tourn.games.forEach(g => Tourn.revealed[g.id] = true); Tourn.cheered = false; showBracket(); }
 function tournFinishNow() { tournRevealAll(); }
 
